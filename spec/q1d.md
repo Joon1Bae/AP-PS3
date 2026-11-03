@@ -35,3 +35,9 @@ From equation (1.12), we can express as follows:
     (4) R_{max, t+1} = \omega_{m, t} * R_{m, t+1} + (1- \omega_{m, t}) * \Sigma^J_{j=1} \omega^H_{j, t} * R^H_{j, t+1} where \omega^H_{j, t} = \omega_{j, t} / (1 - \omega_{m, t}) and \Sigma^J_j=1 \omega^H_{j, t} = 1 holds
 
     (5) R_{max, t+1} = \omega_{m, t} * R_{m, t+1} + (1- \omega_{m, t}) * R^H_{t+1} where R^H_{t+1} = \Sigma^J_{j=1} \omega^H_{j, t} * R^H_{j, t+1}
+
+
+
+And equation (1.14) is expressed equivalently as shown below:
+
+    (1) \alpha_H
