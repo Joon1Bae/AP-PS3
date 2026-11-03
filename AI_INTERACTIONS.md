@@ -39,3 +39,4 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
   normalization explicit). No expression was supplied.
 - **Type of assistance:** math review
 - **Grouped follow-up requests:** none
+- **Git commit after:** dab0841fbbf276673f82980ee9166fe5220e040f
