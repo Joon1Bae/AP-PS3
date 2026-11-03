@@ -295,3 +295,4 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Substantive mathematical / economic / empirical suggestions made:** none
 - **Type of assistance:** other (explanation of problem-statement notation)
 - **Grouped follow-up requests:** none
+- **Git commit after:** b2e6db06738d63855c30b3aa6da9c052e876bbfe
