@@ -190,3 +190,4 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
   the correct criterion (linear dependence, zero variance, determinant). No expression supplied.
 - **Type of assistance:** math review
 - **Grouped follow-up requests:** none
+- **Git commit after:** 9955cf745c587bbe936964613fafefc8ed2336c6
