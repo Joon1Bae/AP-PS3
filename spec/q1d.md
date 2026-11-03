@@ -1,4 +1,4 @@
-# Using Equation 1.7, show that the maximum Sharpe ratio portfolio that combines Rm with all J market hedging strategies available is given by R_{max,t+1} = \omega_{m,t} * R_{m,t+1} + \Sigma^J_{j=1}\omega_{j,t} * R^{H}_{j,t+1}
+# 1. Using Equation 1.7, show that the maximum Sharpe ratio portfolio that combines Rm with all J market hedging strategies available is given by R_{max,t+1} = \omega_{m,t} * R_{m,t+1} + \Sigma^J_{j=1}\omega_{j,t} * R^{H}_{j,t+1}
 
 According to the equation 1.7, weight that makes maximum sharpe ratio can be written as follows:
 
@@ -20,3 +20,18 @@ Therefore, we can write it as follows, which is the same in equation 1.12.
 
 R_{max, t+1} = \Sigma^J_{j=1} \omega_{j, t} * R_{j, t} + \omega_{m, t} * R_{m, t} where \omega_{j, t} = (\alpha_{j, t} / \sigma_{epsilon, j, t}) / (\Sigma \alpha_{j, t} / \sigma_{epsilon, j, t} + \mu_{m,t} / \sigma^2_{m, t}) and \omega_{m, t} = (\mu_{m,t} / \sigma^2_{m, t}) / (\Sigma \alpha_{j, t} / \sigma_{epsilon, j, t} + \mu_{m,t} / \sigma^2_{m, t}).
 
+
+
+# 2. Now, suppose we build a single hedging portfolio given by xRH t+1 = ∑J j=1 ωH j,t ·xRH j,t+1, which has Et[xRH ] = αH,t = ∑J j=1 ωH j,t · αj,t and Var  [xRH ] = σ2 ϵ,t = ∑J j=1(ωH j,t · σϵ,t)2
+
+From equation (1.12), we can express as follows:
+
+    (1) R_{max, t+1} = \omega_{m, t} * R_{m, t+1} + \Sigma^J_{j=1} \omega_{j, t} * R^H_{j, t+1}
+
+    (2) R_{max, t+1} = \omega_{m, t} * R_{m, t+1} + (1- \omega_{m, t}) / (1 - \omega_{m, t}) * \Sigma^J_{j=1} \omega_{j, t} * R^H_{j, t+1}
+
+    (3) R_{max, t+1} = \omega_{m, t} * R_{m, t+1} + (1- \omega_{m, t}) * \Sigma^J_{j=1} \omega_{j, t} / (1 - \omega_{m, t}) * R^H_{j, t+1}
+
+    (4) R_{max, t+1} = \omega_{m, t} * R_{m, t+1} + (1- \omega_{m, t}) * \Sigma^J_{j=1} \omega^H_{j, t} * R^H_{j, t+1} where \omega^H_{j, t} = \omega_{j, t} / (1 - \omega_{m, t}) and \Sigma^J_j=1 \omega^H_{j, t} = 1 holds
+
+    (5) R_{max, t+1} = \omega_{m, t} * R_{m, t+1} + (1- \omega_{m, t}) * R^H_{t+1} where R^H_{t+1} = \Sigma^J_{j=1} \omega^H_{j, t} * R^H_{j, t+1}
