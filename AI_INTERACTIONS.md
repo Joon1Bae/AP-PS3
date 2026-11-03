@@ -266,3 +266,32 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
 - **Grouped follow-up requests:** none
 - **Git commit after:** 11353d75d3bfb857e47cd262bef9e253ffd69f4c
+
+## Interaction 9 — Q1(d) — 2026-11-03 16:01
+
+- **Problem set item:** Q1(d), parts (1)-(2) notation
+- **Substantive prompt (verbatim):** "In the problem 1d, there is \omega^H_{j, t}.
+
+  Is it different from \omega_{j, t} that we used in Task (a) of 1(d)?
+
+  Could you confirm it?"
+- **Purpose:** Student asked whether the weights omega^H_{j,t} in Q1(d) part (2) are the same
+  objects as omega_{j,t} in Eq. 1.12-1.13.
+- **Git commit before:** f61d6316e4f39e5af06acaa1f0128facc2cd4136 (this snapshot also recorded
+  the student's deletion of ps2_solution.tex and a tex/ps3_solution.pdf compiled by the student)
+- **Assistance provided:** Explanation of the problem statement's notation. Confirmed they are
+  different objects: omega_{j,t} are the specific weights of Eq. 1.13 inside the max Sharpe ratio
+  portfolio of Eq. 1.12; omega^H_{j,t} are the weights that build the single hedging portfolio
+  xR^H, which the problem leaves general (only alpha_{H,t} > 0 is assumed), and pi_{H,t} is the
+  weight on that single portfolio in Eq. 1.15. Did not state any relation between the two sets of
+  weights, which bears on the student's own answer to parts (2)-(3). Pointed out apparent
+  inconsistencies in the problem statement's notation for the hedging portfolio's volatility.
+- **Files inspected:** Problem Set 3.pdf (Q1(d) page, already read)
+- **Files directly modified by AI:** AI_INTERACTIONS.md (this entry)
+- **Errors, omissions, or ambiguities identified:**
+  1. Problem statement notation: Var_t[xR^H] is written sigma^2_{epsilon,t} with summands
+     (omega^H_{j,t} sigma_{epsilon,t})^2, where sigma_{epsilon,t} carries no j index, while
+     Eq. 1.14 uses sigma_{epsilon,H,t}. The student should state the reading they adopt.
+- **Substantive mathematical / economic / empirical suggestions made:** none
+- **Type of assistance:** other (explanation of problem-statement notation)
+- **Grouped follow-up requests:** none
