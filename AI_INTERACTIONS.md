@@ -582,3 +582,4 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
   no corrected expression supplied.
 - **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
 - **Grouped follow-up requests:** none
+- **Git commit after:** a537fa62a767f7a6b7ce3a391883633cb844c522
