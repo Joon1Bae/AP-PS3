@@ -553,3 +553,4 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
   no corrected expression supplied.
 - **Type of assistance:** math review
 - **Grouped follow-up requests:** none
+- **Git commit after:** c5759075da7738bb2ddedbc36e2b88a6a50e9046
