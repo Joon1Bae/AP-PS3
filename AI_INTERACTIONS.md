@@ -373,3 +373,28 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
 - **Grouped follow-up requests:** none
 - **Git commit after:** 69f4a5a3a0e62dcab10314913a15affe10d792b1
+
+## Interaction 12 — Q1(d) — 2026-11-03 21:17
+
+- **Problem set item:** Q1(d), part (1)
+- **Substantive prompt (verbatim):** "I just revised some eqaution on line 21.
+  Please take a look and reflect it in the .tex file."
+- **Purpose:** Check the student's revision of the final weight formulas in spec/q1d.md (line 21)
+  and update tex/ps3_solution.tex accordingly.
+- **Git commit before:** 222465e0a8639b84b520778895f42fe95cb07e77 (this snapshot also recorded a
+  tex/ps3_solution.pdf recompiled by the student)
+- **Assistance provided:** Math review: confirmed that the revised weights (residual volatility now
+  squared, in both numerator and denominators) are consistent with the diagonal of the student's
+  covariance matrix and with Eq. 1.13, which resolves the issue flagged in Interaction 8. Formatting:
+  updated the two weight formulas in the Q1(d)(1) answer to match the student's revision, and
+  updated the flag comment to keep only the remaining notation point. Compiled with tectonic (output
+  kept outside the repo).
+- **Files inspected:** spec/q1d.md, tex/ps3_solution.tex
+- **Files directly modified by AI:** tex/ps3_solution.tex (Q1(d)(1) weight formulas and flag
+  comment), AI_INTERACTIONS.md (this entry)
+- **Errors, omissions, or ambiguities identified:**
+  1. Remaining on line 21: the sum in the denominators has no limits and reuses the free index j.
+  2. Other part (1) and part (2) issues from Interactions 8, 10 and 11 remain open.
+- **Substantive mathematical / economic / empirical suggestions made:** none beyond the above
+- **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
+- **Grouped follow-up requests:** none

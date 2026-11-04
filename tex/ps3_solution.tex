@@ -185,9 +185,8 @@ now reflects the maximum Sharpe ratio portfolio that can be formed by combining 
 %  - Step from xR_{max,t+1} to R_{max,t+1}: R_{o,t+1} does not appear, and the text does not show
 %    how the baseline return drops out or how the gross return R^H_{j,t+1} is defined. R_{j,t} also
 %    lacks the H superscript and is dated t.
-%  - Final weights: the power of sigma_{epsilon,j,t} does not match the diagonal entries of
-%    Sigma_{xR,t} stated above, nor Eq. 1.13; the sum in the denominator reuses the free index j
-%    and has no limits.
+%  - Final weights: the sum in the denominator reuses the free index j and has no limits. (The
+%    power of sigma_{epsilon,j,t} was revised by the student; see Interaction 12.)
 \textit{Maximum Sharpe ratio weights.} According to Equation 1.7, the weight vector that achieves
 the maximum Sharpe ratio is
 \[
@@ -232,9 +231,9 @@ Therefore, we can write it as follows, which is the same as Equation 1.12:
 \]
 where
 \[
-  \omega_{j,t} = \frac{\alpha_{j,t}/\sigma_{\epsilon,j,t}}{\sum \alpha_{j,t}/\sigma_{\epsilon,j,t} + \mu_{m,t}/\sigma^2_{m,t}}
+  \omega_{j,t} = \frac{\alpha_{j,t}/\sigma^2_{\epsilon,j,t}}{\sum \alpha_{j,t}/\sigma^2_{\epsilon,j,t} + \mu_{m,t}/\sigma^2_{m,t}}
   \qquad\text{and}\qquad
-  \omega_{m,t} = \frac{\mu_{m,t}/\sigma^2_{m,t}}{\sum \alpha_{j,t}/\sigma_{\epsilon,j,t} + \mu_{m,t}/\sigma^2_{m,t}}.
+  \omega_{m,t} = \frac{\mu_{m,t}/\sigma^2_{m,t}}{\sum \alpha_{j,t}/\sigma^2_{\epsilon,j,t} + \mu_{m,t}/\sigma^2_{m,t}}.
 \]
 
 \paragraph{(2)}
