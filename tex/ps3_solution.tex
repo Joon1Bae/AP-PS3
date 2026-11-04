@@ -268,9 +268,8 @@ where
 %  Step 6
 %  - The mean and variance use xR_{max,t+1} = (1 - pi_{H,t}) xR_{m,t+1} + pi_{H,t} xR^H_{t+1} without
 %    stating it (this ties back to the undefined gross return R^H_{t+1}).
-%  - Variance, first equality: the market term is (1 - pi_{H,t})^2 times mu^2_{m,t}, which is not the
-%    market's variance (Step 4); the final expression on that line does not follow from the term as
-%    written. The variance also has no covariance term; the assumption removing it is not stated.
+%  - (Variance, first equality: market term revised by the student; Interaction 16.)
+%  - The variance has no covariance term; the assumption removing it is not stated.
 %  Conclusion
 %  - "We can easily check": SR[xR^H]^2 and SR[xR_max]^2 are not computed from Steps 3 and 6, so the
 %    final identity is asserted rather than shown.
@@ -334,7 +333,7 @@ Therefore,
      \cdot \frac{\sum_{j=1}^{J} \alpha^2_{j,t}/\sigma^2_{\epsilon,j,t}}{\sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}} \\
   &= \frac{\mu^2_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha^2_{k,t}/\sigma^2_{\epsilon,k,t}}{\mu_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}}, \\[4pt]
   \Var_t[xR_{max}]
-  &= (1 - \pi_{H,t})^2 \cdot \mu^2_{m,t} + \pi^2_{H,t} \cdot \sigma^2_{\epsilon,H,t} \\
+  &= (1 - \pi_{H,t})^2 \cdot \sigma^2_{m,t} + \pi^2_{H,t} \cdot \sigma^2_{\epsilon,H,t} \\
   &= \frac{\mu^2_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha^2_{k,t}/\sigma^2_{\epsilon,k,t}}{\left( \mu_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t} \right)^2}.
 \end{align*}
 

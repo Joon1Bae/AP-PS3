@@ -500,3 +500,23 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Type of assistance:** math review; formatting/translation (re-layout and transcription into LaTeX)
 - **Grouped follow-up requests:** none
 - **Git commit after:** 6c9b8927b5516472a8e1b618348b9fa2e02e487c
+
+## Interaction 16 — Q1(d) — 2026-11-03 21:56
+
+- **Problem set item:** Q1(d), part (2)
+- **Substantive prompt (verbatim):** "now it's correct right?"
+- **Purpose:** Student asked to confirm their fix of the Var_t[xR_max] line flagged in Interaction 15.
+- **Git commit before:** 1bba35eb4bb1db8ba782574de3bc311a8482bcdf (this snapshot also recorded a
+  tex/ps3_solution.pdf recompiled by the student)
+- **Assistance provided:** Math review: confirmed that the market term now uses sigma^2_{m,t}, so the
+  first equality is the market's variance and the final expression follows. Formatting: mirrored the
+  fix in tex/ps3_solution.tex (Step 6) and updated the flag comment. Compiled with tectonic (output
+  kept outside the repo).
+- **Files inspected:** spec/q1d.md
+- **Files directly modified by AI:** tex/ps3_solution.tex (one term and flag comment),
+  AI_INTERACTIONS.md (this entry)
+- **Errors, omissions, or ambiguities identified:** none new; the omissions and the approach point
+  listed in Interaction 15 remain open.
+- **Substantive mathematical / economic / empirical suggestions made:** none
+- **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
+- **Grouped follow-up requests:** none
