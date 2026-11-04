@@ -264,9 +264,7 @@ where
 %    * The expression for omega^H_{j,t} is called a "definition"; it is obtained by combining the
 %      chain above (line 4) with the part (1) weights, and the text does not say so. Its
 %      denominator sum again has no limits and reuses the index j.
-%    * Second line: the left-hand side is written sigma_{epsilon,H,t} (a volatility), while the
-%      right-hand side, a sum of squared weights times variances, is a variance; the sentence
-%      introducing it also refers to sigma^2_{epsilon,H,t}.
+%    * (Second line: the left-hand side was revised by the student to the variance; Interaction 14.)
 %    * Second line: the variance has no cross terms; the text does not state which assumption
 %      removes them. It also uses sigma_{epsilon,j,t} where the task writes sigma_{epsilon,t};
 %      state the reading adopted (see Interaction 9).
@@ -302,7 +300,7 @@ we can rewrite $\alpha_{H,t}$ and $\sigma^2_{\epsilon,H,t}$ as follows:
 \begin{align*}
   \alpha_{H,t} &= \sum \omega^H_{j,t} \cdot \alpha_{j,t}
     = \frac{\sum_{j=1}^{J} \alpha^2_{j,t}/\sigma^2_{\epsilon,j,t}}{\sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}}, \\
-  \sigma_{\epsilon,H,t} &= \sum_{j=1}^{J} (\omega^H_{j,t})^2 \cdot \sigma^2_{\epsilon,j,t}
+  \sigma^2_{\epsilon,H,t} &= \sum_{j=1}^{J} (\omega^H_{j,t})^2 \cdot \sigma^2_{\epsilon,j,t}
     = \frac{\sum_{j=1}^{J} \alpha^2_{j,t}/\sigma^2_{\epsilon,j,t}}{\left( \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t} \right)^2}.
 \end{align*}
 

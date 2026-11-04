@@ -435,3 +435,24 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
 - **Grouped follow-up requests:** none
 - **Git commit after:** 66acc6880063087a5cdd9d776f56b855510d3c1e
+
+## Interaction 14 — Q1(d) — 2026-11-03 21:25
+
+- **Problem set item:** Q1(d), part (2)
+- **Substantive prompt (verbatim):** "Now, it's correct.
+  Right?"
+- **Purpose:** Student asked to confirm their fix of the variance line flagged in Interaction 13.
+- **Git commit before:** 96b73638b2505e8dcf48124f9e0251504c01ca39 (this snapshot also recorded a
+  tex/ps3_solution.pdf recompiled by the student)
+- **Assistance provided:** Math review: confirmed that the left-hand side of the second line is now
+  the variance, consistent with the right-hand side. Formatting: mirrored the student's fix in
+  tex/ps3_solution.tex and updated the flag comment. Compiled with tectonic (output kept outside the
+  repo).
+- **Files inspected:** spec/q1d.md
+- **Files directly modified by AI:** tex/ps3_solution.tex (one left-hand side and flag comment),
+  AI_INTERACTIONS.md (this entry)
+- **Errors, omissions, or ambiguities identified:** none new; the omissions and the approach point
+  listed in Interaction 13 remain open.
+- **Substantive mathematical / economic / empirical suggestions made:** none
+- **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
+- **Grouped follow-up requests:** none
