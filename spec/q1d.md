@@ -18,7 +18,7 @@ xR_{max, t+1} = \Sigma^J_{j=1} \omega_{j, t} * xR_{j, t} + \omega_{m, t} * xR_{m
 
 Therefore, we can write it as follows, which is the same in equation 1.12.
 
-R_{max, t+1} = \Sigma^J_{j=1} \omega_{j, t} * R_{j, t} + \omega_{m, t} * R_{m, t} where \omega_{j, t} = (\alpha_{j, t} / \sigma_{epsilon, j, t}) / (\Sigma \alpha_{j, t} / \sigma_{epsilon, j, t} + \mu_{m,t} / \sigma^2_{m, t}) and \omega_{m, t} = (\mu_{m,t} / \sigma^2_{m, t}) / (\Sigma \alpha_{j, t} / \sigma_{epsilon, j, t} + \mu_{m,t} / \sigma^2_{m, t}).
+R_{max, t+1} = \Sigma^J_{j=1} \omega_{j, t} * R_{j, t} + \omega_{m, t} * R_{m, t} where \omega_{j, t} = (\alpha_{j, t} / \sigma^2_{epsilon, j, t}) / (\Sigma \alpha_{j, t} / \sigma^2_{epsilon, j, t} + \mu_{m,t} / \sigma^2_{m, t}) and \omega_{m, t} = (\mu_{m,t} / \sigma^2_{m, t}) / (\Sigma \alpha_{j, t} / \sigma^2_{epsilon, j, t} + \mu_{m,t} / \sigma^2_{m, t}).
 
 
 
