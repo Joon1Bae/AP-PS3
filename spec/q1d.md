@@ -44,4 +44,8 @@ And equation (1.14) is expressed equivalently as shown below:
     (2) (\alpha_{H,t} / \sigma_{\epsilon, H, t})^2 := SR[xR^H]^2 = SR[xR_max]^2 - SR[xRm]^2
     (3) SR[xR^H]^2 + SR[xRm]^2 = SR[xR_max]^2
 
-And from the equation 
+And from the definition of \omega^H_{j, t} = \alpha_{j, t} / \sigma^2_{epsilon, j, t} / (\Sigma alpha_{j, t} / \sigma^2_{epsilon, j, t}), we can rewrite the \alpha_{H, t} and \sigma^2_{epsilon, H, t} as follows:
+
+    1. \alpha_{H, t} = \Sigma \omega^H_{j, t} * \alpha_{j, t} = \Sigma^J_{j=1} (\alpha^2_{j, t} / \sigma^2_{epsilon, j, t}) / (\Sigma^J_{k=1} (\alpha_{k, t} / \sigma^2_{epsilon, k, t}))
+
+    2. \sigma_{epsilon, H, t} = \Sigma^J_{j=1} ((\omega^H_{j, t})^2 * \sigma^2_{epsilon, j, t}) = \Sigma^J_{j=1} (\alpha^2_{j, t} / \sigma^2_{epsilon, j, t}) / (\Sigma^J_{k=1} (\alpha_{k, t} / \sigma^2_{epsilon, k, t}))^2
