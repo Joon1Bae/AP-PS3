@@ -40,4 +40,8 @@ From equation (1.12), we can express as follows:
 
 And equation (1.14) is expressed equivalently as shown below:
 
-    (1) \alpha_H
+    (1) \alpha_{H,t} / \sigma_{\epsilon, H, t} = \sqrt(SR[xR_max]^2 - SR[xRm]^2)
+    (2) (\alpha_{H,t} / \sigma_{\epsilon, H, t})^2 := SR[xR^H]^2 = SR[xR_max]^2 - SR[xRm]^2
+    (3) SR[xR^H]^2 + SR[xRm]^2 = SR[xR_max]^2
+
+And from the 
