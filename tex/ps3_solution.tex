@@ -250,7 +250,16 @@ where
 %    hedging portfolio as the single asset. As written, the weight on R^H_{t+1} is identified only
 %    for this particular choice of omega^H_{j,t}.
 %  - The gross return R^H_{j,t+1} (and hence R^H_{t+1}) is still not defined (see part (1)).
-%  - The derivation stops before Eq. 1.14; the SR[.] step is not yet written.
+%  - Restatement of Eq. 1.14 (added later in spec/q1d.md; typeset below the chain):
+%    * Line 2 introduces SR[xR^H] with ":=" (a definition). That alpha_{H,t}/sigma_{epsilon,H,t} is the
+%      Sharpe ratio of xR^H is not a definition; it follows from the moments of xR^H given in the
+%      task, and the text does not say so. (The task itself writes that volatility as both
+%      sigma_{epsilon,t} and sigma_{epsilon,H,t}; see Interaction 9.)
+%    * Going back from the squared form (lines 2-3) to Eq. 1.14 (line 1) needs a sign condition to
+%      pick the root; the text does not state which assumption provides it.
+%    * The lines show that Eq. 1.14 is equivalent to line 3; line 3 itself is not yet derived from
+%      Eq. 1.15 (the SR[.] step of Footnote 1 is not yet written).
+%    * A trailing unfinished sentence in spec/q1d.md ("And from the") was not typeset.
 From Equation 1.12,
 \begin{align*}
   R_{max,t+1}
@@ -266,6 +275,13 @@ where
   \sum_{j=1}^{J} \omega^H_{j,t} = 1, \qquad\text{and}\qquad
   R^H_{t+1} = \sum_{j=1}^{J} \omega^H_{j,t} \cdot R^H_{j,t+1}.
 \]
+
+Equation 1.14 can be expressed equivalently as shown below:
+\begin{align*}
+  \frac{\alpha_{H,t}}{\sigma_{\epsilon,H,t}} &= \sqrt{\SR[xR_{max}]^2 - \SR[xR_m]^2} \\
+  \left( \frac{\alpha_{H,t}}{\sigma_{\epsilon,H,t}} \right)^2 &:= \SR[xR^H]^2 = \SR[xR_{max}]^2 - \SR[xR_m]^2 \\
+  \SR[xR^H]^2 + \SR[xR_m]^2 &= \SR[xR_{max}]^2.
+\end{align*}
 
 \ph{[Derivation of Equation 1.14 to be completed by the student.]}
 

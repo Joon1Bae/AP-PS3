@@ -339,3 +339,36 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Type of assistance:** math review; formatting/translation (re-layout and transcription into LaTeX)
 - **Grouped follow-up requests:** none
 - **Git commit after:** 7e2fc597b0dd2a893a9f2bac7ea8515c12566b83
+
+## Interaction 11 — Q1(d) — 2026-11-03 21:07
+
+- **Problem set item:** Q1(d), part (2)
+- **Substantive prompt (verbatim):** "I just added further solutions on it.
+  Please take a look and reflect this on my solution file."
+- **Purpose:** Check the lines the student added to spec/q1d.md (part (2)) and typeset them in
+  tex/ps3_solution.tex.
+- **Git commit before:** 4f383335ca656e877b67be7e0bc281a396cfab40 (this snapshot also recorded a
+  tex/ps3_solution.pdf recompiled by the student; note that the Interaction 10 "TP after" snapshot
+  had already captured a partial first line, "(1) \alpha_H", that the student was typing at the
+  time)
+- **Assistance provided:** Math review of the three added lines, which restate Eq. 1.14 in squared
+  form. Formatting: typeset them as an aligned block after the part (2) chain, before the red
+  placeholder for the remaining derivation; a trailing unfinished sentence ("And from the") was not
+  typeset. No mathematical step was added, removed, or corrected. Added the diagnoses as LaTeX
+  comments in the part (2) flag block, without corrected expressions. Compiled with tectonic
+  (output kept outside the repo).
+- **Files inspected:** spec/q1d.md, tex/ps3_solution.tex
+- **Files directly modified by AI:** tex/ps3_solution.tex (Q1(d) part (2): new aligned block and
+  updated flag comment), AI_INTERACTIONS.md (this entry)
+- **Errors, omissions, or ambiguities identified:**
+  1. Line 2 uses ":=" (definition) for the Sharpe ratio of xR^H; that equality is not a definition
+     but follows from the moments of xR^H given in the task, and the text does not say so.
+  2. Returning from the squared form to Eq. 1.14 requires a sign condition to select the root; the
+     text does not state which assumption provides it.
+  3. The added lines establish only that Eq. 1.14 is equivalent to the squared identity; that
+     identity is not yet derived from Eq. 1.15.
+  4. Earlier part (1) and part (2) issues (Interactions 8 and 10) remain open in the student's file.
+- **Substantive mathematical / economic / empirical suggestions made:** only the diagnoses above;
+  no corrected expression supplied.
+- **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
+- **Grouped follow-up requests:** none
