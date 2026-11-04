@@ -520,3 +520,4 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Substantive mathematical / economic / empirical suggestions made:** none
 - **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
 - **Grouped follow-up requests:** none
+- **Git commit after:** 699146ced69d6a5b3e2aaeb92f79a49ef4937768
