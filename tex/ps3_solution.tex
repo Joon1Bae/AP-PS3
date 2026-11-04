@@ -269,10 +269,11 @@ where
 %  - The mean and variance use xR_{max,t+1} = (1 - pi_{H,t}) xR_{m,t+1} + pi_{H,t} xR^H_{t+1} without
 %    stating it (this ties back to the undefined gross return R^H_{t+1}).
 %  - (Variance, first equality: market term revised by the student; Interaction 16.)
-%  - The variance has no covariance term; the assumption removing it is not stated.
+%  - (Covariance term: explained by the student's note; Interaction 18.) In the note, "xR" refers to
+%    the hedging portfolio xR^H, and the residual is dated t where xR^H_{j,t+1} involves
+%    epsilon_{j,t+1}; the note also does not say why alpha_{j,t} contributes no covariance.
+%  - (SR[xR^H]^2 in Step 3 and SR[xR_max]^2 in Step 6 were added by the student; Interaction 18.)
 %  Conclusion
-%  - "We can easily check": SR[xR^H]^2 and SR[xR_max]^2 are not computed from Steps 3 and 6, so the
-%    final identity is asserted rather than shown.
 %  - The text does not close the argument: it does not state that the final identity gives Eq. 1.14
 %    (via Step 2 and the sign condition noted there).
 \textit{Step 1: the market and the hedging portfolio.} From Equation 1.12,
@@ -310,6 +311,10 @@ we can rewrite $\alpha_{H,t}$ and $\sigma^2_{\epsilon,H,t}$ as
   \sigma^2_{\epsilon,H,t} &= \sum_{j=1}^{J} (\omega^H_{j,t})^2 \cdot \sigma^2_{\epsilon,j,t}
     = \frac{\sum_{j=1}^{J} \alpha^2_{j,t}/\sigma^2_{\epsilon,j,t}}{\left( \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t} \right)^2}.
 \end{align*}
+Therefore,
+\[
+  \SR[xR^H]^2 = \sum_{j=1}^{J} \frac{\alpha^2_{j,t}}{\sigma^2_{\epsilon,j,t}}.
+\]
 
 \textit{Step 4: moments of the market.} $\E_t[xR_m] = \mu_{m,t}$ and $\Var_t[xR_m] = \sigma^2_{m,t}$.
 Therefore,
@@ -336,6 +341,13 @@ Therefore,
   &= (1 - \pi_{H,t})^2 \cdot \sigma^2_{m,t} + \pi^2_{H,t} \cdot \sigma^2_{\epsilon,H,t} \\
   &= \frac{\mu^2_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha^2_{k,t}/\sigma^2_{\epsilon,k,t}}{\left( \mu_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t} \right)^2}.
 \end{align*}
+Note that $\Cov_t[xR_m, xR^H] = 0$ because $xR$ is a linear combination of
+$\alpha_{j,t} + \epsilon_{j,t}$, and for every $j$, $\Cov_t[xR_m, \alpha_j + \epsilon_j] = 0$ holds.
+Therefore,
+\[
+  \SR[xR_{max}]^2 = \frac{\E_t[xR_{max}]^2}{\Var_t[xR_{max}]}
+  = \frac{\mu^2_{m,t}}{\sigma^2_{m,t}} + \sum_{k=1}^{J} \frac{\alpha^2_{k,t}}{\sigma^2_{\epsilon,k,t}}.
+\]
 
 \textit{Conclusion.} Therefore, we can easily check that
 \[

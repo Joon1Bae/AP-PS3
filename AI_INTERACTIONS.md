@@ -554,3 +554,31 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Type of assistance:** math review
 - **Grouped follow-up requests:** none
 - **Git commit after:** c5759075da7738bb2ddedbc36e2b88a6a50e9046
+
+## Interaction 18 — Q1(d) — 2026-11-03 22:05
+
+- **Problem set item:** Q1(d), part (2)
+- **Substantive prompt (verbatim):** "I added some details.
+  Could you take a look and reflect it in the .tex file?"
+- **Purpose:** Check the details the student added to part (2) in spec/q1d.md and typeset them.
+- **Git commit before:** fdbd441a2958812826168271379e7d9d68193ce1
+- **Assistance provided:** Math review of the additions: verified SR[xR^H]^2, SR[xR_max]^2 (squared
+  mean over variance), and the covariance note. Formatting: added SR[xR^H]^2 at the end of Step 3,
+  and the covariance note and SR[xR_max]^2 at the end of Step 6, keeping the student's expressions and
+  wording ("But," rendered as "and"; the source typo "\alph" rendered as alpha). Updated the part (2)
+  flag comment: marked the computed Sharpe ratios and the covariance explanation as added by the
+  student, and flagged the slips in the note. Compiled with tectonic (output kept outside the repo).
+- **Files inspected:** spec/q1d.md, tex/ps3_solution.tex
+- **Files directly modified by AI:** tex/ps3_solution.tex (Steps 3 and 6 of Q1(d)(2), flag comment),
+  AI_INTERACTIONS.md (this entry)
+- **Errors, omissions, or ambiguities identified:**
+  1. Notation (covariance note): "xR" is used where the hedging portfolio xR^H is meant, and the
+     residual is dated t although xR^H_{j,t+1} involves epsilon_{j,t+1}.
+  2. Omission (covariance note): it does not say why alpha_{j,t} contributes no covariance.
+  3. Remaining from Interactions 15 and 17: the argument is not closed back to Eq. 1.14 (sign
+     condition); ":=" for SR[xR^H]; no cross terms in Var_t[xR^H] justified; identification of pi_{H,t};
+     the xR_max decomposition; the part (1) errors; the particular choice of omega^H_{j,t}.
+- **Substantive mathematical / economic / empirical suggestions made:** only the diagnoses above;
+  no corrected expression supplied.
+- **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
+- **Grouped follow-up requests:** none
