@@ -521,3 +521,35 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
 - **Grouped follow-up requests:** none
 - **Git commit after:** 699146ced69d6a5b3e2aaeb92f79a49ef4937768
+
+## Interaction 17 — Q1(d) — 2026-11-03 22:00
+
+- **Problem set item:** Q1(d), parts (1) and (2)
+- **Substantive prompt (verbatim):** "Is there anything I made a mistake?"
+- **Purpose:** Student asked for a full review of their Q1(d) derivation in spec/q1d.md.
+- **Git commit before:** c741dd6358333138dcdb4bd75544a9ed84ef23e5 (this snapshot also recorded a
+  new, unfinished line 7 in spec/q1d.md: "Therefore, SR^2[xR_{max}] = E^2_t[xR_max] / Var_t{xR_max} =")
+- **Assistance provided:** Math review of the whole derivation. Reported that no computational
+  error remains in part (2); listed the remaining notation errors in part (1) and the remaining
+  omissions and approach point in both parts, each with why it matters and without corrected
+  expressions. Noted that line 7 is unfinished. No files other than this log were changed.
+- **Files inspected:** spec/q1d.md
+- **Files directly modified by AI:** AI_INTERACTIONS.md (this entry)
+- **Errors, omissions, or ambiguities identified:**
+  1. Error (part 1): the definition of the i-th hedging strategy uses xR_{j,t+1} on the right-hand side.
+  2. Error (part 1): the "(1.12)-like equation" and the final R_max line use the original assets and
+     returns dated t (xR_{j,t}, xR_{m,t}, R_{j,t}, R_{m,t}), not the hedging strategies and returns
+     dated t+1 that the asset vector holds and Eq. 1.12 uses; as written, the line is not Eq. 1.12.
+  3. Notation (parts 1 and 2): denominator sums without limits that reuse the free index j.
+  4. Omissions (part 1): zero covariances not justified; elements of the Eq. 1.7 weights not computed;
+     how R_{o,t+1} drops out and how the gross return of a hedging strategy is defined not shown.
+  5. Omissions (part 2): condition for dividing by (1 - omega_{m,t}); why the hedging weights sum to
+     one; ":=" for the Sharpe ratio of xR^H; zero covariance terms in both variances; identification of
+     pi_{H,t} from Eq. 1.15; the excess-return decomposition of xR_max; the two squared Sharpe ratios
+     not computed (line 7 unfinished); the link back to Eq. 1.14 and the sign condition.
+  6. Approach (part 2): Eq. 1.14 is shown only for one particular choice of omega^H_{j,t}, while the
+     task allows general weights (Interaction 10).
+- **Substantive mathematical / economic / empirical suggestions made:** only the diagnoses above;
+  no corrected expression supplied.
+- **Type of assistance:** math review
+- **Grouped follow-up requests:** none
