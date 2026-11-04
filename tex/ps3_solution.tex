@@ -258,7 +258,19 @@ where
 %      pick the root; the text does not state which assumption provides it.
 %    * The lines show that Eq. 1.14 is equivalent to line 3; line 3 itself is not yet derived from
 %      Eq. 1.15 (the SR[.] step of Footnote 1 is not yet written).
-%    * A trailing unfinished sentence in spec/q1d.md ("And from the") was not typeset.
+%    * A trailing unfinished sentence in spec/q1d.md ("And from the") was not typeset; the student
+%      later completed it (Interaction 13).
+%  - Expressions for alpha_{H,t} and the hedging portfolio's volatility (added in Interaction 13):
+%    * The expression for omega^H_{j,t} is called a "definition"; it is obtained by combining the
+%      chain above (line 4) with the part (1) weights, and the text does not say so. Its
+%      denominator sum again has no limits and reuses the index j.
+%    * Second line: the left-hand side is written sigma_{epsilon,H,t} (a volatility), while the
+%      right-hand side, a sum of squared weights times variances, is a variance; the sentence
+%      introducing it also refers to sigma^2_{epsilon,H,t}.
+%    * Second line: the variance has no cross terms; the text does not state which assumption
+%      removes them. It also uses sigma_{epsilon,j,t} where the task writes sigma_{epsilon,t};
+%      state the reading adopted (see Interaction 9).
+%    * The approach point above (one particular choice of omega^H_{j,t}) still applies.
 From Equation 1.12,
 \begin{align*}
   R_{max,t+1}
@@ -280,6 +292,18 @@ Equation 1.14 can be expressed equivalently as shown below:
   \frac{\alpha_{H,t}}{\sigma_{\epsilon,H,t}} &= \sqrt{\SR[xR_{max}]^2 - \SR[xR_m]^2} \\
   \left( \frac{\alpha_{H,t}}{\sigma_{\epsilon,H,t}} \right)^2 &:= \SR[xR^H]^2 = \SR[xR_{max}]^2 - \SR[xR_m]^2 \\
   \SR[xR^H]^2 + \SR[xR_m]^2 &= \SR[xR_{max}]^2.
+\end{align*}
+
+And from the definition of
+\[
+  \omega^H_{j,t} = \frac{\alpha_{j,t}/\sigma^2_{\epsilon,j,t}}{\sum \alpha_{j,t}/\sigma^2_{\epsilon,j,t}},
+\]
+we can rewrite $\alpha_{H,t}$ and $\sigma^2_{\epsilon,H,t}$ as follows:
+\begin{align*}
+  \alpha_{H,t} &= \sum \omega^H_{j,t} \cdot \alpha_{j,t}
+    = \frac{\sum_{j=1}^{J} \alpha^2_{j,t}/\sigma^2_{\epsilon,j,t}}{\sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}}, \\
+  \sigma_{\epsilon,H,t} &= \sum_{j=1}^{J} (\omega^H_{j,t})^2 \cdot \sigma^2_{\epsilon,j,t}
+    = \frac{\sum_{j=1}^{J} \alpha^2_{j,t}/\sigma^2_{\epsilon,j,t}}{\left( \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t} \right)^2}.
 \end{align*}
 
 \ph{[Derivation of Equation 1.14 to be completed by the student.]}
