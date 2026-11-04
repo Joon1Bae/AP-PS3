@@ -49,3 +49,17 @@ And from the definition of \omega^H_{j, t} = \alpha_{j, t} / \sigma^2_{epsilon, 
     1. \alpha_{H, t} = \Sigma \omega^H_{j, t} * \alpha_{j, t} = \Sigma^J_{j=1} (\alpha^2_{j, t} / \sigma^2_{epsilon, j, t}) / (\Sigma^J_{k=1} (\alpha_{k, t} / \sigma^2_{epsilon, k, t}))
 
     2. \sigma^2_{epsilon, H, t} = \Sigma^J_{j=1} ((\omega^H_{j, t})^2 * \sigma^2_{epsilon, j, t}) = \Sigma^J_{j=1} (\alpha^2_{j, t} / \sigma^2_{epsilon, j, t}) / (\Sigma^J_{k=1} (\alpha_{k, t} / \sigma^2_{epsilon, k, t}))^2
+
+    3. E_t[xR_m] = \mu_{m, t} and Var_t{xR_m} = \sigma^2_{m, t}. Therefore, SR^2[xR_m] = \mu_{m, t}^2 / \sigma^2_{m, t}
+
+    4. And we know that
+        (1) 1 - \pi_{H, t} = \mu_{m, t} / \sigma^2_{m, t} / (\mu_{m, t} / \sigma^2_{m, t} + \Sigma^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t})
+
+        (2) \pi_{H, t} = \Sigma^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t} / (\mu_{m, t} / \sigma^2_{m, t} + \Sigma^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t})
+
+    5. E_t[xR_max] = (1 - \pi_{H, t}) * \mu_{m,t} + \pi_{H, t} * \alpha_{H, t} = \mu_{m, t} / \sigma^2_{m, t} / (\mu_{m, t} / \sigma^2_{m, t} + \Sigma^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t}) * \mu_{m,t} + \Sigma^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t} / (\mu_{m, t} / \sigma^2_{m, t} + \Sigma^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t}) * \Sigma^J_{j=1} (\alpha^2_{j, t} / \sigma^2_{epsilon, j, t}) / (\Sigma^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t}) = (\mu^2_{m, t} / \sigma^2_{m, t} + \Sigma^J_{k=1} \alpha^2_{k, t} / \sigma^2_{\epsilon, k, t}) / ((\mu_{m, t} / \sigma^2_{m, t} + \Sigma^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t}))
+
+    6. Var_t{xR_max} = (1 - \pi_{H, t})^2 * \mu^2_{m,t} + \pi^2_{H, t} * \sigma^2_{\epsilon, H, t} = (\mu^2_{m, t} / \sigma^2_{m, t} + \Sigma^J_{k=1} alpha^2_{k, t} / sigma^2_{\epsilon, k, t}) / (\mu_{m, t} / \sigma^2_{m, t} + \Sigma^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t})^2
+
+
+Therefore, we can easily check that SR^2[xR_m] + SR^2[xR^H] = SR^2[xR_{max}].
