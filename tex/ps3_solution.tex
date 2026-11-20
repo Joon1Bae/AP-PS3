@@ -73,7 +73,47 @@ which simplifies to
 \end{equation*}
 if a risk-free asset exists (i.e., $R_{o,t+1} = R_{f,t}$).}
 
-\ph{[Answer to be written by the student.]}
+% Typeset by AI from the student's derivation in spec/q1a.md (formatting/transcription;
+% AI_INTERACTIONS.md). No mathematical step was added, removed, or corrected.
+% Items flagged for the student to check (left unchanged; corrections are for the student):
+%  - "Solving for varpi": requires Sigma_{xR,t} to be invertible; the assumption is not stated.
+%  - The FOC is only shown to characterize a stationary point; the text does not argue that it
+%    is a maximum (second-order condition).
+%  - The derivative of varpi_t' Sigma_{xR,t} varpi_t uses the symmetry of Sigma_{xR,t},
+%    which is not mentioned.
+%  - "R_o can be chosen arbitrarily": the problem states R_{o,t+1} != R_{f,t} unless assumed
+%    otherwise; Eq. 1.3 is the case where it is assumed, not a free choice of the baseline asset.
+\textit{Substituting the constraint.} By substituting the constraint
+$R_{\gamma,t+1} = R_{o,t+1} + \varpi_t' xR_{t+1}$ into the objective function, we get
+\begin{align*}
+  \E_t[R_{\gamma,t+1}] &= \E_t[R_o] + \varpi_t' \E_t[xR], \\
+  \Var_t[R_{\gamma,t+1}] &= \Var_t[R_o] + 2\,\varpi_t' \Cov_t[R_o, xR] + \varpi_t' \Sigma_{xR,t} \varpi_t.
+\end{align*}
+So the problem becomes
+\[
+  \max_{\varpi_t}\; \E_t[R_o] + \varpi_t' \E_t[xR]
+  - 0.5 \cdot \gamma_t \cdot \left( \Var_t[R_o] + 2\,\varpi_t' \Cov_t[R_o, xR]
+  + \varpi_t' \Sigma_{xR,t} \varpi_t \right).
+\]
+
+\textit{First-order condition.} Taking the FOC with respect to $\varpi_t$:
+\[
+  \E_t[xR] - \gamma_t \cdot \Cov_t[R_o, xR] - \gamma_t \cdot \Sigma_{xR,t}\, \varpi_{\gamma,t} = 0.
+\]
+Solving for $\varpi_{\gamma,t}$:
+\begin{equation*}
+  \varpi_{\gamma,t} = (1/\gamma_t) \cdot \Sigma^{-1}_{xR,t}\E_t[xR] - \Sigma^{-1}_{xR,t}\Cov_t[R_o, xR].
+  \tag{1.2}
+\end{equation*}
+
+\textit{Risk-free baseline asset.} Since the baseline asset $R_o$ can be chosen arbitrarily, we can
+set $R_{o,t+1} = R_{f,t}$ when a risk-free asset exists. Because $R_{f,t}$ is known at time $t$, its
+conditional covariance with any other asset is zero (i.e., $\Cov_t[R_f, xR] = 0$). Hence,
+Equation 1.2 reduces to
+\begin{equation*}
+  \varpi_{\gamma,t} = (1/\gamma_t) \cdot \Sigma^{-1}_{xR,t}\E_t[xR].
+  \tag{1.3}
+\end{equation*}
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q1b}
