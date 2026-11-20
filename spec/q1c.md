@@ -19,3 +19,16 @@ Since \sigma_p^2 / \mu_p is a scalar, \varpi_{max, t} is proportional to \Sigma^
 Hence,
 
     \varpi_{max, t} = \Sigma^{-1}_{xR, t} E_t[xR] / (1' \Sigma^{-1}_{xR, t} E_t[xR])    (1.7)
+
+
+
+### 2. Then, show that (1.8) where xRmax,t+1 = \omega_{max,t} = xR_{t+1}
+
+Let xR_{max, t+1} = \varpi_{max, t}' xR_{t+1}. Using Equation 1.7 and the symmetry of \Sigma^{-1}_{xR, t}:
+
+    E_t[xR_{max}] = \varpi_{max, t}' E_t[xR]
+                  = E_t[xR]' \Sigma^{-1}_{xR, t} E_t[xR] / (1' \Sigma^{-1}_{xR, t} E_t[xR])
+
+    Var_t[xR_{max}] = \varpi_{max, t}' \Sigma_{xR, t} \varpi_{max, t}
+                    = E_t[xR]' \Sigma^{-1}_{xR, t} \Sigma_{xR, t} \Sigma^{-1}_{xR, t} E_t[xR] / (1' \Sigma^{-1}_{xR, t} E_t[xR])^2
+                    = E_t[xR]' \Sigma^{-1}_{xR, t} E_t[xR] / (1' \Sigma^{-1}_{xR, t} E_t[xR])^2    (1.8)
