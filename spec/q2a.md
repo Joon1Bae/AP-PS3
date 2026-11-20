@@ -55,3 +55,28 @@ Multiplying both sides by exp(a_t), where a_t is known at time t:
 with
 
     m_{t+1} = a_t - \gamma * r_{w, t+1} - (\gamma - 1) * vw_{t+1}    (2.4)
+
+
+# 3. Assuming log returns and vware jointly normally distributed (conditionally), show that Equation 2.3 implies Et[xrj] + 0.5·(Vart[rj]−Vart[ro]) = γ·Covt[rw,xrj] + (γ−1)·Covt[vw,xrj]
+
+Since xR_{j, t+1} = R_{j, t+1} - R_{o, t+1}, Equation 2.3 can be written as
+
+    E_t[e^{m_{t+1}} * R_{j, t+1}] = E_t[e^{m_{t+1}} * R_{o, t+1}]
+    => E_t[e^{m_{t+1} + r_{j, t+1}}] = E_t[e^{m_{t+1} + r_{o, t+1}}]
+
+Since m_{t+1} is linear in r_{w, t+1} and vw_{t+1}, joint normality of log returns and vw implies that m_{t+1} + r_{j, t+1} and m_{t+1} + r_{o, t+1} are normal. Using E[e^X] = e^{E[X] + 0.5 * Var[X]} for normal X:
+
+    exp(E_t[m + r_j] + 0.5 * Var_t[m + r_j]) = exp(E_t[m + r_o] + 0.5 * Var_t[m + r_o])
+
+Taking logs on both sides:
+
+    E_t[m] + E_t[r_j] + 0.5 * Var_t[m] + 0.5 * Var_t[r_j] + Cov_t[m, r_j] = E_t[m] + E_t[r_o] + 0.5 * Var_t[m] + 0.5 * Var_t[r_o] + Cov_t[m, r_o]
+    => E_t[xr_j] + 0.5 * (Var_t[r_j] - Var_t[r_o]) = -Cov_t[m, xr_j]
+
+where xr_{j, t} = r_{j, t} - r_{o, t}. Plugging in Equation 2.4 (a_t is known at time t, so it drops out of the covariance):
+
+    -Cov_t[m, xr_j] = -Cov_t[a_t - \gamma * r_w - (\gamma - 1) * vw, xr_j] = \gamma * Cov_t[r_w, xr_j] + (\gamma - 1) * Cov_t[vw, xr_j]
+
+Hence,
+
+    E_t[xr_j] + 0.5 * (Var_t[r_j] - Var_t[r_o]) = \gamma * Cov_t[r_w, xr_j] + (\gamma - 1) * Cov_t[vw, xr_j]    (2.5)
