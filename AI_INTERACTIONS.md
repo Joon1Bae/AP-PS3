@@ -652,3 +652,37 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
 - **Grouped follow-up requests:** none
 - **Git commit after:** 7859403b6848e7cce2ca35e7792fd8b412bd6ea0
+
+## Interaction 21 — Q1(b) — 2026-11-20 14:04
+
+- **Problem set item:** Q1(b), part (2)
+- **Substantive prompt (verbatim):** "I just added some concern you mentioned. 
+  So please take a look"
+- **Purpose:** Check the student's revision of part (2) in spec/q1b.md (zero-beta baseline asset
+  closing the gap between Cov_t[R_w, xR_w] and Var_t[R_w]) and typeset it.
+- **Git commit before:** e553ea1207c7388cd43d6dc0dd52a84c5be1f305
+- **Assistance provided:** Math review of the added step: verified
+  Cov_t[R_w, xR_w] = Var_t[R_w] - Cov_t[R_w, R_o] and that, with Cov_t[R_w, R_o] = 0, the result
+  is Eq. 1.5 with the problem's beta_{j,t}; confirmed that an assumption on R_o is needed for this
+  link. Formatting: added the student's step ("Zero-beta baseline asset") to Q1(b)(2) in
+  tex/ps3_solution.tex, keeping the student's wording; updated the part (2) flag comment (gap from
+  Interaction 20 marked as closed by the student; new items below added). Part (1) was not changed
+  by the student and remains incomplete. Compiled with tectonic (output kept outside the repo). The
+  student had not invoked /TP for this request; the student was reminded and the /TP procedure was
+  run.
+- **Files inspected:** spec/q1b.md, tex/ps3_solution.tex, AI_INTERACTIONS.md
+- **Files directly modified by AI:** tex/ps3_solution.tex (Q1(b)(2) added step and flag comment),
+  AI_INTERACTIONS.md (this entry)
+- **Errors, omissions, or ambiguities identified:**
+  1. Wording/logic: "the baseline asset R_o can be chosen arbitrarily" conflicts with the setup,
+     where R_o is a given baseline asset with R_{o,t+1} != R_{f,t}; Cov_t[R_w, R_o] = 0 is an
+     additional assumption and should be presented as one. If the baseline is re-chosen, xR,
+     varpi_{m,t}, and Eq. 1.4 are defined relative to the new baseline, which the text does not say.
+  2. Omission: existence of an asset with Cov_t[R_w, R_o] = 0 is assumed, not shown.
+  3. Still open from Interaction 20: varpi_{m,j,t} and xR_w undefined; part (1) missing the step to
+     Eq. 1.4.
+- **Substantive mathematical / economic / empirical suggestions made:** only the diagnoses above;
+  no corrected expression or missing step supplied.
+- **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
+- **Grouped follow-up requests:** none
+- **Git commit after:** PENDING

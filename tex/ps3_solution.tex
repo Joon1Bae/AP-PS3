@@ -152,10 +152,13 @@ Multiplying both sides by $\gamma_t \cdot \Sigma_{xR,t}$:
 % Typeset by AI from the student's derivation in spec/q1b.md (formatting/transcription;
 % AI_INTERACTIONS.md). No mathematical step was added, removed, or corrected.
 % Items flagged for the student to check (left unchanged; corrections are for the student):
-%  - Final line: the denominator is Cov_t[R_w, xR_w], whereas beta_{j,t} in Eq. 1.5 is defined
-%    with Var_t[R_w]. Since xR_w = R_w - R_o, the two differ by a term involving the covariance
-%    of R_o with R_w, so the result is not yet Eq. 1.5; the student must argue the link (and
-%    whether any assumption is needed for it).
+%  - (Interaction 20) Gap between Cov_t[R_w, xR_w] and Var_t[R_w]: closed by the student in the
+%    "Zero-beta baseline asset" step (Interaction 21).
+%  - Zero-beta step: "R_o can be chosen arbitrarily" conflicts with the problem's setup, where R_o
+%    is a given baseline asset with R_{o,t+1} != R_{f,t}; Cov_t[R_w, R_o] = 0 is an additional
+%    assumption and should be presented as one. If the baseline is re-chosen, xR, varpi_{m,t},
+%    and Eq. 1.4 are all defined relative to the new baseline; the text does not say so.
+%  - Zero-beta step: the existence of an asset with Cov_t[R_w, R_o] = 0 is assumed, not shown.
 %  - Notation: varpi_{m,j,t} (j-th element of varpi_{m,t}) and xR_w = R_w - R_o are used
 %    without being defined.
 \textit{Aggregating Equation 1.4.} Multiplying Equation 1.4 by $\varpi_{m,j,t}$ for each $j$ and
@@ -178,6 +181,18 @@ so that
   \E_t[xR_j] = \frac{\Cov_t[R_w, xR_j]}{\Cov_t[R_w, xR_w]} \cdot \E_t[xR_w]
   \qquad \forall\, j = 1, 2, \dots, J.
 \]
+
+\textit{Zero-beta baseline asset.} Since the baseline asset $R_o$ can be chosen arbitrarily, we
+choose $R_o$ such that $\Cov_t[R_w, R_o] = 0$ (i.e., a zero-beta asset). Then,
+\[
+  \Cov_t[R_w, xR_w] = \Var_t[R_w] - \Cov_t[R_w, R_o] = \Var_t[R_w].
+\]
+Hence,
+\begin{equation*}
+  \E_t[xR_j] = \frac{\Cov_t[R_w, xR_j]}{\Var_t[R_w]} \cdot \E_t[xR_w] = \beta_{j,t} \cdot \E_t[xR_w]
+  \qquad \forall\, j = 1, 2, \dots, J.
+  \tag{1.5}
+\end{equation*}
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q1c}
