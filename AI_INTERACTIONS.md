@@ -1083,3 +1083,34 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Type of assistance:** economic reasoning review (request to rewrite declined)
 - **Grouped follow-up requests:** none
 - **Git commit after:** efe5bf8d0630b1ba4330b5fe4105bf7c924d17f5
+
+## Interaction 34 — Q2(b) — 2026-11-20 16:28
+
+- **Problem set item:** Q2(b), part (2)
+- **Substantive prompt (verbatim):** "I just revised q2b.md task 2, please typeset it"
+- **Purpose:** Typeset the student's own condensed explanation of Q2(b)(2) (spec/q2b.md, revised by
+  the student after the critique in Interactions 32-33).
+- **Git commit before:** 9c34a4a6eff0c08adf27e0fc1ec027bd6bace0a5
+- **Assistance provided:** Formatting: replaced the earlier transcription in Q2(b)(2) of
+  tex/ps3_solution.tex with the student's revised text, verbatim (math set in LaTeX; two
+  paragraphs as in the spec; wording unchanged). Economic reasoning review: re-checked the revised
+  text against the earlier critique and updated the comment in the .tex (point 1 of Interaction 32
+  resolved; points 2 and 3 open). Compiled with tectonic (output kept outside the repo). The
+  untracked .DS_Store file was excluded from the snapshots. The student had not invoked /TP for
+  this request; the student was reminded and the /TP procedure was run.
+- **Files inspected:** spec/q2b.md, tex/ps3_solution.tex, AI_INTERACTIONS.md
+- **Files directly modified by AI:** tex/ps3_solution.tex (Q2(b)(2) transcription and critique
+  comment), AI_INTERACTIONS.md (this entry)
+- **Errors, omissions, or ambiguities identified:**
+  1. Resolved by the student's revision: the "i.e." equivalence between a non-stochastic vw and
+     zero covariance (Interaction 32, point 1); the redundancies listed in Interaction 33.
+  2. Still open: the (1 - gamma) factor is not discussed (the second term also vanishes when
+     gamma = 1).
+  3. Still open: why a Cov_t[vw, xr]-driven demand is a hedge (what is hedged, in which direction)
+     is not explained.
+- **Substantive mathematical / economic / empirical suggestions made:** only the critique points
+  above; no replacement wording supplied.
+- **Type of assistance:** formatting/translation (transcription into LaTeX); economic reasoning
+  review
+- **Grouped follow-up requests:** none
+- **Git commit after:** PENDING
