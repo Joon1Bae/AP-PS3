@@ -290,7 +290,25 @@ Hence,
 \end{equation*}
 
 \paragraph{(2)}
-\ph{[Answer to be written by the student.]}
+% Typeset by AI from the student's derivation in spec/q1c.md, section 2 (formatting/transcription;
+% AI_INTERACTIONS.md). Presentation organized as in part (1); no mathematical step was added,
+% removed, or corrected. No errors flagged (Interaction 25).
+Let $xR_{max,t+1} = \varpi_{max,t}' xR_{t+1}$. Using Equation 1.7 and the symmetry of
+$\Sigma^{-1}_{xR,t}$:
+
+\textit{Conditional mean.}
+\[
+  \E_t[xR_{max}] = \varpi_{max,t}' \E_t[xR]
+  = \frac{\E_t[xR]'\Sigma^{-1}_{xR,t}\E_t[xR]}{\mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR]}.
+\]
+
+\textit{Conditional variance.}
+\begin{align*}
+  \Var_t[xR_{max}] &= \varpi_{max,t}' \Sigma_{xR,t}\, \varpi_{max,t} \\
+  &= \frac{\E_t[xR]'\Sigma^{-1}_{xR,t}\Sigma_{xR,t}\Sigma^{-1}_{xR,t}\E_t[xR]}{(\mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR])^2} \\
+  &= \frac{\E_t[xR]'\Sigma^{-1}_{xR,t}\E_t[xR]}{(\mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR])^2}.
+  \tag{1.8}
+\end{align*}
 
 \paragraph{(3)}
 \ph{[Answer to be written by the student.]}
