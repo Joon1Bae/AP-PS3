@@ -982,3 +982,31 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Type of assistance:** math review
 - **Grouped follow-up requests:** none
 - **Git commit after:** 54d89a7b979080294bf9c3a97b623b0b7b2fc950
+
+## Interaction 31 — Q2(b) — 2026-11-20 16:15
+
+- **Problem set item:** Q2(b), part (1)
+- **Substantive prompt (verbatim):** "And please write down the solution for it in my .tex file."
+  (sent as a follow-up while Interaction 30 was being recorded; "it" refers to the student's
+  derivation of Eq. 2.7 reviewed in Interaction 30)
+- **Purpose:** Typeset the student's derivation of Eq. 2.7 (spec/q2b.md, unchanged since the review
+  in Interaction 30) in the solution file.
+- **Git commit before:** 5059109784a34c92a005cba3b5386b6bb15066f5
+- **Assistance provided:** Formatting: transcribed the derivation into Q2(b)(1) of
+  tex/ps3_solution.tex, replacing the placeholder, organized into labeled steps (Covariance with
+  the wealth portfolio, Variance term, Plugging into Equation 2.5, Solving for varpi_{w,t}) with
+  aligned equations; the final expression is split over two lines as in the task. The student's
+  steps and wording were kept and no mathematical step was added, removed, or corrected. Added a
+  flag comment listing the open items from Interaction 30. Compiled with tectonic (output kept
+  outside the repo). The untracked .DS_Store file was excluded from the snapshots. A separate /TP
+  cycle was opened because Interaction 30 had already been committed. The student had not invoked
+  /TP for this request; the /TP procedure was run.
+- **Files inspected:** spec/q2b.md, tex/ps3_solution.tex, AI_INTERACTIONS.md
+- **Files directly modified by AI:** tex/ps3_solution.tex (Q2(b)(1) answer and flag comment),
+  AI_INTERACTIONS.md (this entry)
+- **Errors, omissions, or ambiguities identified:** none new; the four items from Interaction 30
+  remain open and are recorded in the flag comment.
+- **Substantive mathematical / economic / empirical suggestions made:** none
+- **Type of assistance:** formatting/translation (transcription into LaTeX)
+- **Grouped follow-up requests:** none
+- **Git commit after:** PENDING

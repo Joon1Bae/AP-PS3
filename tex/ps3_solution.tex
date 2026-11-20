@@ -777,7 +777,63 @@ to show that the investor's optimal allocation from (2a) can be explicitly writt
 \par (3) Assuming $\gamma > 1$, describe the effect of the Intertemporal Hedging Demand on the portfolio allocation of this investor.}
 
 \paragraph{(1)}
-\ph{[Answer to be written by the student.]}
+% Typeset by AI from the student's derivation in spec/q2b.md, section 1 (formatting/transcription;
+% AI_INTERACTIONS.md). Presentation organized into labeled steps with aligned equations, as in
+% Q2(a); no mathematical step was added, removed, or corrected.
+% Items flagged for the student to check (left unchanged; corrections are for the student;
+% see Interaction 30):
+%  - The last step inverts Sigma_{xr,t}; invertibility is not stated.
+%  - Pulling varpi_{w,t} out of the conditional covariance uses that it is known at time t; this is
+%    stated for the constant terms of Eq. 2.6 but not for varpi_{w,t} itself.
+%  - The text does not say that varpi_{w,t} in Eq. 2.6 is the investor's optimal allocation from (2a).
+%  - "Var_t[r] - Var_t[r_o] 1" denotes a vector of variances without defining it.
+\textit{Covariance with the wealth portfolio.} From Equation 2.6, the terms
+$0.5 \cdot \varpi_{w,t}' \mathit{diag}(\Sigma_{xr,t})$ and
+$-0.5 \cdot \varpi_{w,t}' \Sigma_{xr,t} \varpi_{w,t}$ are known at time $t$, so they drop out of the
+conditional covariance. Hence, only $r_{o,t+1} + \varpi_{w,t}' xr_{t+1}$ remains:
+\[
+  \Cov_t[r_w, xr_j] \approx \Cov_t[r_o + \varpi_{w,t}' xr,\; xr_j]
+  = \Cov_t[r_o, xr_j] + \varpi_{w,t}' \Cov_t[xr, xr_j].
+\]
+Stacking over $j = 1, \dots, J$:
+\[
+  \Cov_t[r_w, xr] \approx \Cov_t[r_o, xr] + \Sigma_{xr,t}\, \varpi_{w,t}.
+\]
+
+\textit{Variance term.} Next, the variance term on the left-hand side of Equation 2.5 can be
+rewritten. For each $j$,
+\begin{align*}
+  \Var_t[xr_j] + 2 \cdot \Cov_t[xr_j, r_o]
+  &= \Cov_t[xr_j, xr_j] + 2 \cdot \Cov_t[xr_j, r_o] \\
+  &= \Cov_t[xr_j, r_j] + \Cov_t[xr_j, r_o] \\
+  &= \Cov_t[xr_j, r_j + r_o] \\
+  &= \Cov_t[r_j - r_o, r_j + r_o] \\
+  &= \Var_t[r_j] - \Var_t[r_o],
+\end{align*}
+so that, stacking over $j$,
+\[
+  0.5 \cdot \left( \Var_t[r] - \Var_t[r_o] \cdot \mathbf{1} \right)
+  = 0.5 \cdot \mathit{diag}(\Sigma_{xr,t}) + \Cov_t[r_o, xr].
+\]
+
+\textit{Plugging into Equation 2.5.} Plugging both into Equation 2.5 (stacked over $j$):
+\begin{align*}
+  &\E_t[xr] + 0.5 \cdot \mathit{diag}(\Sigma_{xr,t}) + \Cov_t[r_o, xr] \\
+  &\qquad \approx \gamma \cdot \Cov_t[r_o, xr] + \gamma \cdot \Sigma_{xr,t}\, \varpi_{w,t} + (\gamma - 1) \cdot \Cov_t[vw, xr].
+\end{align*}
+
+\textit{Solving for $\varpi_{w,t}$.}
+\[
+  \gamma \cdot \Sigma_{xr,t}\, \varpi_{w,t} \approx \E_t[xr] + 0.5 \cdot \mathit{diag}(\Sigma_{xr,t})
+  + (1 - \gamma) \cdot \Cov_t[r_o, xr] + (1 - \gamma) \cdot \Cov_t[vw, xr],
+\]
+\begin{equation*}
+  \begin{split}
+  \varpi_{w,t} \approx{} & (1/\gamma) \cdot \Sigma^{-1}_{xr,t} \cdot \left( \E_t[xr] + 0.5 \cdot \mathit{diag}(\Sigma_{xr,t}) + (1 - \gamma) \cdot \Cov_t[r_o, xr] \right) \\
+  & + (1/\gamma) \cdot (1 - \gamma) \cdot \Sigma^{-1}_{xr,t} \cdot \Cov_t[vw, xr].
+  \end{split}
+  \tag{2.7}
+\end{equation*}
 
 \paragraph{(2)}
 \ph{[Answer to be written by the student.]}
