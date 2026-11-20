@@ -1,0 +1,31 @@
+# 1. Show that the investor’s optimal allocation from (2a) can be explicitly written as (2.7)
+
+From Equation 2.6, the terms 0.5 * \varpi_{w, t}' diag(\Sigma_{xr, t}) and -0.5 * \varpi_{w, t}' \Sigma_{xr, t} \varpi_{w, t} are known at time t, so they drop out of the conditional covariance. Hence, only r_{o, t+1} + \varpi_{w, t}' xr_{t+1} remains:
+
+    Cov_t[r_w, xr_j] ≈ Cov_t[r_o + \varpi_{w, t}' xr, xr_j] = Cov_t[r_o, xr_j] + \varpi_{w, t}' Cov_t[xr, xr_j]
+
+Stacking over j = 1, ..., J:
+
+    Cov_t[r_w, xr] ≈ Cov_t[r_o, xr] + \Sigma_{xr, t} \varpi_{w, t}
+
+Next, the variance term on the left-hand side of Equation 2.5 can be rewritten. For each j,
+
+    Var_t[xr_j] + 2 * Cov_t[xr_j, r_o] = Cov_t[xr_j, xr_j] + 2 * Cov_t[xr_j, r_o]
+                                       = Cov_t[xr_j, r_j] + Cov_t[xr_j, r_o]
+                                       = Cov_t[xr_j, r_j + r_o]
+                                       = Cov_t[r_j - r_o, r_j + r_o]
+                                       = Var_t[r_j] - Var_t[r_o]
+
+so that, stacking over j,
+
+    0.5 * (Var_t[r] - Var_t[r_o] * 1) = 0.5 * diag(\Sigma_{xr, t}) + Cov_t[r_o, xr]
+
+Plugging both into Equation 2.5 (stacked over j):
+
+    E_t[xr] + 0.5 * diag(\Sigma_{xr, t}) + Cov_t[r_o, xr] ≈ \gamma * Cov_t[r_o, xr] + \gamma * \Sigma_{xr, t} \varpi_{w, t} + (\gamma - 1) * Cov_t[vw, xr]
+
+Solving for \varpi_{w, t}:
+
+    \gamma * \Sigma_{xr, t} \varpi_{w, t} ≈ E_t[xr] + 0.5 * diag(\Sigma_{xr, t}) + (1 - \gamma) * Cov_t[r_o, xr] + (1 - \gamma) * Cov_t[vw, xr]
+
+    \varpi_{w, t} ≈ (1/\gamma) * \Sigma^{-1}_{xr, t} * (E_t[xr] + 0.5 * diag(\Sigma_{xr, t}) + (1 - \gamma) * Cov_t[r_o, xr]) + (1/\gamma) * (1 - \gamma) * \Sigma^{-1}_{xr, t} * Cov_t[vw, xr]    (2.7)
