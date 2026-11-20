@@ -632,10 +632,89 @@ where $r_{w,t} = \mathit{log}(R_{w,t})$ and $vw_t = \mathit{log}(V_t/W_t)$. [Foo
 where $xr_{j,t} = r_{j,t} - r_{o,t}$.}
 
 \paragraph{(1)}
-\ph{[Answer to be written by the student.]}
+% Typeset by AI from the student's derivation in spec/q2a.md, section 1 (formatting/transcription;
+% AI_INTERACTIONS.md). Presentation organized into labeled steps with aligned equations; no
+% mathematical step was added, removed, or corrected. Notation: the spec's "\omega^bar_t" is
+% rendered as \varpi_t, the symbol of the task (Eq. 2.1).
+% Items flagged for the student to check (left unchanged; corrections are for the student):
+%  - The portfolio FOC divides by delta (W_t - C*_t) / E_t[V^{1-gamma}_{t+1}]; that this factor is
+%    nonzero (W_t - C*_t > 0) is not stated.
+\textit{Setup.} Let $C^*_t$ and $\varpi^*_t$ be the maximizers of the investor's problem. Then,
+\[
+  \mathit{log}(V_t) = (1-\delta) \cdot \mathit{log}(C^*_t)
+  + \frac{\delta}{1-\gamma} \cdot \mathit{log}\!\left( \E_t[V^{1-\gamma}_{t+1}] \right),
+\]
+where $W_{t+1} = R_{w,t+1} \cdot (W_t - C^*_t)$ and $R_{w,t+1} = R_{o,t+1} + \varpi^{*\prime}_t xR_{t+1}$.
+
+\textit{Envelope condition.} Differentiating both sides with respect to $W_t$ and applying the
+envelope theorem (so that $C^*_t$ and $\varpi^*_t$ are held fixed and
+$\partial W_{t+1}/\partial W_t = R_{w,t+1}$), we get
+\begin{align*}
+  \text{(LHS)}\quad & \partial_W \mathit{log}(V(W_t)) = \frac{\partial_W V(W_t)}{V(W_t)}, \\
+  \text{(RHS)}\quad & \delta \cdot \frac{\E_t\!\left[ V(W_{t+1})^{-\gamma} \cdot \partial_W V(W_{t+1}) \cdot R_{w,t+1} \right]}{\E_t\!\left[ V(W_{t+1})^{1-\gamma} \right]}.
+\end{align*}
+
+\textit{FOC with respect to $C_t$} (using $\partial W_{t+1}/\partial C_t = -R_{w,t+1}$):
+\begin{align*}
+  \frac{1-\delta}{C^*_t} + \frac{\delta}{1-\gamma} \cdot
+    \frac{\E_t\!\left[ (1-\gamma) \cdot V(W_{t+1})^{-\gamma} \cdot \partial_W V(W_{t+1}) \cdot (-R_{w,t+1}) \right]}{\E_t\!\left[ V(W_{t+1})^{1-\gamma} \right]} &= 0 \\
+  \Rightarrow\quad \frac{1-\delta}{C^*_t} = \delta \cdot
+    \frac{\E_t\!\left[ V(W_{t+1})^{-\gamma} \cdot \partial_W V(W_{t+1}) \cdot R_{w,t+1} \right]}{\E_t\!\left[ V(W_{t+1})^{1-\gamma} \right]}. &
+\end{align*}
+
+\textit{FOC with respect to $\varpi_t$} (using $\partial W_{t+1}/\partial \varpi_t = (W_t - C^*_t) \cdot xR_{t+1}$):
+\begin{align*}
+  \frac{\delta}{1-\gamma} \cdot
+    \frac{\E_t\!\left[ (1-\gamma) \cdot V(W_{t+1})^{-\gamma} \cdot \partial_W V(W_{t+1}) \cdot (W_t - C^*_t) \cdot xR_{t+1} \right]}{\E_t\!\left[ V(W_{t+1})^{1-\gamma} \right]} &= \mathbf{0} \\
+  \Rightarrow\quad \E_t\!\left[ V(W_{t+1})^{-\gamma} \cdot \partial_W V(W_{t+1}) \cdot xR_{t+1} \right] &= \mathbf{0}.
+\end{align*}
+
+\textit{Optimal consumption.} Combining the FOC with respect to $C_t$ and the envelope condition
+(both right-hand sides are identical):
+\[
+  \frac{\partial_W V(W_t)}{V(W_t)} = \frac{1-\delta}{C^*_t}.
+\]
+Using the conjecture that $V_t/W_t$ is independent of $W_t$ (i.e., $\partial_W V(W_t) = V(W_t)/W_t$):
+\begin{equation*}
+  \frac{1}{W_t} = \frac{1-\delta}{C^*_t}
+  \quad\Rightarrow\quad
+  C^*_t = (1-\delta) \cdot W_t.
+  \tag{2.2}
+\end{equation*}
 
 \paragraph{(2)}
-\ph{[Answer to be written by the student.]}
+% Typeset by AI from the student's derivation in spec/q2a.md, section 2 (formatting/transcription;
+% AI_INTERACTIONS.md). Presentation organized into labeled steps with aligned equations; no
+% mathematical step was added, removed, or corrected. No errors flagged (Interaction 28).
+\textit{Applying the conjecture at $t+1$.} Applying the same conjecture at $t+1$
+($\partial_W V(W_{t+1}) = V(W_{t+1})/W_{t+1}$) to the FOC with respect to $\varpi_t$:
+\[
+  \E_t\!\left[ \frac{V(W_{t+1})^{1-\gamma}}{W_{t+1}} \cdot xR_{t+1} \right] = \mathbf{0}.
+\]
+
+\textit{Rewriting in logs.} Define $vw_{t+1} = \mathit{log}(V_{t+1}/W_{t+1})$, so that
+$V_{t+1} = W_{t+1} \cdot e^{vw_{t+1}}$. Also, by Equation 2.2,
+$W_{t+1} = R_{w,t+1} \cdot (W_t - C^*_t) = \delta \cdot W_t \cdot R_{w,t+1}$. Then,
+\begin{align*}
+  \frac{V(W_{t+1})^{1-\gamma}}{W_{t+1}}
+  &= W_{t+1}^{-\gamma} \cdot e^{(1-\gamma) \cdot vw_{t+1}} \\
+  &= (\delta \cdot W_t)^{-\gamma} \cdot e^{-\gamma \cdot r_{w,t+1} - (\gamma - 1) \cdot vw_{t+1}}.
+\end{align*}
+Since $(\delta \cdot W_t)^{-\gamma} > 0$ is known at time $t$, it can be divided out:
+\[
+  \E_t\!\left[ e^{-\gamma \cdot r_{w,t+1} - (\gamma - 1) \cdot vw_{t+1}} \cdot xR_{t+1} \right] = \mathbf{0}.
+\]
+
+\textit{Euler equation.} Multiplying both sides by $e^{a_t}$, where $a_t$ is known at time $t$:
+\begin{equation*}
+  \mathbf{0} = \E_t[e^{m_{t+1}} \cdot xR_{t+1}]
+  \tag{2.3}
+\end{equation*}
+with
+\begin{equation*}
+  m_{t+1} = a_t - \gamma \cdot r_{w,t+1} - (\gamma - 1) \cdot vw_{t+1}.
+  \tag{2.4}
+\end{equation*}
 
 \paragraph{(3)}
 \ph{[Answer to be written by the student.]}

@@ -885,3 +885,38 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
 - **Grouped follow-up requests:** none
 - **Git commit after:** cfd42bc6f745771ee8099b4dbf51ff4721664bb9
+
+## Interaction 28 — Q2(a) — 2026-11-20 15:21
+
+- **Problem set item:** Q2(a), parts (1) and (2)
+- **Substantive prompt (verbatim):** "I just added some derviation steps for q2a.
+  Please take a look and write it down on my solution file."
+- **Purpose:** Check the student's derivations of Eq. 2.2 (part (1)) and Eq. 2.3-2.4 (part (2)) in
+  spec/q2a.md and typeset them. Part (3) has not been written by the student.
+- **Git commit before:** 42d17b35df3f7f0a7268e669d9ab4de77fe1c4bf
+- **Assistance provided:** Math review. Part (1): verified the envelope condition, the FOCs with
+  respect to C_t and varpi_t (including the derivatives of W_{t+1}), the combination of the
+  consumption FOC with the envelope condition, and the use of the conjecture
+  partial_W V = V/W to obtain Eq. 2.2. Part (2): verified V^{-gamma} partial_W V = V^{1-gamma}/W at
+  t+1, the rewriting with vw_{t+1} and W_{t+1} = delta W_t R_{w,t+1}, dividing out
+  (delta W_t)^{-gamma}, and multiplying by e^{a_t} to obtain Eq. 2.3-2.4. No algebraic error found.
+  Formatting: transcribed both parts into Q2(a) of tex/ps3_solution.tex, replacing the placeholders,
+  with labeled steps and aligned equations; the student's steps and wording were kept and no step
+  was added, removed, or corrected. Notation: the spec's "\omega^bar_t" was rendered as \varpi_t, the
+  symbol used in the task. Part (3) placeholder left in place. Compiled with tectonic (output kept
+  outside the repo). The untracked .DS_Store file was excluded from the snapshots. The student had
+  not invoked /TP for this request; the student was reminded and the /TP procedure was run.
+- **Files inspected:** spec/q2a.md, tex/ps3_solution.tex, AI_INTERACTIONS.md
+- **Files directly modified by AI:** tex/ps3_solution.tex (Q2(a)(1)-(2) answer and comments),
+  AI_INTERACTIONS.md (this entry)
+- **Errors, omissions, or ambiguities identified:**
+  1. Part (1), minor omission: the portfolio FOC divides by a factor containing (W_t - C*_t); that it
+     is nonzero is not stated.
+  2. Correction to Interaction 27 (that entry is committed and is not edited): its text and the
+     Q1(d) comment in the .tex say the earlier Q1(d) flags came from "Interactions 7-18";
+     Interaction 7 was the skeleton, so the range is Interactions 8-18.
+- **Substantive mathematical / economic / empirical suggestions made:** only the diagnosis above;
+  no corrected expression supplied.
+- **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
+- **Grouped follow-up requests:** none
+- **Git commit after:** PENDING
