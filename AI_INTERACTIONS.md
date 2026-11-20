@@ -718,3 +718,38 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
 - **Grouped follow-up requests:** none
 - **Git commit after:** 58fb05a3e1448dad9895c1371bf57d7af903a65e
+
+## Interaction 23 — Q1(c) — 2026-11-20 14:20
+
+- **Problem set item:** Q1(c), part (1)
+- **Substantive prompt (verbatim):** "Could you first take a look q1c.md?
+
+  I just wrote down the derivation for task 1 of question 1c."
+- **Purpose:** Check the student's derivation of Eq. 1.7 in spec/q1c.md (review only; the student
+  asked to look at it first, so nothing was typeset).
+- **Git commit before:** 35016399bd7c73e79934b6a0fa8b6eb4e41c2d62
+- **Assistance provided:** Math review: verified the derivatives of mu_p and sigma_p, the
+  quotient-rule FOC, the solution proportional to Sigma^{-1}_{xR,t} E_t[xR], and the normalization
+  step leading to Eq. 1.7; no algebraic error found. Identified the omissions listed below. No file
+  other than this log was modified. The student had not invoked /TP for this request; the student
+  was reminded and the /TP procedure was run.
+- **Files inspected:** spec/q1c.md, AI_INTERACTIONS.md
+- **Files directly modified by AI:** AI_INTERACTIONS.md (this entry)
+- **Errors, omissions, or ambiguities identified:**
+  1. Omission: dividing by mu_p and inverting Sigma_{xR,t} require mu_p != 0 and Sigma_{xR,t}
+     invertible; neither is stated.
+  2. Omission: the normalization step divides by 1' Sigma^{-1}_{xR,t} E_t[xR], which must be
+     nonzero; not stated.
+  3. Omission: the text does not explain why imposing 1' varpi = 1 is innocuous, i.e., that the
+     Sharpe ratio is unchanged when varpi_t is rescaled, which is also why the FOC pins down only
+     the direction of varpi_t.
+  4. Gap: the FOC identifies stationary points only. Because a negative multiple of a portfolio has
+     the opposite Sharpe ratio, the same direction also yields the minimum Sharpe ratio; whether the
+     normalized solution is the maximum depends on the sign of the scaling factor, which the
+     derivation does not address.
+  5. Minor: the derivative of sigma_p uses the symmetry of Sigma_{xR,t}; not mentioned.
+- **Substantive mathematical / economic / empirical suggestions made:** only the diagnoses above;
+  no corrected expression or added step supplied.
+- **Type of assistance:** math review
+- **Grouped follow-up requests:** none
+- **Git commit after:** PENDING
