@@ -952,3 +952,33 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
 - **Grouped follow-up requests:** none
 - **Git commit after:** 11dc2d660a0b9798d54995108af486cc80480839
+
+## Interaction 30 — Q2(b) — 2026-11-20 16:15
+
+- **Problem set item:** Q2(b), part (1)
+- **Substantive prompt (verbatim):** "Can you take a look at my solution for part a for question 2b."
+- **Purpose:** Check the student's derivation of Eq. 2.7 in spec/q2b.md (review only; no
+  typesetting requested). "Part a" was read as task (1) of Q2(b), the only part in the spec.
+- **Git commit before:** af8e1a7709ece62bf1fdd0c49c1df20e6d5d15f5
+- **Assistance provided:** Math review: verified that the known-at-t terms of Eq. 2.6 drop out of
+  the covariance, Cov_t[r_w, xr] = Cov_t[r_o, xr] + Sigma_{xr,t} varpi_{w,t} after stacking, the
+  identity Var_t[xr_j] + 2 Cov_t[xr_j, r_o] = Var_t[r_j] - Var_t[r_o] (each intermediate equality),
+  the substitution into Eq. 2.5, and the solution for varpi_{w,t}, which matches Eq. 2.7; no
+  algebraic error found. No file other than this log was modified. The untracked .DS_Store file was
+  excluded from the snapshots. The student had not invoked /TP for this request; the student was
+  reminded and the /TP procedure was run.
+- **Files inspected:** spec/q2b.md, tex/ps3_solution.tex (Q2(b) task statement), AI_INTERACTIONS.md
+- **Files directly modified by AI:** AI_INTERACTIONS.md (this entry)
+- **Errors, omissions, or ambiguities identified:**
+  1. Omission: the last step inverts Sigma_{xr,t}; invertibility is not stated.
+  2. Omission: pulling varpi_{w,t} out of the conditional covariance uses that it is known at time t
+     (stated for the constant terms of Eq. 2.6 but not for varpi_{w,t} itself).
+  3. Minor: the text does not say that varpi_{w,t} in Eq. 2.6 is the investor's optimal allocation
+     varpi_t from (2a), which is what makes Eq. 2.7 the optimal allocation (by market clearing /
+     the investor holding the wealth portfolio).
+  4. Minor notation: "Var_t[r] - Var_t[r_o] * 1" denotes a vector of variances without defining it.
+- **Substantive mathematical / economic / empirical suggestions made:** only the diagnoses above;
+  no corrected expression or added step supplied.
+- **Type of assistance:** math review
+- **Grouped follow-up requests:** none
+- **Git commit after:** PENDING
