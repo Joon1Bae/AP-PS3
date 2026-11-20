@@ -311,7 +311,33 @@ $\Sigma^{-1}_{xR,t}$:
 \end{align*}
 
 \paragraph{(3)}
-\ph{[Answer to be written by the student.]}
+% Typeset by AI from the student's derivation in spec/q1c.md, section 3 (formatting/transcription;
+% AI_INTERACTIONS.md). Presentation organized as in parts (1) and (2); no mathematical step was
+% added, removed, or corrected.
+% Items flagged for the student to check (left unchanged; corrections are for the student;
+% see Interaction 26):
+%  - The mean-variance problem of (1a) presumes gamma_t > 0, so gamma_{max,t} is admissible only if
+%    1' Sigma^{-1}_{xR,t} E_t[xR] > 0; this sign condition is not discussed (it connects to the
+%    open max-vs-min Sharpe ratio item of part (1)).
+%  - "From Equation 1.8, E_t[xR_max]/Var_t[xR_max] = ..." is asserted without showing the division.
+\textit{Risk-free baseline asset.} Assuming $R_{o,t+1} = R_{f,t}$, Equation 1.3 gives
+\[
+  \varpi_{\gamma,t} = (1/\gamma_t) \cdot \Sigma^{-1}_{xR,t}\E_t[xR],
+\]
+which is proportional to $\varpi_{max,t}$. Hence, the investor exactly holds the maximum Sharpe
+ratio portfolio ($\varpi_{\gamma,t} = \varpi_{max,t}$) if and only if $\mathbf{1}'\varpi_{\gamma,t} = 1$:
+\[
+  \mathbf{1}'\varpi_{\gamma,t} = (1/\gamma_t) \cdot \mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR] = 1
+  \quad\Rightarrow\quad
+  \gamma_{max,t} = \mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR].
+\]
+
+\textit{Link to Equation 1.8.} From Equation 1.8,
+$\E_t[xR_{max}] / \Var_t[xR_{max}] = \mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR]$. Therefore,
+\begin{equation*}
+  \gamma_{max,t} = \frac{\E_t[xR_{max}]}{\Var_t[xR_{max}]}.
+  \tag{1.9}
+\end{equation*}
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q1d}
