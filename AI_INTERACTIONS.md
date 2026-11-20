@@ -920,3 +920,35 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
 - **Grouped follow-up requests:** none
 - **Git commit after:** c8c66012552936aaf084884edaf18ccc6e157c4e
+
+## Interaction 29 — Q2(a) — 2026-11-20 15:46
+
+- **Problem set item:** Q2(a), part (3)
+- **Substantive prompt (verbatim):** "I just added my solution for task 3 on problem 2a.
+  Please take a look and write it down on my .tex file in a NEATED MANNER."
+- **Purpose:** Check the student's derivation of Eq. 2.5 from Eq. 2.3 (spec/q2a.md, section 3) and
+  typeset it with a clean layout.
+- **Git commit before:** 1d9c204cdf9e7234607ef080002f9598e120cddf
+- **Assistance provided:** Math review: verified rewriting the j-th element of Eq. 2.3 as
+  E_t[e^{m + r_j}] = E_t[e^{m + r_o}], the normality of m + r_j and m + r_o under the joint-normality
+  assumption (m linear in r_w and vw), the lognormal expectation formula, the expansion of the
+  variances and the cancellation after taking logs, and the substitution of Eq. 2.4 with a_t
+  dropping out of the covariance; no algebraic error found. Formatting: transcribed the derivation
+  into Q2(a)(3) of tex/ps3_solution.tex, replacing the placeholder, organized into labeled steps
+  (Pricing the j-th asset, Lognormality, Taking logs, Plugging in the SDF) with aligned equations;
+  the student's steps and wording were kept and no step was added, removed, or corrected; one long
+  display was split over lines to fit the page. Compiled with tectonic (output kept outside the
+  repo). The untracked .DS_Store file was excluded from the snapshots; the student's new
+  spec/q2b.md was included in the "before" snapshot but not inspected. The student had not invoked
+  /TP for this request; the student was reminded and the /TP procedure was run.
+- **Files inspected:** spec/q2a.md, tex/ps3_solution.tex, AI_INTERACTIONS.md
+- **Files directly modified by AI:** tex/ps3_solution.tex (Q2(a)(3) answer and comment),
+  AI_INTERACTIONS.md (this entry)
+- **Errors, omissions, or ambiguities identified:**
+  1. Minor: Eq. 2.3 is a vector equation; the text works with its j-th element without saying so.
+  2. Minor, outside the answer: the section heading in spec/q2a.md has a typo ("vware"); not carried
+     into the .tex.
+- **Substantive mathematical / economic / empirical suggestions made:** none
+- **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
+- **Grouped follow-up requests:** none
+- **Git commit after:** PENDING

@@ -717,7 +717,45 @@ with
 \end{equation*}
 
 \paragraph{(3)}
-\ph{[Answer to be written by the student.]}
+% Typeset by AI from the student's derivation in spec/q2a.md, section 3 (formatting/transcription;
+% AI_INTERACTIONS.md). At the student's request ("in a NEATED MANNER"), the presentation was
+% organized into labeled steps with aligned equations; no mathematical step was added, removed, or
+% corrected.
+% Items flagged for the student to check (left unchanged; corrections are for the student):
+%  - Eq. 2.3 is a vector equation; the text works with its j-th element without saying so.
+\textit{Pricing the $j$-th asset.} Since $xR_{j,t+1} = R_{j,t+1} - R_{o,t+1}$, Equation 2.3 can be
+written as
+\begin{align*}
+  \E_t[e^{m_{t+1}} \cdot R_{j,t+1}] &= \E_t[e^{m_{t+1}} \cdot R_{o,t+1}] \\
+  \Rightarrow\quad \E_t[e^{m_{t+1} + r_{j,t+1}}] &= \E_t[e^{m_{t+1} + r_{o,t+1}}].
+\end{align*}
+
+\textit{Lognormality.} Since $m_{t+1}$ is linear in $r_{w,t+1}$ and $vw_{t+1}$, joint normality of
+log returns and $vw$ implies that $m_{t+1} + r_{j,t+1}$ and $m_{t+1} + r_{o,t+1}$ are normal. Using
+$\E[e^X] = e^{\E[X] + 0.5 \cdot \Var[X]}$ for normal $X$:
+\[
+  e^{\E_t[m + r_j] + 0.5 \cdot \Var_t[m + r_j]} = e^{\E_t[m + r_o] + 0.5 \cdot \Var_t[m + r_o]}.
+\]
+
+\textit{Taking logs.} Taking logs on both sides:
+\begin{align*}
+  &\E_t[m] + \E_t[r_j] + 0.5 \cdot \Var_t[m] + 0.5 \cdot \Var_t[r_j] + \Cov_t[m, r_j] \\
+  &\qquad = \E_t[m] + \E_t[r_o] + 0.5 \cdot \Var_t[m] + 0.5 \cdot \Var_t[r_o] + \Cov_t[m, r_o] \\
+  &\Rightarrow\quad \E_t[xr_j] + 0.5 \cdot (\Var_t[r_j] - \Var_t[r_o]) = -\Cov_t[m, xr_j],
+\end{align*}
+where $xr_{j,t} = r_{j,t} - r_{o,t}$.
+
+\textit{Plugging in the SDF.} Plugging in Equation 2.4 ($a_t$ is known at time $t$, so it drops out
+of the covariance):
+\[
+  -\Cov_t[m, xr_j] = -\Cov_t[a_t - \gamma \cdot r_w - (\gamma - 1) \cdot vw,\; xr_j]
+  = \gamma \cdot \Cov_t[r_w, xr_j] + (\gamma - 1) \cdot \Cov_t[vw, xr_j].
+\]
+Hence,
+\begin{equation*}
+  \E_t[xr_j] + 0.5 \cdot (\Var_t[r_j] - \Var_t[r_o]) = \gamma \cdot \Cov_t[r_w, xr_j] + (\gamma - 1) \cdot \Cov_t[vw, xr_j].
+  \tag{2.5}
+\end{equation*}
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q2b}
