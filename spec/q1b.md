@@ -25,3 +25,11 @@ so that
 Plugging \gamma_t back into Equation 1.4:
 
     E_t[xR_j] = (Cov_t[R_w, xR_j] / Cov_t[R_w, xR_w]) * E_t[xR_w]    for all j = 1, 2, ..., J
+
+Since the baseline asset R_o can be chosen arbitrarily, we choose R_o such that Cov_t[R_w, R_o] = 0 (i.e., a zero-beta asset). Then,
+
+    Cov_t[R_w, xR_w] = Var_t[R_w] - Cov_t[R_w, R_o] = Var_t[R_w]
+
+Hence,
+
+    E_t[xR_j] = (Cov_t[R_w, xR_j] / Var_t[R_w]) * E_t[xR_w] = \beta_{j, t} * E_t[xR_w]    for all j = 1, 2, ..., J    (1.5)
