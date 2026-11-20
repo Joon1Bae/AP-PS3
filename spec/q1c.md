@@ -32,3 +32,14 @@ Let xR_{max, t+1} = \varpi_{max, t}' xR_{t+1}. Using Equation 1.7 and the symmet
     Var_t[xR_{max}] = \varpi_{max, t}' \Sigma_{xR, t} \varpi_{max, t}
                     = E_t[xR]' \Sigma^{-1}_{xR, t} \Sigma_{xR, t} \Sigma^{-1}_{xR, t} E_t[xR] / (1' \Sigma^{-1}_{xR, t} E_t[xR])^2
                     = E_t[xR]' \Sigma^{-1}_{xR, t} E_t[xR] / (1' \Sigma^{-1}_{xR, t} E_t[xR])^2    (1.8)
+
+### 3. ㄴhow that the risk aversion (γmax,t) that would lead the mean-variance investor from (1a) to exactly hold the maximum Sharpe ratio portfolio is given by (1.9)
+ 
+Assuming R_{o, t+1} = R_{f, t}, Equation 1.3 gives \varpi_{\gamma, t} = (1/\gamma_t) * \Sigma^{-1}_{xR, t} E_t[xR], which is proportional to \varpi_{max, t}. Hence, the investor exactly holds the maximum Sharpe ratio portfolio (\varpi_{\gamma, t} = \varpi_{max, t}) if and only if 1' \varpi_{\gamma, t} = 1:
+
+    1' \varpi_{\gamma, t} = (1/\gamma_t) * 1' \Sigma^{-1}_{xR, t} E_t[xR] = 1
+    => \gamma_{max, t} = 1' \Sigma^{-1}_{xR, t} E_t[xR]
+
+From Equation 1.8, E_t[xR_{max}] / Var_t[xR_{max}] = 1' \Sigma^{-1}_{xR, t} E_t[xR]. Therefore,
+
+    \gamma_{max, t} = E_t[xR_{max}] / Var_t[xR_{max}]    (1.9)
