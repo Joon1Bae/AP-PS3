@@ -1082,4 +1082,4 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
   critique above; no rewritten or condensed text supplied.
 - **Type of assistance:** economic reasoning review (request to rewrite declined)
 - **Grouped follow-up requests:** none
-- **Git commit after:** PENDING
+- **Git commit after:** efe5bf8d0630b1ba4330b5fe4105bf7c924d17f5
