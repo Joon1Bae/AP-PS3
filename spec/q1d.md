@@ -1,70 +1,94 @@
-# 1. Using Equation 1.7, show that the maximum Sharpe ratio portfolio that combines Rm with all J market hedging strategies available is given by R_{max,t+1} = \omega_{m,t} * R_{m,t+1} + \Sigma^J_{j=1}\omega_{j,t} * R^{H}_{j,t+1}
+# 1. Using Equation 1.7, show that the maximum Sharpe ratio portfolio that combines R_m with all J market hedging strategies available is given by R_{max, t+1} = \omega_{m, t} * R_{m, t+1} + \sum^J_{j=1} \omega_{j, t} * R^H_{j, t+1}
 
-According to the equation 1.7, weight that makes maximum sharpe ratio can be written as follows:
+According to Equation 1.7, the weight that achieves the maximum Sharpe ratio is
 
-\omega^bar_{max, t} = \Sigma^-1_{xR, t} * E_t[xR] / (1' * \Sigma^-1_{xR, t} * E_t[xR])
+    \omega^bar_{max, t} = \Sigma^{-1}_{xR, t} E_t[xR] / (1' \Sigma^{-1}_{xR, t} E_t[xR])
 
-I define xR as the column vector where ith element (1 <= i <= J)is xR^{H}_{i, t+1} = xR_{j, t+1} - \beta_{i, t} * xR_{m, t+1} and J+1th element is xR_{m, t+1}.
+I define xR as the (J+1) x 1 vector whose i-th element (1 <= i <= J) is xR^H_{i, t+1} = xR_{i, t+1} - \beta_{i, t} * xR_{m, t+1} and whose (J+1)-th element is xR_{m, t+1}.
 
-Then, E_t[xR] = [\alpha_{1, t}, ..., \mu_{m, t}]' and \Sigma_{xR, t} = B where B isin R^{(J+1) * (J+1)} and off-diagonal terms are all zero, and diagonal term is \sigma^2_{\epilon, i, t} for 1<= i <= J and \sigma^2_{m,t} for J+1th term.
+By Equation 1.10, xR^H_{i, t+1} = \alpha_{i, t} + \epsilon_{i, t+1}. Hence,
 
-From these basics, we can calculate xR_{max, t+1} as follows:
+    Var_t[xR^H_i] = \sigma^2_{\epsilon, i, t},    Cov_t[xR^H_i, xR^H_k] = Cov_t[\epsilon_i, \epsilon_k] = 0 (i != k),    Cov_t[xR^H_i, xR_m] = Cov_t[\epsilon_i, xR_m] = 0
 
-xR_{max, t+1} = \omega^bar_{max, t}' * xR = xR' * \omega^bar_{max, t}
+so that
 
-Then, we can see that (1.12)-like equation as follows:
+    E_t[xR] = [\alpha_{1, t}, ..., \alpha_{J, t}, \mu_{m, t}]'
+    \Sigma_{xR, t} = diag(\sigma^2_{\epsilon, 1, t}, ..., \sigma^2_{\epsilon, J, t}, \sigma^2_{m, t})
 
-xR_{max, t+1} = \Sigma^J_{j=1} \omega_{j, t} * xR_{j, t} + \omega_{m, t} * xR_{m, t} where \Sigma^J_{j=1} \omega_{j, t} + \omega_{m, t} = 1
+Since \Sigma_{xR, t} is diagonal,
 
-Therefore, we can write it as follows, which is the same in equation 1.12.
+    \Sigma^{-1}_{xR, t} E_t[xR] = [\alpha_{1, t} / \sigma^2_{\epsilon, 1, t}, ..., \alpha_{J, t} / \sigma^2_{\epsilon, J, t}, \mu_{m, t} / \sigma^2_{m, t}]'
+    1' \Sigma^{-1}_{xR, t} E_t[xR] = \mu_{m, t} / \sigma^2_{m, t} + \sum^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t}
 
-R_{max, t+1} = \Sigma^J_{j=1} \omega_{j, t} * R_{j, t} + \omega_{m, t} * R_{m, t} where \omega_{j, t} = (\alpha_{j, t} / \sigma^2_{epsilon, j, t}) / (\Sigma \alpha_{j, t} / \sigma^2_{epsilon, j, t} + \mu_{m,t} / \sigma^2_{m, t}) and \omega_{m, t} = (\mu_{m,t} / \sigma^2_{m, t}) / (\Sigma \alpha_{j, t} / \sigma^2_{epsilon, j, t} + \mu_{m,t} / \sigma^2_{m, t}).
+Plugging into Equation 1.7:
 
+    \omega_{j, t} = (\alpha_{j, t} / \sigma^2_{\epsilon, j, t}) / (\mu_{m, t} / \sigma^2_{m, t} + \sum^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t})
+    \omega_{m, t} = (\mu_{m, t} / \sigma^2_{m, t}) / (\mu_{m, t} / \sigma^2_{m, t} + \sum^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t})    (1.13)
 
+and
 
-# 2. Now, suppose we build a single hedging portfolio given by xRH t+1 = ∑J j=1 ωH j,t ·xRH j,t+1, which has Et[xRH ] = αH,t = ∑J j=1 ωH j,t · αj,t and Var  [xRH ] = σ2 ϵ,t = ∑J j=1(ωH j,t · σϵ,t)2
+    xR_{max, t+1} = \omega^bar_{max, t}' xR = \omega_{m, t} * xR_{m, t+1} + \sum^J_{j=1} \omega_{j, t} * xR^H_{j, t+1},    where \omega_{m, t} + \sum^J_{j=1} \omega_{j, t} = 1
 
-From equation (1.12), we can express as follows:
+Since the weights sum to one, adding R_{o, t+1} to both sides and defining R^H_{j, t+1} = R_{o, t+1} + xR^H_{j, t+1} yields
 
-    (1) R_{max, t+1} = \omega_{m, t} * R_{m, t+1} + \Sigma^J_{j=1} \omega_{j, t} * R^H_{j, t+1}
-
-    (2) R_{max, t+1} = \omega_{m, t} * R_{m, t+1} + (1- \omega_{m, t}) / (1 - \omega_{m, t}) * \Sigma^J_{j=1} \omega_{j, t} * R^H_{j, t+1}
-
-    (3) R_{max, t+1} = \omega_{m, t} * R_{m, t+1} + (1- \omega_{m, t}) * \Sigma^J_{j=1} \omega_{j, t} / (1 - \omega_{m, t}) * R^H_{j, t+1}
-
-    (4) R_{max, t+1} = \omega_{m, t} * R_{m, t+1} + (1- \omega_{m, t}) * \Sigma^J_{j=1} \omega^H_{j, t} * R^H_{j, t+1} where \omega^H_{j, t} = \omega_{j, t} / (1 - \omega_{m, t}) and \Sigma^J_j=1 \omega^H_{j, t} = 1 holds
-
-    (5) R_{max, t+1} = \omega_{m, t} * R_{m, t+1} + (1- \omega_{m, t}) * R^H_{t+1} where R^H_{t+1} = \Sigma^J_{j=1} \omega^H_{j, t} * R^H_{j, t+1}
+    R_{max, t+1} = \omega_{m, t} * R_{m, t+1} + \sum^J_{j=1} \omega_{j, t} * R^H_{j, t+1}    (1.12)
 
 
 
-And equation (1.14) is expressed equivalently as shown below:
+# 2. Now, suppose we build a single hedging portfolio given by xR^H_{t+1} = \sum^J_{j=1} \omega^H_{j, t} * xR^H_{j, t+1}, which has E_t[xR^H] = \alpha_{H, t} = \sum^J_{j=1} \omega^H_{j, t} * \alpha_{j, t} and Var_t[xR^H] = \sigma^2_{\epsilon, H, t} = \sum^J_{j=1} (\omega^H_{j, t} * \sigma_{\epsilon, j, t})^2
 
-    (1) \alpha_{H,t} / \sigma_{\epsilon, H, t} = \sqrt(SR[xR_max]^2 - SR[xRm]^2)
-    (2) (\alpha_{H,t} / \sigma_{\epsilon, H, t})^2 := SR[xR^H]^2 = SR[xR_max]^2 - SR[xRm]^2
-    (3) SR[xR^H]^2 + SR[xRm]^2 = SR[xR_max]^2
+From Equation 1.12, we can express R_{max, t+1} as follows:
 
-And from the definition of \omega^H_{j, t} = \alpha_{j, t} / \sigma^2_{epsilon, j, t} / (\Sigma alpha_{j, t} / \sigma^2_{epsilon, j, t}), we can rewrite the \alpha_{H, t} and \sigma^2_{epsilon, H, t} as follows:
+    (1) R_{max, t+1} = \omega_{m, t} * R_{m, t+1} + \sum^J_{j=1} \omega_{j, t} * R^H_{j, t+1}
 
-    1. \alpha_{H, t} = \Sigma \omega^H_{j, t} * \alpha_{j, t} = \Sigma^J_{j=1} (\alpha^2_{j, t} / \sigma^2_{epsilon, j, t}) / (\Sigma^J_{k=1} (\alpha_{k, t} / \sigma^2_{epsilon, k, t}))
+    (2) R_{max, t+1} = \omega_{m, t} * R_{m, t+1} + (1 - \omega_{m, t}) / (1 - \omega_{m, t}) * \sum^J_{j=1} \omega_{j, t} * R^H_{j, t+1}
 
-    2. \sigma^2_{epsilon, H, t} = \Sigma^J_{j=1} ((\omega^H_{j, t})^2 * \sigma^2_{epsilon, j, t}) = \Sigma^J_{j=1} (\alpha^2_{j, t} / \sigma^2_{epsilon, j, t}) / (\Sigma^J_{k=1} (\alpha_{k, t} / \sigma^2_{epsilon, k, t}))^2
+    (3) R_{max, t+1} = \omega_{m, t} * R_{m, t+1} + (1 - \omega_{m, t}) * \sum^J_{j=1} \omega_{j, t} / (1 - \omega_{m, t}) * R^H_{j, t+1}
 
-    3. Therefore, SR^2[xR^H] = \Sigma^J_{j=1} (\alpha^2_{j, t} / \sigma^2_{epsilon, j, t})
+    (4) R_{max, t+1} = \omega_{m, t} * R_{m, t+1} + (1 - \omega_{m, t}) * \sum^J_{j=1} \omega^H_{j, t} * R^H_{j, t+1}    where \omega^H_{j, t} = \omega_{j, t} / (1 - \omega_{m, t}) and \sum^J_{j=1} \omega^H_{j, t} = 1
 
-    4. E_t[xR_m] = \mu_{m, t} and Var_t{xR_m} = \sigma^2_{m, t}. Therefore, SR^2[xR_m] = \mu_{m, t}^2 / \sigma^2_{m, t}
-
-    5. And we know that
-        (1) 1 - \pi_{H, t} = \mu_{m, t} / \sigma^2_{m, t} / (\mu_{m, t} / \sigma^2_{m, t} + \Sigma^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t})
-
-        (2) \pi_{H, t} = \Sigma^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t} / (\mu_{m, t} / \sigma^2_{m, t} + \Sigma^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t})
-
-    6. E_t[xR_max] = (1 - \pi_{H, t}) * \mu_{m,t} + \pi_{H, t} * \alpha_{H, t} = \mu_{m, t} / \sigma^2_{m, t} / (\mu_{m, t} / \sigma^2_{m, t} + \Sigma^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t}) * \mu_{m,t} + \Sigma^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t} / (\mu_{m, t} / \sigma^2_{m, t} + \Sigma^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t}) * \Sigma^J_{j=1} (\alpha^2_{j, t} / \sigma^2_{epsilon, j, t}) / (\Sigma^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t}) = (\mu^2_{m, t} / \sigma^2_{m, t} + \Sigma^J_{k=1} \alpha^2_{k, t} / \sigma^2_{\epsilon, k, t}) / ((\mu_{m, t} / \sigma^2_{m, t} + \Sigma^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t}))
-
-    7. Var_t{xR_max} = (1 - \pi_{H, t})^2 * \sigma^2_{m,t} + \pi^2_{H, t} * \sigma^2_{\epsilon, H, t} = (\mu^2_{m, t} / \sigma^2_{m, t} + \Sigma^J_{k=1} alpha^2_{k, t} / sigma^2_{\epsilon, k, t}) / (\mu_{m, t} / \sigma^2_{m, t} + \Sigma^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t})^2.
-        Note that Cov_(xR_m, xR^H) = 0 because xR is a linear combination of alpha_j, t + epsilon_j, t. But, for every j, Cov_t(xR_m, alpha_j + epsilon_j) = 0 holds
-
-    8. Therefore, SR^2[xR_{max}] = E^2_t[xR_max] / Var_t{xR_max} = \mu^2_{m, t} / \sigma^2_{m, t} + \Sigma^J_{k=1} \alph^2_{k, t} / \sigma^2_{\epsilon, k, t}
+    (5) R_{max, t+1} = \omega_{m, t} * R_{m, t+1} + (1 - \omega_{m, t}) * R^H_{t+1}    where R^H_{t+1} = \sum^J_{j=1} \omega^H_{j, t} * R^H_{j, t+1}
 
 
-Therefore, we can easily check that SR^2[xR_m] + SR^2[xR^H] = SR^2[xR_{max}].
+
+And Equation 1.14 can be expressed equivalently as follows:
+
+    (1) \alpha_{H, t} / \sigma_{\epsilon, H, t} = \sqrt(SR[xR_{max}]^2 - SR[xR_m]^2)
+    (2) (\alpha_{H, t} / \sigma_{\epsilon, H, t})^2 := SR[xR^H]^2 = SR[xR_{max}]^2 - SR[xR_m]^2
+    (3) SR[xR^H]^2 + SR[xR_m]^2 = SR[xR_{max}]^2
+
+Since \alpha_{H, t} > 0 and \sigma_{\epsilon, H, t} > 0, (1) and (3) are equivalent.
+
+From (4), since 1 - \omega_{m, t} = \sum^J_{k=1} (\alpha_{k, t} / \sigma^2_{\epsilon, k, t}) / (\mu_{m, t} / \sigma^2_{m, t} + \sum^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t}), we have \omega^H_{j, t} = \omega_{j, t} / (1 - \omega_{m, t}) = (\alpha_{j, t} / \sigma^2_{\epsilon, j, t}) / \sum^J_{k=1} (\alpha_{k, t} / \sigma^2_{\epsilon, k, t}). Then, we can rewrite \alpha_{H, t} and \sigma^2_{\epsilon, H, t} as follows:
+
+    1. \alpha_{H, t} = \sum^J_{j=1} \omega^H_{j, t} * \alpha_{j, t} = \sum^J_{j=1} (\alpha^2_{j, t} / \sigma^2_{\epsilon, j, t}) / \sum^J_{k=1} (\alpha_{k, t} / \sigma^2_{\epsilon, k, t})
+
+    2. \sigma^2_{\epsilon, H, t} = \sum^J_{j=1} (\omega^H_{j, t})^2 * \sigma^2_{\epsilon, j, t} = \sum^J_{j=1} (\alpha^2_{j, t} / \sigma^2_{\epsilon, j, t}) / (\sum^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t})^2
+
+    3. Therefore, SR[xR^H]^2 = \alpha^2_{H, t} / \sigma^2_{\epsilon, H, t} = \sum^J_{j=1} \alpha^2_{j, t} / \sigma^2_{\epsilon, j, t}
+
+    4. E_t[xR_m] = \mu_{m, t} and Var_t[xR_m] = \sigma^2_{m, t}. Therefore, SR[xR_m]^2 = \mu^2_{m, t} / \sigma^2_{m, t}
+
+    5. Note that xR^H_{t+1} = \alpha_{H, t} + \sum^J_{j=1} \omega^H_{j, t} * \epsilon_{j, t+1}, so Cov_t[xR_m, xR^H] = 0 and xR^H is itself a market hedging strategy. Applying Equation 1.13 to the special case of J = 1 with xR^H as the single hedging asset:
+
+        \pi_{H, t} = (\alpha_{H, t} / \sigma^2_{\epsilon, H, t}) / (\mu_{m, t} / \sigma^2_{m, t} + \alpha_{H, t} / \sigma^2_{\epsilon, H, t})
+
+       From 1 and 2, \alpha_{H, t} / \sigma^2_{\epsilon, H, t} = \sum^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t}. Hence,
+
+        (1) 1 - \pi_{H, t} = (\mu_{m, t} / \sigma^2_{m, t}) / (\mu_{m, t} / \sigma^2_{m, t} + \sum^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t})
+
+        (2) \pi_{H, t} = (\sum^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t}) / (\mu_{m, t} / \sigma^2_{m, t} + \sum^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t})
+
+    6. E_t[xR_{max}] = (1 - \pi_{H, t}) * \mu_{m, t} + \pi_{H, t} * \alpha_{H, t}
+                     = (\mu_{m, t} / \sigma^2_{m, t}) / (\mu_{m, t} / \sigma^2_{m, t} + \sum^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t}) * \mu_{m, t}
+                       + (\sum^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t}) / (\mu_{m, t} / \sigma^2_{m, t} + \sum^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t}) * \sum^J_{j=1} (\alpha^2_{j, t} / \sigma^2_{\epsilon, j, t}) / \sum^J_{k=1} (\alpha_{k, t} / \sigma^2_{\epsilon, k, t})
+                     = (\mu^2_{m, t} / \sigma^2_{m, t} + \sum^J_{k=1} \alpha^2_{k, t} / \sigma^2_{\epsilon, k, t}) / (\mu_{m, t} / \sigma^2_{m, t} + \sum^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t})
+
+    7. Using Cov_t[xR_m, xR^H] = 0 from 5,
+       Var_t[xR_{max}] = (1 - \pi_{H, t})^2 * \sigma^2_{m, t} + \pi^2_{H, t} * \sigma^2_{\epsilon, H, t}
+                       = (\mu^2_{m, t} / \sigma^2_{m, t} + \sum^J_{k=1} \alpha^2_{k, t} / \sigma^2_{\epsilon, k, t}) / (\mu_{m, t} / \sigma^2_{m, t} + \sum^J_{k=1} \alpha_{k, t} / \sigma^2_{\epsilon, k, t})^2
+
+    8. Therefore, SR[xR_{max}]^2 = E_t[xR_{max}]^2 / Var_t[xR_{max}] = \mu^2_{m, t} / \sigma^2_{m, t} + \sum^J_{k=1} \alpha^2_{k, t} / \sigma^2_{\epsilon, k, t}
+
+
+Therefore, we can easily check that SR[xR_m]^2 + SR[xR^H]^2 = SR[xR_{max}]^2, which is equivalent to Equation 1.14.
