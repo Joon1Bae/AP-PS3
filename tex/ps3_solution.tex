@@ -836,7 +836,30 @@ so that, stacking over $j$,
 \end{equation*}
 
 \paragraph{(2)}
-\ph{[Answer to be written by the student.]}
+% Student's own explanation from spec/q2b.md, section 2, transcribed by AI (formatting only:
+% math set in LaTeX, text split into two paragraphs; wording unchanged; AI_INTERACTIONS.md).
+% Critique points for the student (left unchanged; revisions are for the student; see Interaction 32):
+%  - "non-stochastic (i.e., Cov_t[vw, xr] = 0)": a non-stochastic vw implies zero covariance, but
+%    zero covariance does not require vw to be non-stochastic; "i.e." treats them as equivalent.
+%  - The (1 - gamma) factor is not discussed: the second term also vanishes when gamma = 1,
+%    regardless of Cov_t[vw, xr], so the explanation of when the investor behaves myopically is
+%    incomplete.
+%  - The text asserts that a demand driven by Cov_t[vw, xr] is a "demand to hedge" but does not
+%    explain why holding assets that co-move with vw protects the investor (what is being hedged
+%    and in which direction).
+If we replace $V_{t+1}$ with next-period wealth $W_{t+1}$, then
+$vw_{t+1} = \mathit{log}(V_{t+1}/W_{t+1}) = 0$, so the $vw$ term in Equation 2.5 drops out, and the
+Intertemporal Hedging Demand term in Equation 2.7 disappears. More generally, the second term
+vanishes whenever $vw_{t+1}$ is non-stochastic (i.e., $\Cov_t[vw, xr] = 0$).
+
+Replacing $V_{t+1}$ with $W_{t+1}$ means that the investor only cares about next-period wealth and
+ignores how the investment opportunities after $t+1$ (i.e., returns from $t+2$ onward) affect the
+value of that wealth. Under this interpretation, the first term is the allocation of a
+single-period investor, which depends only on the one-period moments ($\E_t[xr]$, $\Sigma_{xr,t}$,
+$\Cov_t[r_o, xr]$). Therefore, it is called ``Myopic Demand''. The second term depends on
+$\Cov_t[vw, xr]$, which captures how each asset co-moves with changes in future investment
+opportunities. Therefore, it is the demand to hedge against those changes, called ``Intertemporal
+Hedging Demand''.
 
 \paragraph{(3)}
 \ph{[Answer to be written by the student.]}
