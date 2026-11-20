@@ -1,4 +1,4 @@
-# 1.b Derivation of 1.4 from market clearing: TBD
+# 1.b Derivation of 1.4 from market clearing
 
 Imposing market clearing (\varpi_{\gamma, t} = \varpi_{m, t}) on Equation 1.2:
 
@@ -8,6 +8,20 @@ Multiplying both sides by \gamma_t * \Sigma_{xR, t}:
 
     \gamma_t * \Sigma_{xR, t} \varpi_{m, t} = E_t[xR] - \gamma_t * Cov_t[R_o, xR]
     => E_t[xR] = \gamma_t * (\Sigma_{xR, t} \varpi_{m, t} + Cov_t[R_o, xR])
+
+Define xR_{w, t+1} = R_{w, t+1} - R_{o, t+1} = \varpi_{m, t}' xR_{t+1}. Writing \Sigma_{xR, t} = Cov_t[xR, xR], we have
+
+    \Sigma_{xR, t} \varpi_{m, t} = Cov_t[xR, \varpi_{m, t}' xR] = Cov_t[xR, xR_w]
+
+Substituting this back:
+
+    E_t[xR] = \gamma_t * (Cov_t[xR, xR_w] + Cov_t[xR, R_o])
+            = \gamma_t * Cov_t[xR, xR_w + R_o]
+            = \gamma_t * Cov_t[R_w, xR]
+
+Looking at the j-th element:
+
+    E_t[xR_j] = \gamma_t * Cov_t[R_w, xR_j]    for all j = 1, 2, ..., J    (1.4)
 
 
 # 1.b Derivation of 1.5 from 1.4
