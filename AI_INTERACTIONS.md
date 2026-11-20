@@ -919,4 +919,4 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
   no corrected expression supplied.
 - **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
 - **Grouped follow-up requests:** none
-- **Git commit after:** PENDING
+- **Git commit after:** c8c66012552936aaf084884edaf18ccc6e157c4e
