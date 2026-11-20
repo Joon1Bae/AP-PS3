@@ -131,11 +131,12 @@ where $\beta_{j,t} = \Cov_t[R_w, xR_j]/\Var_t[R_w]$.}
 
 \paragraph{(1)}
 % Typeset by AI from the student's partial derivation in spec/q1b.md (formatting/transcription;
-% AI_INTERACTIONS.md). No mathematical step was added, removed, or corrected. The derivation is
-% incomplete (spec title: "TBD"); the remaining step is left to the student (red placeholder).
+% AI_INTERACTIONS.md). No mathematical step was added, removed, or corrected.
 % Items flagged for the student to check (left unchanged; corrections are for the student):
-%  - The last line is a vector equation for E_t[xR]; Eq. 1.4 is element by element in terms of
-%    Cov_t[R_w, xR_j]. The step linking the bracketed term to Cov_t[R_w, xR] is still missing.
+%  - (Interaction 20) Missing step to Eq. 1.4: completed by the student in the "Covariance with
+%    the wealth portfolio" step (Interaction 22).
+%  - Sigma_{xR,t} varpi_{m,t} = Cov_t[xR, varpi_{m,t}' xR] moves varpi_{m,t} inside the
+%    conditional covariance; this uses that varpi_{m,t} is known at time t, which is not stated.
 \textit{Market clearing.} Imposing market clearing ($\varpi_{\gamma,t} = \varpi_{m,t}$) on
 Equation 1.2:
 \[
@@ -146,7 +147,24 @@ Multiplying both sides by $\gamma_t \cdot \Sigma_{xR,t}$:
   \gamma_t \cdot \Sigma_{xR,t}\, \varpi_{m,t} &= \E_t[xR] - \gamma_t \cdot \Cov_t[R_o, xR] \\
   \Rightarrow\quad \E_t[xR] &= \gamma_t \cdot \left( \Sigma_{xR,t}\, \varpi_{m,t} + \Cov_t[R_o, xR] \right).
 \end{align*}
-\ph{[Remaining step to Equation 1.4 to be written by the student.]}
+
+\textit{Covariance with the wealth portfolio.} Define
+$xR_{w,t+1} = R_{w,t+1} - R_{o,t+1} = \varpi_{m,t}' xR_{t+1}$. Writing
+$\Sigma_{xR,t} = \Cov_t[xR, xR]$, we have
+\[
+  \Sigma_{xR,t}\, \varpi_{m,t} = \Cov_t[xR, \varpi_{m,t}' xR] = \Cov_t[xR, xR_w].
+\]
+Substituting this back:
+\begin{align*}
+  \E_t[xR] &= \gamma_t \cdot \left( \Cov_t[xR, xR_w] + \Cov_t[xR, R_o] \right) \\
+           &= \gamma_t \cdot \Cov_t[xR, xR_w + R_o] \\
+           &= \gamma_t \cdot \Cov_t[R_w, xR].
+\end{align*}
+Looking at the $j$-th element:
+\begin{equation*}
+  \E_t[xR_j] = \gamma_t \cdot \Cov_t[R_w, xR_j] \qquad \forall\, j = 1, 2, \dots, J.
+  \tag{1.4}
+\end{equation*}
 
 \paragraph{(2)}
 % Typeset by AI from the student's derivation in spec/q1b.md (formatting/transcription;
@@ -159,8 +177,8 @@ Multiplying both sides by $\gamma_t \cdot \Sigma_{xR,t}$:
 %    assumption and should be presented as one. If the baseline is re-chosen, xR, varpi_{m,t},
 %    and Eq. 1.4 are all defined relative to the new baseline; the text does not say so.
 %  - Zero-beta step: the existence of an asset with Cov_t[R_w, R_o] = 0 is assumed, not shown.
-%  - Notation: varpi_{m,j,t} (j-th element of varpi_{m,t}) and xR_w = R_w - R_o are used
-%    without being defined.
+%  - Notation: varpi_{m,j,t} (j-th element of varpi_{m,t}) is used without being defined.
+%    (xR_w is now defined in part (1), Interaction 22.)
 \textit{Aggregating Equation 1.4.} Multiplying Equation 1.4 by $\varpi_{m,j,t}$ for each $j$ and
 summing over $j = 1, \dots, J$:
 \begin{align*}
