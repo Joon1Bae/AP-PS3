@@ -33,6 +33,6 @@ Solving for \varpi_{w, t}:
 
 # 2. Explain why the first term is known as “Myopic Demand” and the second as “Intertemporal Hedging demand".
 
-If we replace V_{t+1} with next-period wealth W_{t+1}, then vw_{t+1} = log(V_{t+1} / W_{t+1}) = 0, so the vw term in Equation 2.5 drops out, and the Intertemporal Hedging Demand term in Equation 2.7 disappears. More generally, the second term vanishes whenever vw_{t+1} is non-stochastic (i.e., Cov_t[vw, xr] = 0).
+The first term depends only on one-period moments (E_t[xr], \Sigma_{xr, t}, Cov_t[r_o, xr]). It is the allocation of an investor who cares only about next-period wealth (V_{t+1} = W_{t+1}, so vw = 0), hence "Myopic Demand".
 
-Replacing V_{t+1} with W_{t+1} means that the investor only cares about next-period wealth and ignores how the investment opportunities after t+1 (i.e., returns from t+2 onward) affect the value of that wealth. Under this interpretation, the first term is the allocation of a single-period investor, which depends only on the one-period moments (E_t[xr], \Sigma_{xr, t}, Cov_t[r_o, xr]). Therefore, it is called "Myopic Demand". The second term depends on Cov_t[vw, xr], which captures how each asset co-moves with changes in future investment opportunities. Therefore, it is the demand to hedge against those changes, called "Intertemporal Hedging Demand".
+The second term depends on Cov_t[vw, xr], where vw reflects future investment opportunities. It is the demand to hedge against changes in those opportunities, hence "Intertemporal Hedging Demand". It vanishes when vw is non-stochastic.
