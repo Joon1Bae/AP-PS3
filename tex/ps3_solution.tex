@@ -377,112 +377,95 @@ now reflects the maximum Sharpe ratio portfolio that can be formed by combining 
 \par (3) Equation 1.14 is a special case of the result in Gibbons, Ross, and Shanken (1989), and it implies that choosing $\omega^H_{j,t}$ and $\pi_{H,t}$ jointly to maximize the Sharpe ratio of $R_{max}$ is equivalent to choosing $\omega^H_{j,t}$ to maximize $\alpha_{H,t}/\sigma_{\epsilon,H,t}$ and then choosing $\pi_{H,t}$ to maximize the Sharpe ratio of $R_{max}$. Using this result and your knowledge of the SDF theory, provide a justification for reduced-form multifactor models.}
 
 \paragraph{(1)}
-% Typeset by AI from the student's derivation in spec/q1d.md (formatting/transcription;
-% AI_INTERACTIONS.md). At the student's request ("You don't have to write it down exactly I typed"),
-% the presentation was reorganized (displayed vector and matrix, aligned steps, short labels); no
+% Typeset by AI from the student's revised derivation in spec/q1d.md (formatting/transcription;
+% AI_INTERACTIONS.md). Replaces the earlier transcription (Interactions 7-18) after the student's
+% revision (Interaction 27). Presentation organized into labeled steps with displayed vectors and
+% aligned equations, as permitted earlier ("You don't have to write it down exactly I typed"); no
 % mathematical step was added, removed, or corrected.
+% Earlier flags resolved by the student's revision: index of xR^H_{i,t+1}; off-diagonal zeros of
+% Sigma_{xR,t} (now derived from Eq. 1.10); elements of Sigma^{-1}E and of the denominator (now
+% computed); H superscripts and t+1 dating; how R_{o,t+1} drops out and the definition of
+% R^H_{j,t+1}; limits and index of the denominator sum.
 % Items flagged for the student to check (left unchanged; corrections are for the student):
-%  - Definition of xR^H_{i,t+1}: the right-hand side uses xR_{j,t+1} while the element is indexed by i.
-%  - Off-diagonal zeros of Sigma_{xR,t}: stated without showing why they follow from the
-%    Eq. 1.10 assumptions.
-%  - Step from \bar\omega_{max,t} to omega_{j,t}, omega_{m,t}: the elements of
-%    Sigma^{-1}_{xR,t} E_t[xR] and of the normalizing denominator are not computed.
-%  - "(1.12)-like equation": the assets appear as xR_{j,t} and xR_{m,t}, i.e., without the H
-%    superscript and dated t, while the vector xR above holds xR^H_{j,t+1} and xR_{m,t+1}.
-%  - Step from xR_{max,t+1} to R_{max,t+1}: R_{o,t+1} does not appear, and the text does not show
-%    how the baseline return drops out or how the gross return R^H_{j,t+1} is defined. R_{j,t} also
-%    lacks the H superscript and is dated t.
-%  - Final weights: the sum in the denominator reuses the free index j and has no limits. (The
-%    power of sigma_{epsilon,j,t} was revised by the student; see Interaction 12.)
+%  - Adding R_{o,t+1} to both sides also uses R_{m,t+1} = R_{o,t+1} + xR_{m,t+1} and
+%    R_{max,t+1} = R_{o,t+1} + xR_{max,t+1}; only R^H_{j,t+1} is defined explicitly.
 \textit{Maximum Sharpe ratio weights.} According to Equation 1.7, the weight vector that achieves
 the maximum Sharpe ratio is
 \[
   \bar{\omega}_{max,t} = \frac{\Sigma^{-1}_{xR,t}\E_t[xR]}{\mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR]}.
 \]
 
-\textit{Assets.} I define $xR$ as the column vector of $J+1$ excess returns
+\textit{Assets.} I define $xR$ as the $(J+1) \times 1$ vector
 \[
   xR = \begin{bmatrix} xR^H_{1,t+1} \\ \vdots \\ xR^H_{J,t+1} \\ xR_{m,t+1} \end{bmatrix},
   \qquad\text{where}\qquad
-  xR^H_{i,t+1} = xR_{j,t+1} - \beta_{i,t} \cdot xR_{m,t+1} \quad (1 \leq i \leq J).
+  xR^H_{i,t+1} = xR_{i,t+1} - \beta_{i,t} \cdot xR_{m,t+1} \quad (1 \leq i \leq J).
 \]
 
-\textit{Moments.} Then,
+\textit{Moments.} By Equation 1.10, $xR^H_{i,t+1} = \alpha_{i,t} + \epsilon_{i,t+1}$. Hence,
+\begin{gather*}
+  \Var_t[xR^H_i] = \sigma^2_{\epsilon,i,t}, \qquad
+  \Cov_t[xR^H_i, xR^H_k] = \Cov_t[\epsilon_i, \epsilon_k] = 0 \;\; (i \neq k), \\
+  \Cov_t[xR^H_i, xR_m] = \Cov_t[\epsilon_i, xR_m] = 0,
+\end{gather*}
+so that
 \[
-  \E_t[xR] = [\alpha_{1,t}, \dots, \mu_{m,t}]'
+  \E_t[xR] = \begin{bmatrix} \alpha_{1,t} \\ \vdots \\ \alpha_{J,t} \\ \mu_{m,t} \end{bmatrix}
   \qquad\text{and}\qquad
-  \Sigma_{xR,t} = B =
-  \begin{bmatrix}
-    \sigma^2_{\epsilon,1,t} &        &                         &               \\
-                            & \ddots &                         &               \\
-                            &        & \sigma^2_{\epsilon,J,t} &               \\
-                            &        &                         & \sigma^2_{m,t}
-  \end{bmatrix}
-  \in \mathbb{R}^{(J+1) \times (J+1)},
+  \Sigma_{xR,t} = \operatorname{diag}\!\left( \sigma^2_{\epsilon,1,t}, \dots, \sigma^2_{\epsilon,J,t}, \sigma^2_{m,t} \right).
 \]
-where all off-diagonal terms are zero.
 
-\textit{Maximum Sharpe ratio portfolio.} From these basics,
+\textit{Weights.} Since $\Sigma_{xR,t}$ is diagonal,
 \[
-  xR_{max,t+1} = \bar{\omega}_{max,t}' xR = xR' \bar{\omega}_{max,t}.
+  \Sigma^{-1}_{xR,t}\E_t[xR] =
+  \begin{bmatrix} \alpha_{1,t}/\sigma^2_{\epsilon,1,t} \\ \vdots \\ \alpha_{J,t}/\sigma^2_{\epsilon,J,t} \\ \mu_{m,t}/\sigma^2_{m,t} \end{bmatrix}
+  \qquad\text{and}\qquad
+  \mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR] = \frac{\mu_{m,t}}{\sigma^2_{m,t}} + \sum_{k=1}^{J} \frac{\alpha_{k,t}}{\sigma^2_{\epsilon,k,t}}.
 \]
-Then, we can see the (1.12)-like equation
+Plugging into Equation 1.7:
+\begin{equation*}
+  \omega_{j,t} = \frac{\alpha_{j,t}/\sigma^2_{\epsilon,j,t}}{\mu_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}}
+  \qquad\text{and}\qquad
+  \omega_{m,t} = \frac{\mu_{m,t}/\sigma^2_{m,t}}{\mu_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}},
+  \tag{1.13}
+\end{equation*}
+and
 \[
-  xR_{max,t+1} = \sum_{j=1}^{J} \omega_{j,t} \cdot xR_{j,t} + \omega_{m,t} \cdot xR_{m,t},
+  xR_{max,t+1} = \bar{\omega}_{max,t}' xR
+  = \omega_{m,t} \cdot xR_{m,t+1} + \sum_{j=1}^{J} \omega_{j,t} \cdot xR^H_{j,t+1},
   \qquad\text{where}\qquad
-  \sum_{j=1}^{J} \omega_{j,t} + \omega_{m,t} = 1.
+  \omega_{m,t} + \sum_{j=1}^{J} \omega_{j,t} = 1.
 \]
-Therefore, we can write it as follows, which is the same as Equation 1.12:
-\[
-  R_{max,t+1} = \sum_{j=1}^{J} \omega_{j,t} \cdot R_{j,t} + \omega_{m,t} \cdot R_{m,t},
-\]
-where
-\[
-  \omega_{j,t} = \frac{\alpha_{j,t}/\sigma^2_{\epsilon,j,t}}{\sum \alpha_{j,t}/\sigma^2_{\epsilon,j,t} + \mu_{m,t}/\sigma^2_{m,t}}
-  \qquad\text{and}\qquad
-  \omega_{m,t} = \frac{\mu_{m,t}/\sigma^2_{m,t}}{\sum \alpha_{j,t}/\sigma^2_{\epsilon,j,t} + \mu_{m,t}/\sigma^2_{m,t}}.
-\]
+
+\textit{Gross returns.} Since the weights sum to one, adding $R_{o,t+1}$ to both sides and defining
+$R^H_{j,t+1} = R_{o,t+1} + xR^H_{j,t+1}$ yields
+\begin{equation*}
+  R_{max,t+1} = \omega_{m,t} \cdot R_{m,t+1} + \sum_{j=1}^{J} \omega_{j,t} \cdot R^H_{j,t+1}.
+  \tag{1.12}
+\end{equation*}
 
 \paragraph{(2)}
-% Typeset by AI from the student's derivation in spec/q1d.md, section 2 (formatting/transcription;
-% AI_INTERACTIONS.md). With the student's permission ("You don't have to follow my writing exactly"),
-% the presentation was reorganized into labeled steps and aligned displays; no mathematical step was
-% added, removed, or corrected.
+% Typeset by AI from the student's revised derivation in spec/q1d.md, section 2
+% (formatting/transcription; AI_INTERACTIONS.md). Replaces the earlier transcription after the
+% student's revision (Interaction 27). Presentation organized into labeled steps and aligned
+% displays, as permitted earlier ("You don't have to follow my writing exactly"); no mathematical
+% step was added, removed, or corrected.
+% Earlier flags resolved by the student's revision: R^H_{j,t+1} undefined (now defined in part (1));
+% where sum_j omega^H_{j,t} = 1 comes from (now follows from part (1)); the expression for
+% omega^H_{j,t} (now derived from Step 1 and Eq. 1.13, with limits); identification of pi_{H,t}
+% (now obtained from Eq. 1.13 with J = 1, as in Footnote 1); the covariance note (now uses xR^H,
+% residuals dated t+1); closing the argument back to Eq. 1.14 (now via the sign of alpha_{H,t}).
 % Items flagged for the student to check (left unchanged; corrections are for the student):
-%  Step 1
-%  - The second line divides by (1 - omega_{m,t}); the condition this requires is not stated.
-%  - sum_j omega^H_{j,t} = 1 is asserted without showing which earlier result implies it.
-%  - The gross return R^H_{j,t+1} (and hence R^H_{t+1}) is not defined (see part (1)).
-%  - Approach: omega^H_{j,t} is set to one particular choice, omega_{j,t}/(1 - omega_{m,t}). The task
-%    defines the single hedging portfolio for general weights omega^H_{j,t} (only alpha_{H,t} > 0 is
-%    assumed), and Footnote 1 says to obtain pi_{H,t} by applying Eq. 1.12 with J = 1, treating the
-%    hedging portfolio as the single asset. As written, Eq. 1.14 is shown only for this particular
-%    choice of omega^H_{j,t}.
-%  Step 2
-%  - SR[xR^H] is introduced with ":=" (a definition). That alpha_{H,t}/sigma_{epsilon,H,t} is the Sharpe
-%    ratio of xR^H follows from the moments of xR^H given in the task; the text does not say so. (The
-%    task writes that volatility as both sigma_{epsilon,t} and sigma_{epsilon,H,t}; see Interaction 9.)
-%  - Going back from the squared form to Eq. 1.14 needs a sign condition to pick the root; the text
-%    does not state which assumption provides it.
-%  Step 3
-%  - The expression for omega^H_{j,t} is called a "definition"; it comes from Step 1 combined with the
-%    part (1) weights, and the text does not say so. Its denominator sum has no limits and reuses j.
-%  - The variance has no cross terms; the assumption that removes them is not stated. It uses
-%    sigma_{epsilon,j,t} where the task writes sigma_{epsilon,t}; state the reading adopted.
-%  Step 5
-%  - "We know that": the text does not say that pi_{H,t} is identified by comparing the last line of
-%    Step 1 with Eq. 1.15.
-%  Step 6
-%  - The mean and variance use xR_{max,t+1} = (1 - pi_{H,t}) xR_{m,t+1} + pi_{H,t} xR^H_{t+1} without
-%    stating it (this ties back to the undefined gross return R^H_{t+1}).
-%  - (Variance, first equality: market term revised by the student; Interaction 16.)
-%  - (Covariance term: explained by the student's note; Interaction 18.) In the note, "xR" refers to
-%    the hedging portfolio xR^H, and the residual is dated t where xR^H_{j,t+1} involves
-%    epsilon_{j,t+1}; the note also does not say why alpha_{j,t} contributes no covariance.
-%  - (SR[xR^H]^2 in Step 3 and SR[xR_max]^2 in Step 6 were added by the student; Interaction 18.)
-%  Conclusion
-%  - The text does not close the argument: it does not state that the final identity gives Eq. 1.14
-%    (via Step 2 and the sign condition noted there).
+%  - Step 1: the second line divides by (1 - omega_{m,t}); the condition this requires is not stated.
+%  - Step 2: SR[xR^H]^2 is still introduced with ":=" (a definition) rather than as the squared
+%    Sharpe ratio implied by the moments of xR^H given in the task.
+%  - Approach: Steps 3 and 6-8 use the particular weights omega^H_{j,t} = omega_{j,t}/(1 - omega_{m,t})
+%    (through alpha_{H,t}/sigma^2_{epsilon,H,t} = sum_k alpha_{k,t}/sigma^2_{epsilon,k,t}). The task
+%    defines the single hedging portfolio for general weights omega^H_{j,t}; as written, Eq. 1.14
+%    is shown only for this particular choice. (Step 5, before the substitution, holds for general
+%    omega^H_{j,t}.)
+%  - Steps 6-7: the mean and variance use xR_{max,t+1} = (1 - pi_{H,t}) xR_{m,t+1} + pi_{H,t} xR^H_{t+1},
+%    the excess-return form of Eq. 1.15, without stating it.
 \textit{Step 1: the market and the hedging portfolio.} From Equation 1.12,
 \begin{align*}
   R_{max,t+1}
@@ -500,27 +483,29 @@ where
 \]
 
 \textit{Step 2: an equivalent form of Equation 1.14.} Equation 1.14 can be expressed equivalently as
-shown below:
 \begin{align*}
-  \frac{\alpha_{H,t}}{\sigma_{\epsilon,H,t}} &= \sqrt{\SR[xR_{max}]^2 - \SR[xR_m]^2} \\
-  \left( \frac{\alpha_{H,t}}{\sigma_{\epsilon,H,t}} \right)^2 &:= \SR[xR^H]^2 = \SR[xR_{max}]^2 - \SR[xR_m]^2 \\
-  \SR[xR^H]^2 + \SR[xR_m]^2 &= \SR[xR_{max}]^2.
+  \frac{\alpha_{H,t}}{\sigma_{\epsilon,H,t}} &= \sqrt{\SR[xR_{max}]^2 - \SR[xR_m]^2} \tag*{(i)} \\
+  \left( \frac{\alpha_{H,t}}{\sigma_{\epsilon,H,t}} \right)^2 &:= \SR[xR^H]^2 = \SR[xR_{max}]^2 - \SR[xR_m]^2 \tag*{(ii)} \\
+  \SR[xR^H]^2 + \SR[xR_m]^2 &= \SR[xR_{max}]^2. \tag*{(iii)}
 \end{align*}
+Since $\alpha_{H,t} > 0$ and $\sigma_{\epsilon,H,t} > 0$, (i) and (iii) are equivalent.
 
-\textit{Step 3: moments of the hedging portfolio.} From the definition of
+\textit{Step 3: moments of the hedging portfolio.} From Step 1, since
 \[
-  \omega^H_{j,t} = \frac{\alpha_{j,t}/\sigma^2_{\epsilon,j,t}}{\sum \alpha_{j,t}/\sigma^2_{\epsilon,j,t}},
+  1 - \omega_{m,t} = \frac{\sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}}{\mu_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}},
+  \qquad\text{we have}\qquad
+  \omega^H_{j,t} = \frac{\omega_{j,t}}{1 - \omega_{m,t}} = \frac{\alpha_{j,t}/\sigma^2_{\epsilon,j,t}}{\sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}}.
 \]
-we can rewrite $\alpha_{H,t}$ and $\sigma^2_{\epsilon,H,t}$ as
+Then, we can rewrite $\alpha_{H,t}$ and $\sigma^2_{\epsilon,H,t}$ as
 \begin{align*}
-  \alpha_{H,t} &= \sum \omega^H_{j,t} \cdot \alpha_{j,t}
+  \alpha_{H,t} &= \sum_{j=1}^{J} \omega^H_{j,t} \cdot \alpha_{j,t}
     = \frac{\sum_{j=1}^{J} \alpha^2_{j,t}/\sigma^2_{\epsilon,j,t}}{\sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}}, \\
   \sigma^2_{\epsilon,H,t} &= \sum_{j=1}^{J} (\omega^H_{j,t})^2 \cdot \sigma^2_{\epsilon,j,t}
     = \frac{\sum_{j=1}^{J} \alpha^2_{j,t}/\sigma^2_{\epsilon,j,t}}{\left( \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t} \right)^2}.
 \end{align*}
 Therefore,
 \[
-  \SR[xR^H]^2 = \sum_{j=1}^{J} \frac{\alpha^2_{j,t}}{\sigma^2_{\epsilon,j,t}}.
+  \SR[xR^H]^2 = \frac{\alpha^2_{H,t}}{\sigma^2_{\epsilon,H,t}} = \sum_{j=1}^{J} \frac{\alpha^2_{j,t}}{\sigma^2_{\epsilon,j,t}}.
 \]
 
 \textit{Step 4: moments of the market.} $\E_t[xR_m] = \mu_{m,t}$ and $\Var_t[xR_m] = \sigma^2_{m,t}$.
@@ -529,28 +514,41 @@ Therefore,
   \SR[xR_m]^2 = \frac{\mu^2_{m,t}}{\sigma^2_{m,t}}.
 \]
 
-\textit{Step 5: the weights in Equation 1.15.} We know that
+\textit{Step 5: the weights in Equation 1.15.} Note that
+\[
+  xR^H_{t+1} = \alpha_{H,t} + \sum_{j=1}^{J} \omega^H_{j,t} \cdot \epsilon_{j,t+1},
+\]
+so $\Cov_t[xR_m, xR^H] = 0$ and $xR^H$ is itself a market hedging strategy. Applying Equation 1.13
+to the special case of $J = 1$ with $xR^H$ as the single hedging asset:
+\[
+  \pi_{H,t} = \frac{\alpha_{H,t}/\sigma^2_{\epsilon,H,t}}{\mu_{m,t}/\sigma^2_{m,t} + \alpha_{H,t}/\sigma^2_{\epsilon,H,t}}.
+\]
+From Step 3, $\alpha_{H,t}/\sigma^2_{\epsilon,H,t} = \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}$. Hence,
 \[
   1 - \pi_{H,t} = \frac{\mu_{m,t}/\sigma^2_{m,t}}{\mu_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}}
   \qquad\text{and}\qquad
   \pi_{H,t} = \frac{\sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}}{\mu_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}}.
 \]
 
-\textit{Step 6: moments of the maximum Sharpe ratio portfolio.}
+\textit{Step 6: mean of the maximum Sharpe ratio portfolio.}
 \begin{align*}
   \E_t[xR_{max}]
   &= (1 - \pi_{H,t}) \cdot \mu_{m,t} + \pi_{H,t} \cdot \alpha_{H,t} \\
   &= \frac{\mu_{m,t}/\sigma^2_{m,t}}{\mu_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}} \cdot \mu_{m,t} \\
   &\qquad + \frac{\sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}}{\mu_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}}
      \cdot \frac{\sum_{j=1}^{J} \alpha^2_{j,t}/\sigma^2_{\epsilon,j,t}}{\sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}} \\
-  &= \frac{\mu^2_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha^2_{k,t}/\sigma^2_{\epsilon,k,t}}{\mu_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}}, \\[4pt]
+  &= \frac{\mu^2_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha^2_{k,t}/\sigma^2_{\epsilon,k,t}}{\mu_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}}.
+\end{align*}
+
+\textit{Step 7: variance of the maximum Sharpe ratio portfolio.} Using $\Cov_t[xR_m, xR^H] = 0$ from
+Step 5,
+\begin{align*}
   \Var_t[xR_{max}]
   &= (1 - \pi_{H,t})^2 \cdot \sigma^2_{m,t} + \pi^2_{H,t} \cdot \sigma^2_{\epsilon,H,t} \\
   &= \frac{\mu^2_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha^2_{k,t}/\sigma^2_{\epsilon,k,t}}{\left( \mu_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t} \right)^2}.
 \end{align*}
-Note that $\Cov_t[xR_m, xR^H] = 0$ because $xR$ is a linear combination of
-$\alpha_{j,t} + \epsilon_{j,t}$, and for every $j$, $\Cov_t[xR_m, \alpha_j + \epsilon_j] = 0$ holds.
-Therefore,
+
+\textit{Step 8: Sharpe ratio of the maximum Sharpe ratio portfolio.} Therefore,
 \[
   \SR[xR_{max}]^2 = \frac{\E_t[xR_{max}]^2}{\Var_t[xR_{max}]}
   = \frac{\mu^2_{m,t}}{\sigma^2_{m,t}} + \sum_{k=1}^{J} \frac{\alpha^2_{k,t}}{\sigma^2_{\epsilon,k,t}}.
@@ -558,8 +556,9 @@ Therefore,
 
 \textit{Conclusion.} Therefore, we can easily check that
 \[
-  \SR[xR_m]^2 + \SR[xR^H]^2 = \SR[xR_{max}]^2.
+  \SR[xR_m]^2 + \SR[xR^H]^2 = \SR[xR_{max}]^2,
 \]
+which is equivalent to Equation 1.14.
 
 \paragraph{(3)}
 \ph{[Answer to be written by the student.]}
