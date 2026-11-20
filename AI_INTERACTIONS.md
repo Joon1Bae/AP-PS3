@@ -981,4 +981,4 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
   no corrected expression or added step supplied.
 - **Type of assistance:** math review
 - **Grouped follow-up requests:** none
-- **Git commit after:** PENDING
+- **Git commit after:** 54d89a7b979080294bf9c3a97b623b0b7b2fc950
