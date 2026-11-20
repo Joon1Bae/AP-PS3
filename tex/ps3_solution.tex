@@ -130,10 +130,54 @@ Equation 1.2 reduces to
 where $\beta_{j,t} = \Cov_t[R_w, xR_j]/\Var_t[R_w]$.}
 
 \paragraph{(1)}
-\ph{[Answer to be written by the student.]}
+% Typeset by AI from the student's partial derivation in spec/q1b.md (formatting/transcription;
+% AI_INTERACTIONS.md). No mathematical step was added, removed, or corrected. The derivation is
+% incomplete (spec title: "TBD"); the remaining step is left to the student (red placeholder).
+% Items flagged for the student to check (left unchanged; corrections are for the student):
+%  - The last line is a vector equation for E_t[xR]; Eq. 1.4 is element by element in terms of
+%    Cov_t[R_w, xR_j]. The step linking the bracketed term to Cov_t[R_w, xR] is still missing.
+\textit{Market clearing.} Imposing market clearing ($\varpi_{\gamma,t} = \varpi_{m,t}$) on
+Equation 1.2:
+\[
+  \varpi_{m,t} = (1/\gamma_t) \cdot \Sigma^{-1}_{xR,t}\E_t[xR] - \Sigma^{-1}_{xR,t}\Cov_t[R_o, xR].
+\]
+Multiplying both sides by $\gamma_t \cdot \Sigma_{xR,t}$:
+\begin{align*}
+  \gamma_t \cdot \Sigma_{xR,t}\, \varpi_{m,t} &= \E_t[xR] - \gamma_t \cdot \Cov_t[R_o, xR] \\
+  \Rightarrow\quad \E_t[xR] &= \gamma_t \cdot \left( \Sigma_{xR,t}\, \varpi_{m,t} + \Cov_t[R_o, xR] \right).
+\end{align*}
+\ph{[Remaining step to Equation 1.4 to be written by the student.]}
 
 \paragraph{(2)}
-\ph{[Answer to be written by the student.]}
+% Typeset by AI from the student's derivation in spec/q1b.md (formatting/transcription;
+% AI_INTERACTIONS.md). No mathematical step was added, removed, or corrected.
+% Items flagged for the student to check (left unchanged; corrections are for the student):
+%  - Final line: the denominator is Cov_t[R_w, xR_w], whereas beta_{j,t} in Eq. 1.5 is defined
+%    with Var_t[R_w]. Since xR_w = R_w - R_o, the two differ by a term involving the covariance
+%    of R_o with R_w, so the result is not yet Eq. 1.5; the student must argue the link (and
+%    whether any assumption is needed for it).
+%  - Notation: varpi_{m,j,t} (j-th element of varpi_{m,t}) and xR_w = R_w - R_o are used
+%    without being defined.
+\textit{Aggregating Equation 1.4.} Multiplying Equation 1.4 by $\varpi_{m,j,t}$ for each $j$ and
+summing over $j = 1, \dots, J$:
+\begin{align*}
+  \text{LHS:}\quad & \sum_{j=1}^{J} \varpi_{m,j,t} \cdot \E_t[xR_j]
+    = \E_t[\varpi_{m,t}' xR_{t+1}] = \E_t[R_{w,t+1} - R_{o,t+1}] = \E_t[xR_w], \\
+  \text{RHS:}\quad & \gamma_t \cdot \sum_{j=1}^{J} \varpi_{m,j,t} \cdot \Cov_t[R_w, xR_j]
+    = \gamma_t \cdot \Cov_t[R_w, \varpi_{m,t}' xR_{t+1}] = \gamma_t \cdot \Cov_t[R_w, xR_w],
+\end{align*}
+so that
+\[
+  \E_t[xR_w] = \gamma_t \cdot \Cov_t[R_w, xR_w]
+  \quad\Rightarrow\quad
+  \gamma_t = \frac{\E_t[xR_w]}{\Cov_t[R_w, xR_w]}.
+\]
+
+\textit{Substituting back.} Plugging $\gamma_t$ back into Equation 1.4:
+\[
+  \E_t[xR_j] = \frac{\Cov_t[R_w, xR_j]}{\Cov_t[R_w, xR_w]} \cdot \E_t[xR_w]
+  \qquad \forall\, j = 1, 2, \dots, J.
+\]
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q1c}
