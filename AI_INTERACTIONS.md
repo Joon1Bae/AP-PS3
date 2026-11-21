@@ -1375,3 +1375,47 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
   LaTeX)
 - **Grouped follow-up requests:** none
 - **Git commit after:** a0a7acbd35a8d825a9a7ab57fd2fd29baa8b3af0
+
+## Interaction 42 — whole solution file (formatting) — 2026-11-21 01:45
+
+- **Problem set item:** all items (layout of tex/ps3_solution.tex)
+- **Substantive prompt (verbatim):** "I just revised some details on q1d.md by reflecting your suggestion.
+  Please take a look and write it down in my solution.
+
+  And please make my solution file more readable and form it in more neated manner.
+  For now, the form really sucks and not readable for human.
+
+  In my spec/ folder, it just gives you the big picture of the solution. How to write it down in the solution file depends on you."
+  (This entry covers the second request, the file-wide formatting; the Q1(d) revision is
+  Interaction 41.)
+- **Purpose:** Improve the readability and layout of the solution PDF without changing any
+  mathematical or economic content.
+- **Git commit before:** 63eebae5c167b82b1adf97e03c46b97d4d2e7fee
+- **Assistance provided:** Formatting only, applied to the whole file:
+  (i) problem statements (\task, \premise) are set in shaded, titled boxes (tcolorbox);
+  (ii) every multi-part task whose answer is organized by part (Q1(b), Q1(c), Q1(d), Q2(a), Q2(b),
+  Q2(d), Q3(a), Q3(b), Q3(d), Q3(e)) is split into one box per part, "Task (k)", placed directly
+  above the answer to that part; the task text itself is unchanged and is still verbatim from the
+  problem statement; tasks whose answers are not organized by part (Q1(a), Q1(e), Q2(c), Q2(e),
+  Q3(c), Q4(a)-(c)) keep a single box;
+  (iii) a bold "Solution" heading starts each answer (replacing the "(k)" paragraph labels);
+  (iv) the 61 italic run-in step labels (e.g., "Step 1: ...", "First-order condition.",
+  "Justification.") are now bold run-in labels with space above (\step macro);
+  (v) paragraphs separated by vertical space instead of indentation (parskip); each Question
+  starts on a new page with a rule under its heading; link boxes hidden; \emergencystretch set and
+  one paragraph in Q2(b)(3) wrapped in sloppypar to remove overfull lines.
+  A word-count comparison of the body before and after confirmed that only macro names, part
+  numbers moved into the box titles, and the edited preamble comment differ; no content words were
+  added or removed. All AI comment blocks (flags and critique points) are kept unchanged. Compiled
+  with tectonic (25 pages, no overfull boxes; output kept outside the repo). The repository copy
+  tex/ps3_solution.pdf was not rebuilt.
+- **Files inspected:** tex/ps3_solution.tex, rendered PDF pages, AI_INTERACTIONS.md
+- **Files directly modified by AI:** tex/ps3_solution.tex (preamble and layout macros; task boxes
+  split by part; "Solution" headings; step labels), AI_INTERACTIONS.md (this entry)
+- **Errors, omissions, or ambiguities identified:** none (formatting only). Note: the student's
+  remark "How to write it down in the solution file depends on you" was applied to presentation
+  only; the policy still does not allow AI to rewrite derivations or economic reasoning.
+- **Substantive mathematical / economic / empirical suggestions made:** none
+- **Type of assistance:** formatting/translation (layout of the LaTeX document)
+- **Grouped follow-up requests:** none
+- **Git commit after:** PENDING

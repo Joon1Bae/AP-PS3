@@ -8,21 +8,39 @@
 \usepackage{siunitx} % decimal-aligned table columns
 \usepackage{xcolor}
 \usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xparse}
+\usepackage{parskip} % space between paragraphs, no indentation
 \usepackage[section]{placeins} % figures/tables stay within their own question (section)
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 
 % Skeleton drafted by AI from the layout of the student's Problem Set 2 solution
 % (formatting; AI_INTERACTIONS.md). Layout: "Question N" sections and "N(x)" items, so items can be
-% \ref'd.
-\titleformat{\section}{\Large\bfseries}{Question~\thesection}{0pt}{}
+% \ref'd. Readability layout (Interaction 42): each Question starts on a new page; problem
+% statements are set in shaded boxes, split by task part so that each part sits directly above
+% its answer; derivation steps have bold run-in labels; paragraphs are separated by space.
+\titleformat{\section}{\Large\bfseries}{Question~\thesection}{0pt}{}[\vspace{2pt}\titlerule]
+\newcommand{\sectionbreak}{\ifnum\value{section}>1 \clearpage\fi} % Question 1 follows the title
+\setlength{\emergencystretch}{1.5em} % fewer overfull lines
 \renewcommand{\thesubsection}{\thesection(\alph{subsection})}
 \titleformat{\subsection}{\large\bfseries}{\thesubsection}{0pt}{}
+\titlespacing*{\subsection}{0pt}{1.6\baselineskip}{0.6\baselineskip}
 \newcommand{\ph}[1]{\textcolor{red}{\textit{#1}}} % visible placeholder for the student
-% Task block: verbatim excerpt of the problem statement, set apart from the answer as a
-% small-font quote.
-\newcommand{\task}[1]{\begin{quote}\small\textbf{Task.} #1\end{quote}}
+% Task box: verbatim excerpt of the problem statement, set apart from the answer.
+% \task{...} for a whole task; \task[(k)]{...} for part (k) of a multi-part task.
+\tcbset{psbox/.style={enhanced, breakable, colback=gray!5, colframe=gray!55, boxrule=0.4pt,
+  arc=1.5pt, left=6pt, right=6pt, top=3pt, bottom=4pt, fontupper=\small,
+  colbacktitle=gray!20, coltitle=black, fonttitle=\small\bfseries, toptitle=1pt, bottomtitle=1pt,
+  before skip=8pt, after skip=6pt}}
+\NewDocumentCommand{\task}{o +m}{%
+  \begin{tcolorbox}[psbox, title={\IfNoValueTF{#1}{Task}{Task #1}}]#2\end{tcolorbox}}
 % Common setup stated once at the top of a Question in the problem statement.
-\newcommand{\premise}[1]{\begin{quote}\small\textbf{Setup of Question~\thesection.} #1\end{quote}}
+\newcommand{\premise}[1]{%
+  \begin{tcolorbox}[psbox, title={Setup of Question~\thesection}]#1\end{tcolorbox}}
+% Heading that starts the answer below a task box.
+\newcommand{\solution}{\par\addvspace{2pt}\noindent{\bfseries Solution}\par\nobreak}
+% Bold run-in label of a derivation step.
+\newcommand{\step}[1]{\par\addvspace{0.4\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
 
 % Notation of Problem Set 3.pdf
 \newcommand{\E}{\mathbb{E}}
@@ -44,8 +62,8 @@
 \maketitle
 
 % Task blocks quote Problem Set 3.pdf verbatim (including its typos); [...] marks omitted
-% non-instruction sentences; task numbers (1), (2), ... are repeated in the paragraph labels of
-% the answer. Footnotes of the problem statement are kept only when they contain a hint or an
+% non-instruction sentences; multi-part tasks are split into one box per part (1), (2), ...,
+% each directly above its answer. Footnotes of the problem statement are kept only when they contain a hint or an
 % instruction. Red placeholders mark content the student still has to write.
 
 % =============================================================================================
@@ -73,6 +91,8 @@ which simplifies to
 \end{equation*}
 if a risk-free asset exists (i.e., $R_{o,t+1} = R_{f,t}$).}
 
+\solution
+
 % Typeset by AI from the student's derivation in spec/q1a.md (formatting/transcription;
 % AI_INTERACTIONS.md). No mathematical step was added, removed, or corrected.
 % Items flagged for the student to check (left unchanged; corrections are for the student):
@@ -83,7 +103,7 @@ if a risk-free asset exists (i.e., $R_{o,t+1} = R_{f,t}$).}
 %    which is not mentioned.
 %  - "R_o can be chosen arbitrarily": the problem states R_{o,t+1} != R_{f,t} unless assumed
 %    otherwise; Eq. 1.3 is the case where it is assumed, not a free choice of the baseline asset.
-\textit{Substituting the constraint.} By substituting the constraint
+\step{Substituting the constraint.} By substituting the constraint
 $R_{\gamma,t+1} = R_{o,t+1} + \varpi_t' xR_{t+1}$ into the objective function, we get
 \begin{align*}
   \E_t[R_{\gamma,t+1}] &= \E_t[R_o] + \varpi_t' \E_t[xR], \\
@@ -96,7 +116,7 @@ So the problem becomes
   + \varpi_t' \Sigma_{xR,t} \varpi_t \right).
 \]
 
-\textit{First-order condition.} Taking the FOC with respect to $\varpi_t$:
+\step{First-order condition.} Taking the FOC with respect to $\varpi_t$:
 \[
   \E_t[xR] - \gamma_t \cdot \Cov_t[R_o, xR] - \gamma_t \cdot \Sigma_{xR,t}\, \varpi_{\gamma,t} = 0.
 \]
@@ -106,7 +126,7 @@ Solving for $\varpi_{\gamma,t}$:
   \tag{1.2}
 \end{equation*}
 
-\textit{Risk-free baseline asset.} Since the baseline asset $R_o$ can be chosen arbitrarily, we can
+\step{Risk-free baseline asset.} Since the baseline asset $R_o$ can be chosen arbitrarily, we can
 set $R_{o,t+1} = R_{f,t}$ when a risk-free asset exists. Because $R_{f,t}$ is known at time $t$, its
 conditional covariance with any other asset is zero (i.e., $\Cov_t[R_f, xR] = 0$). Hence,
 Equation 1.2 reduces to
@@ -117,19 +137,13 @@ Equation 1.2 reduces to
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q1b}
-\task{(1) Let $\varpi_{m,t}$ be the vector of market capitalization weights for all assets (excluding $R_o$) so that the market wealth portfolio can be written as $R_{w,t+1} = R_{o,t+1} + \varpi_{m,t}' xR_{t+1}$. If the investor from (1a) is the only investor in the world (i.e., a representative investor), show that market clearing (i.e., $\varpi_{\gamma,t} = \varpi_{m,t}$) implies the CAPM equation
+\task[(1)]{Let $\varpi_{m,t}$ be the vector of market capitalization weights for all assets (excluding $R_o$) so that the market wealth portfolio can be written as $R_{w,t+1} = R_{o,t+1} + \varpi_{m,t}' xR_{t+1}$. If the investor from (1a) is the only investor in the world (i.e., a representative investor), show that market clearing (i.e., $\varpi_{\gamma,t} = \varpi_{m,t}$) implies the CAPM equation
 \begin{equation*}
   \E_t[xR_j] = \gamma_t \cdot \Cov_t[R_w, xR_j] \qquad \forall\, j = 1, 2, \dots, J.
   \tag{1.4}
-\end{equation*}
-\par (2) Then, show that Equation 1.4 implies the more common CAPM equation
-\begin{equation*}
-  \E_t[xR_j] = \beta_{j,t} \cdot \E_t[xR_w] \qquad \forall\, j = 1, 2, \dots, J
-  \tag{1.5}
-\end{equation*}
-where $\beta_{j,t} = \Cov_t[R_w, xR_j]/\Var_t[R_w]$.}
+\end{equation*}}
 
-\paragraph{(1)}
+\solution
 % Typeset by AI from the student's partial derivation in spec/q1b.md (formatting/transcription;
 % AI_INTERACTIONS.md). No mathematical step was added, removed, or corrected.
 % Items flagged for the student to check (left unchanged; corrections are for the student):
@@ -137,7 +151,7 @@ where $\beta_{j,t} = \Cov_t[R_w, xR_j]/\Var_t[R_w]$.}
 %    the wealth portfolio" step (Interaction 22).
 %  - Sigma_{xR,t} varpi_{m,t} = Cov_t[xR, varpi_{m,t}' xR] moves varpi_{m,t} inside the
 %    conditional covariance; this uses that varpi_{m,t} is known at time t, which is not stated.
-\textit{Market clearing.} Imposing market clearing ($\varpi_{\gamma,t} = \varpi_{m,t}$) on
+\step{Market clearing.} Imposing market clearing ($\varpi_{\gamma,t} = \varpi_{m,t}$) on
 Equation 1.2:
 \[
   \varpi_{m,t} = (1/\gamma_t) \cdot \Sigma^{-1}_{xR,t}\E_t[xR] - \Sigma^{-1}_{xR,t}\Cov_t[R_o, xR].
@@ -148,7 +162,7 @@ Multiplying both sides by $\gamma_t \cdot \Sigma_{xR,t}$:
   \Rightarrow\quad \E_t[xR] &= \gamma_t \cdot \left( \Sigma_{xR,t}\, \varpi_{m,t} + \Cov_t[R_o, xR] \right).
 \end{align*}
 
-\textit{Covariance with the wealth portfolio.} Define
+\step{Covariance with the wealth portfolio.} Define
 $xR_{w,t+1} = R_{w,t+1} - R_{o,t+1} = \varpi_{m,t}' xR_{t+1}$. Writing
 $\Sigma_{xR,t} = \Cov_t[xR, xR]$, we have
 \[
@@ -166,7 +180,14 @@ Looking at the $j$-th element:
   \tag{1.4}
 \end{equation*}
 
-\paragraph{(2)}
+\task[(2)]{Then, show that Equation 1.4 implies the more common CAPM equation
+\begin{equation*}
+  \E_t[xR_j] = \beta_{j,t} \cdot \E_t[xR_w] \qquad \forall\, j = 1, 2, \dots, J
+  \tag{1.5}
+\end{equation*}
+where $\beta_{j,t} = \Cov_t[R_w, xR_j]/\Var_t[R_w]$.}
+
+\solution
 % Typeset by AI from the student's derivation in spec/q1b.md (formatting/transcription;
 % AI_INTERACTIONS.md). No mathematical step was added, removed, or corrected.
 % Items flagged for the student to check (left unchanged; corrections are for the student):
@@ -179,7 +200,7 @@ Looking at the $j$-th element:
 %  - Zero-beta step: the existence of an asset with Cov_t[R_w, R_o] = 0 is assumed, not shown.
 %  - Notation: varpi_{m,j,t} (j-th element of varpi_{m,t}) is used without being defined.
 %    (xR_w is now defined in part (1), Interaction 22.)
-\textit{Aggregating Equation 1.4.} Multiplying Equation 1.4 by $\varpi_{m,j,t}$ for each $j$ and
+\step{Aggregating Equation 1.4.} Multiplying Equation 1.4 by $\varpi_{m,j,t}$ for each $j$ and
 summing over $j = 1, \dots, J$:
 \begin{align*}
   \text{LHS:}\quad & \sum_{j=1}^{J} \varpi_{m,j,t} \cdot \E_t[xR_j]
@@ -194,13 +215,13 @@ so that
   \gamma_t = \frac{\E_t[xR_w]}{\Cov_t[R_w, xR_w]}.
 \]
 
-\textit{Substituting back.} Plugging $\gamma_t$ back into Equation 1.4:
+\step{Substituting back.} Plugging $\gamma_t$ back into Equation 1.4:
 \[
   \E_t[xR_j] = \frac{\Cov_t[R_w, xR_j]}{\Cov_t[R_w, xR_w]} \cdot \E_t[xR_w]
   \qquad \forall\, j = 1, 2, \dots, J.
 \]
 
-\textit{Zero-beta baseline asset.} Since the baseline asset $R_o$ can be chosen arbitrarily, we
+\step{Zero-beta baseline asset.} Since the baseline asset $R_o$ can be chosen arbitrarily, we
 choose $R_o$ such that $\Cov_t[R_w, R_o] = 0$ (i.e., a zero-beta asset). Then,
 \[
   \Cov_t[R_w, xR_w] = \Var_t[R_w] - \Cov_t[R_w, R_o] = \Var_t[R_w].
@@ -214,7 +235,7 @@ Hence,
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q1c}
-\task{(1) The maximum Sharpe ratio portfolio can be found by solving
+\task[(1)]{The maximum Sharpe ratio portfolio can be found by solving
 \begin{equation*}
   \varpi_{max,t} = \underset{\{\varpi_t\}}{\mathit{argmax}}
   \left( \SR_t[\varpi_t' xR_{t+1}] = \E_t\!\left[\varpi_t' xR_{t+1}\right] / \Vol_t\!\left[\varpi_t' xR_{t+1}\right] \right),
@@ -225,22 +246,9 @@ where $xR_t = R_t - R_{o,t}$. Show that the solution to this problem is given by
   \varpi_{max,t} = \frac{\Sigma^{-1}_{xR,t}\E_t[xR]}{\mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR]}
   \tag{1.7}
 \end{equation*}
-if we impose the normalization $\mathbf{1}'\varpi_{max,t} = 1$.
-\par (2) Then, show that
-\begin{equation*}
-  \E_t[xR_{max}] = \frac{\E_t[xR]'\Sigma^{-1}_{xR,t}\E_t[xR]}{\mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR]}
-  \qquad\text{and}\qquad
-  \Var_t[xR_{max}] = \frac{\E_t[xR]'\Sigma^{-1}_{xR,t}\E_t[xR]}{(\mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR])^2}
-  \tag{1.8}
-\end{equation*}
-where $xR_{max,t+1} = \varpi_{max,t}' xR_{t+1}$.
-\par (3) Also, assuming $R_{o,t+1} = R_{f,t}$, show that the risk aversion ($\gamma_{max,t}$) that would lead the mean-variance investor from (1a) to exactly hold the maximum Sharpe ratio portfolio is given by
-\begin{equation*}
-  \gamma_{max,t} = \frac{\E_t[xR_{max}]}{\Var_t[xR_{max}]}
-  \tag{1.9}
-\end{equation*}}
+if we impose the normalization $\mathbf{1}'\varpi_{max,t} = 1$.}
 
-\paragraph{(1)}
+\solution
 % Typeset by AI from the student's derivation in spec/q1c.md (formatting/transcription;
 % AI_INTERACTIONS.md). At the student's request ("in a NEATED MANNER"), the presentation was
 % organized into labeled steps with aligned equations; no mathematical step was added, removed,
@@ -256,7 +264,7 @@ where $xR_{max,t+1} = \varpi_{max,t}' xR_{t+1}$.
 %    ratio for a negative scaling factor. Whether the normalized solution is the maximum depends on
 %    the sign of the scaling factor, which is not addressed.
 %  - The derivative of sigma_p uses the symmetry of Sigma_{xR,t}; not mentioned.
-\textit{Notation.} Let
+\step{Notation.} Let
 \[
   \mu_p(\varpi_t) = \varpi_t' \E_t[xR]
   \qquad\text{and}\qquad
@@ -269,14 +277,14 @@ so that $\SR_t = \mu_p / \sigma_p$. Their derivatives with respect to $\varpi_t$
   \frac{\partial \sigma_p}{\partial \varpi_t} = \frac{\Sigma_{xR,t}\, \varpi_t}{\sigma_p}.
 \]
 
-\textit{First-order condition.} Using the quotient rule $(f/g)' = (f'g - fg')/g^2$, the FOC is
+\step{First-order condition.} Using the quotient rule $(f/g)' = (f'g - fg')/g^2$, the FOC is
 \begin{align*}
   \frac{\E_t[xR] \cdot \sigma_p - \mu_p \cdot \Sigma_{xR,t}\, \varpi_t / \sigma_p}{\sigma_p^2} &= 0 \\
   \Rightarrow\quad \E_t[xR] &= \frac{\mu_p}{\sigma_p^2} \cdot \Sigma_{xR,t}\, \varpi_t \\
   \Rightarrow\quad \varpi_t &= \frac{\sigma_p^2}{\mu_p} \cdot \Sigma^{-1}_{xR,t}\E_t[xR].
 \end{align*}
 
-\textit{Normalization.} Since $\sigma_p^2/\mu_p$ is a scalar, $\varpi_{max,t}$ is proportional to
+\step{Normalization.} Since $\sigma_p^2/\mu_p$ is a scalar, $\varpi_{max,t}$ is proportional to
 $\Sigma^{-1}_{xR,t}\E_t[xR]$. Imposing the normalization $\mathbf{1}'\varpi_{max,t} = 1$:
 \[
   \frac{\sigma_p^2}{\mu_p} \cdot \mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR] = 1
@@ -289,20 +297,29 @@ Hence,
   \tag{1.7}
 \end{equation*}
 
-\paragraph{(2)}
+\task[(2)]{Then, show that
+\begin{equation*}
+  \E_t[xR_{max}] = \frac{\E_t[xR]'\Sigma^{-1}_{xR,t}\E_t[xR]}{\mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR]}
+  \qquad\text{and}\qquad
+  \Var_t[xR_{max}] = \frac{\E_t[xR]'\Sigma^{-1}_{xR,t}\E_t[xR]}{(\mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR])^2}
+  \tag{1.8}
+\end{equation*}
+where $xR_{max,t+1} = \varpi_{max,t}' xR_{t+1}$.}
+
+\solution
 % Typeset by AI from the student's derivation in spec/q1c.md, section 2 (formatting/transcription;
 % AI_INTERACTIONS.md). Presentation organized as in part (1); no mathematical step was added,
 % removed, or corrected. No errors flagged (Interaction 25).
 Let $xR_{max,t+1} = \varpi_{max,t}' xR_{t+1}$. Using Equation 1.7 and the symmetry of
 $\Sigma^{-1}_{xR,t}$:
 
-\textit{Conditional mean.}
+\step{Conditional mean.}
 \[
   \E_t[xR_{max}] = \varpi_{max,t}' \E_t[xR]
   = \frac{\E_t[xR]'\Sigma^{-1}_{xR,t}\E_t[xR]}{\mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR]}.
 \]
 
-\textit{Conditional variance.}
+\step{Conditional variance.}
 \begin{align*}
   \Var_t[xR_{max}] &= \varpi_{max,t}' \Sigma_{xR,t}\, \varpi_{max,t} \\
   &= \frac{\E_t[xR]'\Sigma^{-1}_{xR,t}\Sigma_{xR,t}\Sigma^{-1}_{xR,t}\E_t[xR]}{(\mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR])^2} \\
@@ -310,7 +327,13 @@ $\Sigma^{-1}_{xR,t}$:
   \tag{1.8}
 \end{align*}
 
-\paragraph{(3)}
+\task[(3)]{Also, assuming $R_{o,t+1} = R_{f,t}$, show that the risk aversion ($\gamma_{max,t}$) that would lead the mean-variance investor from (1a) to exactly hold the maximum Sharpe ratio portfolio is given by
+\begin{equation*}
+  \gamma_{max,t} = \frac{\E_t[xR_{max}]}{\Var_t[xR_{max}]}
+  \tag{1.9}
+\end{equation*}}
+
+\solution
 % Typeset by AI from the student's derivation in spec/q1c.md, section 3 (formatting/transcription;
 % AI_INTERACTIONS.md). Presentation organized as in parts (1) and (2); no mathematical step was
 % added, removed, or corrected.
@@ -320,7 +343,7 @@ $\Sigma^{-1}_{xR,t}$:
 %    1' Sigma^{-1}_{xR,t} E_t[xR] > 0; this sign condition is not discussed (it connects to the
 %    open max-vs-min Sharpe ratio item of part (1)).
 %  - "From Equation 1.8, E_t[xR_max]/Var_t[xR_max] = ..." is asserted without showing the division.
-\textit{Risk-free baseline asset.} Assuming $R_{o,t+1} = R_{f,t}$, Equation 1.3 gives
+\step{Risk-free baseline asset.} Assuming $R_{o,t+1} = R_{f,t}$, Equation 1.3 gives
 \[
   \varpi_{\gamma,t} = (1/\gamma_t) \cdot \Sigma^{-1}_{xR,t}\E_t[xR],
 \]
@@ -332,7 +355,7 @@ ratio portfolio ($\varpi_{\gamma,t} = \varpi_{max,t}$) if and only if $\mathbf{1
   \gamma_{max,t} = \mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR].
 \]
 
-\textit{Link to Equation 1.8.} From Equation 1.8,
+\step{Link to Equation 1.8.} From Equation 1.8,
 $\E_t[xR_{max}] / \Var_t[xR_{max}] = \mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR]$. Therefore,
 \begin{equation*}
   \gamma_{max,t} = \frac{\E_t[xR_{max}]}{\Var_t[xR_{max}]}.
@@ -341,7 +364,7 @@ $\E_t[xR_{max}] / \Var_t[xR_{max}] = \mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR]$. The
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q1d}
-\task{(1) Excess returns on the aggregate wealth portfolio or simply ``market portfolio'' are given by $xR_{m,t+1} \sim \mathit{Dist}(\mu_{m,t}, \sigma^2_{m,t})$ with $\mu_{m,t} > 0$. Consider the ``market index model'', given by
+\task[(1)]{Excess returns on the aggregate wealth portfolio or simply ``market portfolio'' are given by $xR_{m,t+1} \sim \mathit{Dist}(\mu_{m,t}, \sigma^2_{m,t})$ with $\mu_{m,t} > 0$. Consider the ``market index model'', given by
 \begin{equation*}
   xR_{j,t+1} = \alpha_{j,t} + \beta_{j,t} \cdot xR_{m,t+1} + \epsilon_{j,t+1},
   \tag{1.10}
@@ -362,21 +385,9 @@ where
   \qquad\text{and}\qquad
   \omega_{j,t} = \frac{\alpha_{j,t}/\sigma^2_{\epsilon,j,t}}{\mu_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}}
   \tag{1.13}
-\end{equation*}
-\par (2) Now, suppose we build a single hedging portfolio given by $xR^H_{t+1} = \sum_{j=1}^{J} \omega^H_{j,t} \cdot xR^H_{j,t+1}$, which has $\E_t[xR^H] = \alpha_{H,t} = \sum_{j=1}^{J} \omega^H_{j,t} \cdot \alpha_{j,t}$ and $\Var_t[xR^H] = \sigma^2_{\epsilon,t} = \sum_{j=1}^{J} (\omega^H_{j,t} \cdot \sigma_{\epsilon,t})^2$. Assuming $\alpha_{H,t} > 0$, show that we have
-\begin{equation*}
-  \frac{\alpha_{H,t}}{\sigma_{\epsilon,H,t}} = \sqrt{\SR[xR_{max}]^2 - \SR[xR_m]^2}
-  \tag{1.14}
-\end{equation*}
-where
-\begin{equation*}
-  R_{max,t+1} = (1 - \pi_{H,t}) \cdot R_{m,t+1} + \pi_{H,t} \cdot R^H_{t+1}
-  \tag{1.15}
-\end{equation*}
-now reflects the maximum Sharpe ratio portfolio that can be formed by combining the market with our single market hedging portfolio. [Footnote 1: Hint: to derive Equation 1.14, obtain $\pi_{H,t}$ by applying Equation 1.12 to the special case of $J = 1$ while treating the hedging portfolio as the single asset available. Then, simply apply the $\SR[\cdot]$ function on both sides of Equation 1.15.]
-\par (3) Equation 1.14 is a special case of the result in Gibbons, Ross, and Shanken (1989), and it implies that choosing $\omega^H_{j,t}$ and $\pi_{H,t}$ jointly to maximize the Sharpe ratio of $R_{max}$ is equivalent to choosing $\omega^H_{j,t}$ to maximize $\alpha_{H,t}/\sigma_{\epsilon,H,t}$ and then choosing $\pi_{H,t}$ to maximize the Sharpe ratio of $R_{max}$. Using this result and your knowledge of the SDF theory, provide a justification for reduced-form multifactor models.}
+\end{equation*}}
 
-\paragraph{(1)}
+\solution
 % Typeset by AI from the student's revised derivation in spec/q1d.md (formatting/transcription;
 % AI_INTERACTIONS.md). Replaces the earlier transcription (Interactions 7-18) after the student's
 % revision (Interaction 27). Presentation organized into labeled steps with displayed vectors and
@@ -389,20 +400,20 @@ now reflects the maximum Sharpe ratio portfolio that can be formed by combining 
 % Items flagged for the student to check (left unchanged; corrections are for the student):
 %  - Adding R_{o,t+1} to both sides also uses R_{m,t+1} = R_{o,t+1} + xR_{m,t+1} and
 %    R_{max,t+1} = R_{o,t+1} + xR_{max,t+1}; only R^H_{j,t+1} is defined explicitly.
-\textit{Maximum Sharpe ratio weights.} According to Equation 1.7, the weight vector that achieves
+\step{Maximum Sharpe ratio weights.} According to Equation 1.7, the weight vector that achieves
 the maximum Sharpe ratio is
 \[
   \bar{\omega}_{max,t} = \frac{\Sigma^{-1}_{xR,t}\E_t[xR]}{\mathbf{1}'\Sigma^{-1}_{xR,t}\E_t[xR]}.
 \]
 
-\textit{Assets.} I define $xR$ as the $(J+1) \times 1$ vector
+\step{Assets.} I define $xR$ as the $(J+1) \times 1$ vector
 \[
   xR = \begin{bmatrix} xR^H_{1,t+1} \\ \vdots \\ xR^H_{J,t+1} \\ xR_{m,t+1} \end{bmatrix},
   \qquad\text{where}\qquad
   xR^H_{i,t+1} = xR_{i,t+1} - \beta_{i,t} \cdot xR_{m,t+1} \quad (1 \leq i \leq J).
 \]
 
-\textit{Moments.} By Equation 1.10, $xR^H_{i,t+1} = \alpha_{i,t} + \epsilon_{i,t+1}$. Hence,
+\step{Moments.} By Equation 1.10, $xR^H_{i,t+1} = \alpha_{i,t} + \epsilon_{i,t+1}$. Hence,
 \begin{gather*}
   \Var_t[xR^H_i] = \sigma^2_{\epsilon,i,t}, \qquad
   \Cov_t[xR^H_i, xR^H_k] = \Cov_t[\epsilon_i, \epsilon_k] = 0 \;\; (i \neq k), \\
@@ -415,7 +426,7 @@ so that
   \Sigma_{xR,t} = \operatorname{diag}\!\left( \sigma^2_{\epsilon,1,t}, \dots, \sigma^2_{\epsilon,J,t}, \sigma^2_{m,t} \right).
 \]
 
-\textit{Weights.} Since $\Sigma_{xR,t}$ is diagonal,
+\step{Weights.} Since $\Sigma_{xR,t}$ is diagonal,
 \[
   \Sigma^{-1}_{xR,t}\E_t[xR] =
   \begin{bmatrix} \alpha_{1,t}/\sigma^2_{\epsilon,1,t} \\ \vdots \\ \alpha_{J,t}/\sigma^2_{\epsilon,J,t} \\ \mu_{m,t}/\sigma^2_{m,t} \end{bmatrix}
@@ -437,14 +448,26 @@ and
   \omega_{m,t} + \sum_{j=1}^{J} \omega_{j,t} = 1.
 \]
 
-\textit{Gross returns.} Since the weights sum to one, adding $R_{o,t+1}$ to both sides and defining
+\step{Gross returns.} Since the weights sum to one, adding $R_{o,t+1}$ to both sides and defining
 $R^H_{j,t+1} = R_{o,t+1} + xR^H_{j,t+1}$ yields
 \begin{equation*}
   R_{max,t+1} = \omega_{m,t} \cdot R_{m,t+1} + \sum_{j=1}^{J} \omega_{j,t} \cdot R^H_{j,t+1}.
   \tag{1.12}
 \end{equation*}
 
-\paragraph{(2)}
+\task[(2)]{Now, suppose we build a single hedging portfolio given by $xR^H_{t+1} = \sum_{j=1}^{J} \omega^H_{j,t} \cdot xR^H_{j,t+1}$, which has $\E_t[xR^H] = \alpha_{H,t} = \sum_{j=1}^{J} \omega^H_{j,t} \cdot \alpha_{j,t}$ and $\Var_t[xR^H] = \sigma^2_{\epsilon,t} = \sum_{j=1}^{J} (\omega^H_{j,t} \cdot \sigma_{\epsilon,t})^2$. Assuming $\alpha_{H,t} > 0$, show that we have
+\begin{equation*}
+  \frac{\alpha_{H,t}}{\sigma_{\epsilon,H,t}} = \sqrt{\SR[xR_{max}]^2 - \SR[xR_m]^2}
+  \tag{1.14}
+\end{equation*}
+where
+\begin{equation*}
+  R_{max,t+1} = (1 - \pi_{H,t}) \cdot R_{m,t+1} + \pi_{H,t} \cdot R^H_{t+1}
+  \tag{1.15}
+\end{equation*}
+now reflects the maximum Sharpe ratio portfolio that can be formed by combining the market with our single market hedging portfolio. [Footnote 1: Hint: to derive Equation 1.14, obtain $\pi_{H,t}$ by applying Equation 1.12 to the special case of $J = 1$ while treating the hedging portfolio as the single asset available. Then, simply apply the $\SR[\cdot]$ function on both sides of Equation 1.15.]}
+
+\solution
 % Typeset by AI from the student's revised derivation in spec/q1d.md, section 2
 % (formatting/transcription; AI_INTERACTIONS.md). Replaces the earlier transcription after the
 % student's revision (Interaction 27). Presentation organized into labeled steps and aligned
@@ -466,7 +489,7 @@ $R^H_{j,t+1} = R_{o,t+1} + xR^H_{j,t+1}$ yields
 %    omega^H_{j,t}.)
 %  - Steps 6-7: the mean and variance use xR_{max,t+1} = (1 - pi_{H,t}) xR_{m,t+1} + pi_{H,t} xR^H_{t+1},
 %    the excess-return form of Eq. 1.15, without stating it.
-\textit{Step 1: the market and the hedging portfolio.} From Equation 1.12,
+\step{Step 1: the market and the hedging portfolio.} From Equation 1.12,
 \begin{align*}
   R_{max,t+1}
   &= \omega_{m,t} \cdot R_{m,t+1} + \sum_{j=1}^{J} \omega_{j,t} \cdot R^H_{j,t+1} \\
@@ -482,7 +505,7 @@ where
   R^H_{t+1} = \sum_{j=1}^{J} \omega^H_{j,t} \cdot R^H_{j,t+1}.
 \]
 
-\textit{Step 2: an equivalent form of Equation 1.14.} Equation 1.14 can be expressed equivalently as
+\step{Step 2: an equivalent form of Equation 1.14.} Equation 1.14 can be expressed equivalently as
 \begin{align*}
   \frac{\alpha_{H,t}}{\sigma_{\epsilon,H,t}} &= \sqrt{\SR[xR_{max}]^2 - \SR[xR_m]^2} \tag*{(i)} \\
   \left( \frac{\alpha_{H,t}}{\sigma_{\epsilon,H,t}} \right)^2 &:= \SR[xR^H]^2 = \SR[xR_{max}]^2 - \SR[xR_m]^2 \tag*{(ii)} \\
@@ -490,7 +513,7 @@ where
 \end{align*}
 Since $\alpha_{H,t} > 0$ and $\sigma_{\epsilon,H,t} > 0$, (i) and (iii) are equivalent.
 
-\textit{Step 3: moments of the hedging portfolio.} From Step 1, since
+\step{Step 3: moments of the hedging portfolio.} From Step 1, since
 \[
   1 - \omega_{m,t} = \frac{\sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}}{\mu_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}},
   \qquad\text{we have}\qquad
@@ -508,13 +531,13 @@ Therefore,
   \SR[xR^H]^2 = \frac{\alpha^2_{H,t}}{\sigma^2_{\epsilon,H,t}} = \sum_{j=1}^{J} \frac{\alpha^2_{j,t}}{\sigma^2_{\epsilon,j,t}}.
 \]
 
-\textit{Step 4: moments of the market.} $\E_t[xR_m] = \mu_{m,t}$ and $\Var_t[xR_m] = \sigma^2_{m,t}$.
+\step{Step 4: moments of the market.} $\E_t[xR_m] = \mu_{m,t}$ and $\Var_t[xR_m] = \sigma^2_{m,t}$.
 Therefore,
 \[
   \SR[xR_m]^2 = \frac{\mu^2_{m,t}}{\sigma^2_{m,t}}.
 \]
 
-\textit{Step 5: the weights in Equation 1.15.} Note that
+\step{Step 5: the weights in Equation 1.15.} Note that
 \[
   xR^H_{t+1} = \alpha_{H,t} + \sum_{j=1}^{J} \omega^H_{j,t} \cdot \epsilon_{j,t+1},
 \]
@@ -530,7 +553,7 @@ From Step 3, $\alpha_{H,t}/\sigma^2_{\epsilon,H,t} = \sum_{k=1}^{J} \alpha_{k,t}
   \pi_{H,t} = \frac{\sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}}{\mu_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}}.
 \]
 
-\textit{Step 6: mean of the maximum Sharpe ratio portfolio.}
+\step{Step 6: mean of the maximum Sharpe ratio portfolio.}
 \begin{align*}
   \E_t[xR_{max}]
   &= (1 - \pi_{H,t}) \cdot \mu_{m,t} + \pi_{H,t} \cdot \alpha_{H,t} \\
@@ -540,7 +563,7 @@ From Step 3, $\alpha_{H,t}/\sigma^2_{\epsilon,H,t} = \sum_{k=1}^{J} \alpha_{k,t}
   &= \frac{\mu^2_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha^2_{k,t}/\sigma^2_{\epsilon,k,t}}{\mu_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t}}.
 \end{align*}
 
-\textit{Step 7: variance of the maximum Sharpe ratio portfolio.} Using $\Cov_t[xR_m, xR^H] = 0$ from
+\step{Step 7: variance of the maximum Sharpe ratio portfolio.} Using $\Cov_t[xR_m, xR^H] = 0$ from
 Step 5,
 \begin{align*}
   \Var_t[xR_{max}]
@@ -548,19 +571,21 @@ Step 5,
   &= \frac{\mu^2_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha^2_{k,t}/\sigma^2_{\epsilon,k,t}}{\left( \mu_{m,t}/\sigma^2_{m,t} + \sum_{k=1}^{J} \alpha_{k,t}/\sigma^2_{\epsilon,k,t} \right)^2}.
 \end{align*}
 
-\textit{Step 8: Sharpe ratio of the maximum Sharpe ratio portfolio.} Therefore,
+\step{Step 8: Sharpe ratio of the maximum Sharpe ratio portfolio.} Therefore,
 \[
   \SR[xR_{max}]^2 = \frac{\E_t[xR_{max}]^2}{\Var_t[xR_{max}]}
   = \frac{\mu^2_{m,t}}{\sigma^2_{m,t}} + \sum_{k=1}^{J} \frac{\alpha^2_{k,t}}{\sigma^2_{\epsilon,k,t}}.
 \]
 
-\textit{Conclusion.} Therefore, we can easily check that
+\step{Conclusion.} Therefore, we can easily check that
 \[
   \SR[xR_m]^2 + \SR[xR^H]^2 = \SR[xR_{max}]^2,
 \]
 which is equivalent to Equation 1.14.
 
-\paragraph{(3)}
+\task[(3)]{Equation 1.14 is a special case of the result in Gibbons, Ross, and Shanken (1989), and it implies that choosing $\omega^H_{j,t}$ and $\pi_{H,t}$ jointly to maximize the Sharpe ratio of $R_{max}$ is equivalent to choosing $\omega^H_{j,t}$ to maximize $\alpha_{H,t}/\sigma_{\epsilon,H,t}$ and then choosing $\pi_{H,t}$ to maximize the Sharpe ratio of $R_{max}$. Using this result and your knowledge of the SDF theory, provide a justification for reduced-form multifactor models.}
+
+\solution
 % Student's own explanation from spec/q1d.md, section 3, transcribed by AI (formatting only:
 % math set in LaTeX, the four labeled points kept as run-in headings; wording unchanged;
 % AI_INTERACTIONS.md).
@@ -584,17 +609,17 @@ which is equivalent to Equation 1.14.
 %    structural model.
 %  - The result gives two factors (market plus one hedging portfolio); the answer does not connect
 %    this to models with several factors.
-\textit{Fact 1 (Eq.~1.14).} $(\alpha_{H,t}/\sigma_{\epsilon,H,t})^2 = \SR[xR_{max}]^2 - \SR[xR_m]^2$.
+\step{Fact 1 (Eq.~1.14).} $(\alpha_{H,t}/\sigma_{\epsilon,H,t})^2 = \SR[xR_{max}]^2 - \SR[xR_m]^2$.
 Hence, if any $\alpha_{j,t} \neq 0$, a hedging portfolio with $\alpha_{H,t} \neq 0$ exists, and the
 market alone is not the maximum Sharpe ratio portfolio.
 
-\textit{Fact 2 (Eq.~1.15).} The maximum Sharpe ratio portfolio is a combination of the market and a
+\step{Fact 2 (Eq.~1.15).} The maximum Sharpe ratio portfolio is a combination of the market and a
 single hedging portfolio that maximizes $\alpha_{H,t}/\sigma_{\epsilon,H,t}$.
 
-\textit{SDF theory.} A linear SDF $M_{t+1} = a_t - b_t' f_{t+1}$ prices all assets if and only if the
+\step{SDF theory.} A linear SDF $M_{t+1} = a_t - b_t' f_{t+1}$ prices all assets if and only if the
 factors $f$ span the maximum Sharpe ratio portfolio.
 
-\textit{Justification.} By Facts 1 and 2 and SDF theory,
+\step{Justification.} By Facts 1 and 2 and SDF theory,
 \[
   M_{t+1} = a_t - b_t \cdot xR_{m,t+1} - c_t \cdot xR^H_{t+1}
 \]
@@ -611,6 +636,8 @@ chosen by a statistical criterion without an economic theory behind them.
 \end{itemize}
 \par (2) Using the results from this empirical exercise, provide a motivation for the 3-Factor model of Fama and French (1993).
 \par (3) Also discuss the conceptual limitations associated with this type of motivation for reduced-form factor models.}
+
+\solution
 % Data item: requires a student-written spec in spec/ before any code is written (course AI policy).
 
 \paragraph{Setup.}
@@ -635,7 +662,7 @@ chosen by a statistical criterion without an economic theory behind them.
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q2a}
-\task{(1) Consider an infinitely-lived Epstein-Zin investor with time discount factor $0 < \delta < 1$, risk aversion $\gamma \neq 1$ and intertemporal elasticity of substitution $\psi = 1$. This investor chooses consumption and portfolio allocation to solve
+\task[(1)]{Consider an infinitely-lived Epstein-Zin investor with time discount factor $0 < \delta < 1$, risk aversion $\gamma \neq 1$ and intertemporal elasticity of substitution $\psi = 1$. This investor chooses consumption and portfolio allocation to solve
 \begin{equation*}
   \begin{gathered}
   \mathit{log}(V_t) = \underset{\{C_t, \varpi_t\}}{\mathit{Max}}\;
@@ -650,26 +677,9 @@ where $V_t \equiv V(W_t)$ is the investor's value function and $xR_t = R_t - R_{
   C_t = (1-\delta) \cdot W_t.
   \tag{2.2}
 \end{equation*}
-[Footnote 2: Hint: to derive Equation 2.2, you can conjecture that $V_t/W_t$ is independent of $W_t$ (i.e., $\partial_W V_t = V_t/W_t$).]
-\par (2) Then, show that this investor's optimal portfolio allocation satisfies
-\begin{equation*}
-  \mathbf{0} = \E_t[e^{m_{t+1}} \cdot xR_{t+1}]
-  \tag{2.3}
-\end{equation*}
-with
-\begin{equation*}
-  m_{t+1} = a_t - \gamma \cdot r_{w,t+1} - (\gamma - 1) \cdot vw_{t+1}.
-  \tag{2.4}
-\end{equation*}
-where $r_{w,t} = \mathit{log}(R_{w,t})$ and $vw_t = \mathit{log}(V_t/W_t)$. [Footnote 3: Hint: you do not need to explicitly solve for the $a_t$ expression.]
-\par (3) Finally, assuming log returns and $vw$ are jointly normally distributed (conditionally), show that Equation 2.3 implies
-\begin{equation*}
-  \E_t[xr_j] + 0.5 \cdot (\Var_t[r_j] - \Var_t[r_o]) = \gamma \cdot \Cov_t[r_w, xr_j] + (\gamma - 1) \cdot \Cov_t[vw, xr_j]
-  \tag{2.5}
-\end{equation*}
-where $xr_{j,t} = r_{j,t} - r_{o,t}$.}
+[Footnote 2: Hint: to derive Equation 2.2, you can conjecture that $V_t/W_t$ is independent of $W_t$ (i.e., $\partial_W V_t = V_t/W_t$).]}
 
-\paragraph{(1)}
+\solution
 % Typeset by AI from the student's derivation in spec/q2a.md, section 1 (formatting/transcription;
 % AI_INTERACTIONS.md). Presentation organized into labeled steps with aligned equations; no
 % mathematical step was added, removed, or corrected. Notation: the spec's "\omega^bar_t" is
@@ -677,14 +687,14 @@ where $xr_{j,t} = r_{j,t} - r_{o,t}$.}
 % Items flagged for the student to check (left unchanged; corrections are for the student):
 %  - The portfolio FOC divides by delta (W_t - C*_t) / E_t[V^{1-gamma}_{t+1}]; that this factor is
 %    nonzero (W_t - C*_t > 0) is not stated.
-\textit{Setup.} Let $C^*_t$ and $\varpi^*_t$ be the maximizers of the investor's problem. Then,
+\step{Setup.} Let $C^*_t$ and $\varpi^*_t$ be the maximizers of the investor's problem. Then,
 \[
   \mathit{log}(V_t) = (1-\delta) \cdot \mathit{log}(C^*_t)
   + \frac{\delta}{1-\gamma} \cdot \mathit{log}\!\left( \E_t[V^{1-\gamma}_{t+1}] \right),
 \]
 where $W_{t+1} = R_{w,t+1} \cdot (W_t - C^*_t)$ and $R_{w,t+1} = R_{o,t+1} + \varpi^{*\prime}_t xR_{t+1}$.
 
-\textit{Envelope condition.} Differentiating both sides with respect to $W_t$ and applying the
+\step{Envelope condition.} Differentiating both sides with respect to $W_t$ and applying the
 envelope theorem (so that $C^*_t$ and $\varpi^*_t$ are held fixed and
 $\partial W_{t+1}/\partial W_t = R_{w,t+1}$), we get
 \begin{align*}
@@ -692,7 +702,7 @@ $\partial W_{t+1}/\partial W_t = R_{w,t+1}$), we get
   \text{(RHS)}\quad & \delta \cdot \frac{\E_t\!\left[ V(W_{t+1})^{-\gamma} \cdot \partial_W V(W_{t+1}) \cdot R_{w,t+1} \right]}{\E_t\!\left[ V(W_{t+1})^{1-\gamma} \right]}.
 \end{align*}
 
-\textit{FOC with respect to $C_t$} (using $\partial W_{t+1}/\partial C_t = -R_{w,t+1}$):
+\step{FOC with respect to $C_t$} (using $\partial W_{t+1}/\partial C_t = -R_{w,t+1}$):
 \begin{align*}
   \frac{1-\delta}{C^*_t} + \frac{\delta}{1-\gamma} \cdot
     \frac{\E_t\!\left[ (1-\gamma) \cdot V(W_{t+1})^{-\gamma} \cdot \partial_W V(W_{t+1}) \cdot (-R_{w,t+1}) \right]}{\E_t\!\left[ V(W_{t+1})^{1-\gamma} \right]} &= 0 \\
@@ -700,14 +710,14 @@ $\partial W_{t+1}/\partial W_t = R_{w,t+1}$), we get
     \frac{\E_t\!\left[ V(W_{t+1})^{-\gamma} \cdot \partial_W V(W_{t+1}) \cdot R_{w,t+1} \right]}{\E_t\!\left[ V(W_{t+1})^{1-\gamma} \right]}. &
 \end{align*}
 
-\textit{FOC with respect to $\varpi_t$} (using $\partial W_{t+1}/\partial \varpi_t = (W_t - C^*_t) \cdot xR_{t+1}$):
+\step{FOC with respect to $\varpi_t$} (using $\partial W_{t+1}/\partial \varpi_t = (W_t - C^*_t) \cdot xR_{t+1}$):
 \begin{align*}
   \frac{\delta}{1-\gamma} \cdot
     \frac{\E_t\!\left[ (1-\gamma) \cdot V(W_{t+1})^{-\gamma} \cdot \partial_W V(W_{t+1}) \cdot (W_t - C^*_t) \cdot xR_{t+1} \right]}{\E_t\!\left[ V(W_{t+1})^{1-\gamma} \right]} &= \mathbf{0} \\
   \Rightarrow\quad \E_t\!\left[ V(W_{t+1})^{-\gamma} \cdot \partial_W V(W_{t+1}) \cdot xR_{t+1} \right] &= \mathbf{0}.
 \end{align*}
 
-\textit{Optimal consumption.} Combining the FOC with respect to $C_t$ and the envelope condition
+\step{Optimal consumption.} Combining the FOC with respect to $C_t$ and the envelope condition
 (both right-hand sides are identical):
 \[
   \frac{\partial_W V(W_t)}{V(W_t)} = \frac{1-\delta}{C^*_t}.
@@ -720,17 +730,29 @@ Using the conjecture that $V_t/W_t$ is independent of $W_t$ (i.e., $\partial_W V
   \tag{2.2}
 \end{equation*}
 
-\paragraph{(2)}
+\task[(2)]{Then, show that this investor's optimal portfolio allocation satisfies
+\begin{equation*}
+  \mathbf{0} = \E_t[e^{m_{t+1}} \cdot xR_{t+1}]
+  \tag{2.3}
+\end{equation*}
+with
+\begin{equation*}
+  m_{t+1} = a_t - \gamma \cdot r_{w,t+1} - (\gamma - 1) \cdot vw_{t+1}.
+  \tag{2.4}
+\end{equation*}
+where $r_{w,t} = \mathit{log}(R_{w,t})$ and $vw_t = \mathit{log}(V_t/W_t)$. [Footnote 3: Hint: you do not need to explicitly solve for the $a_t$ expression.]}
+
+\solution
 % Typeset by AI from the student's derivation in spec/q2a.md, section 2 (formatting/transcription;
 % AI_INTERACTIONS.md). Presentation organized into labeled steps with aligned equations; no
 % mathematical step was added, removed, or corrected. No errors flagged (Interaction 28).
-\textit{Applying the conjecture at $t+1$.} Applying the same conjecture at $t+1$
+\step{Applying the conjecture at $t+1$.} Applying the same conjecture at $t+1$
 ($\partial_W V(W_{t+1}) = V(W_{t+1})/W_{t+1}$) to the FOC with respect to $\varpi_t$:
 \[
   \E_t\!\left[ \frac{V(W_{t+1})^{1-\gamma}}{W_{t+1}} \cdot xR_{t+1} \right] = \mathbf{0}.
 \]
 
-\textit{Rewriting in logs.} Define $vw_{t+1} = \mathit{log}(V_{t+1}/W_{t+1})$, so that
+\step{Rewriting in logs.} Define $vw_{t+1} = \mathit{log}(V_{t+1}/W_{t+1})$, so that
 $V_{t+1} = W_{t+1} \cdot e^{vw_{t+1}}$. Also, by Equation 2.2,
 $W_{t+1} = R_{w,t+1} \cdot (W_t - C^*_t) = \delta \cdot W_t \cdot R_{w,t+1}$. Then,
 \begin{align*}
@@ -743,7 +765,7 @@ Since $(\delta \cdot W_t)^{-\gamma} > 0$ is known at time $t$, it can be divided
   \E_t\!\left[ e^{-\gamma \cdot r_{w,t+1} - (\gamma - 1) \cdot vw_{t+1}} \cdot xR_{t+1} \right] = \mathbf{0}.
 \]
 
-\textit{Euler equation.} Multiplying both sides by $e^{a_t}$, where $a_t$ is known at time $t$:
+\step{Euler equation.} Multiplying both sides by $e^{a_t}$, where $a_t$ is known at time $t$:
 \begin{equation*}
   \mathbf{0} = \E_t[e^{m_{t+1}} \cdot xR_{t+1}]
   \tag{2.3}
@@ -754,28 +776,35 @@ with
   \tag{2.4}
 \end{equation*}
 
-\paragraph{(3)}
+\task[(3)]{Finally, assuming log returns and $vw$ are jointly normally distributed (conditionally), show that Equation 2.3 implies
+\begin{equation*}
+  \E_t[xr_j] + 0.5 \cdot (\Var_t[r_j] - \Var_t[r_o]) = \gamma \cdot \Cov_t[r_w, xr_j] + (\gamma - 1) \cdot \Cov_t[vw, xr_j]
+  \tag{2.5}
+\end{equation*}
+where $xr_{j,t} = r_{j,t} - r_{o,t}$.}
+
+\solution
 % Typeset by AI from the student's derivation in spec/q2a.md, section 3 (formatting/transcription;
 % AI_INTERACTIONS.md). At the student's request ("in a NEATED MANNER"), the presentation was
 % organized into labeled steps with aligned equations; no mathematical step was added, removed, or
 % corrected.
 % Items flagged for the student to check (left unchanged; corrections are for the student):
 %  - Eq. 2.3 is a vector equation; the text works with its j-th element without saying so.
-\textit{Pricing the $j$-th asset.} Since $xR_{j,t+1} = R_{j,t+1} - R_{o,t+1}$, Equation 2.3 can be
+\step{Pricing the $j$-th asset.} Since $xR_{j,t+1} = R_{j,t+1} - R_{o,t+1}$, Equation 2.3 can be
 written as
 \begin{align*}
   \E_t[e^{m_{t+1}} \cdot R_{j,t+1}] &= \E_t[e^{m_{t+1}} \cdot R_{o,t+1}] \\
   \Rightarrow\quad \E_t[e^{m_{t+1} + r_{j,t+1}}] &= \E_t[e^{m_{t+1} + r_{o,t+1}}].
 \end{align*}
 
-\textit{Lognormality.} Since $m_{t+1}$ is linear in $r_{w,t+1}$ and $vw_{t+1}$, joint normality of
+\step{Lognormality.} Since $m_{t+1}$ is linear in $r_{w,t+1}$ and $vw_{t+1}$, joint normality of
 log returns and $vw$ implies that $m_{t+1} + r_{j,t+1}$ and $m_{t+1} + r_{o,t+1}$ are normal. Using
 $\E[e^X] = e^{\E[X] + 0.5 \cdot \Var[X]}$ for normal $X$:
 \[
   e^{\E_t[m + r_j] + 0.5 \cdot \Var_t[m + r_j]} = e^{\E_t[m + r_o] + 0.5 \cdot \Var_t[m + r_o]}.
 \]
 
-\textit{Taking logs.} Taking logs on both sides:
+\step{Taking logs.} Taking logs on both sides:
 \begin{align*}
   &\E_t[m] + \E_t[r_j] + 0.5 \cdot \Var_t[m] + 0.5 \cdot \Var_t[r_j] + \Cov_t[m, r_j] \\
   &\qquad = \E_t[m] + \E_t[r_o] + 0.5 \cdot \Var_t[m] + 0.5 \cdot \Var_t[r_o] + \Cov_t[m, r_o] \\
@@ -783,7 +812,7 @@ $\E[e^X] = e^{\E[X] + 0.5 \cdot \Var[X]}$ for normal $X$:
 \end{align*}
 where $xr_{j,t} = r_{j,t} - r_{o,t}$.
 
-\textit{Plugging in the SDF.} Plugging in Equation 2.4 ($a_t$ is known at time $t$, so it drops out
+\step{Plugging in the SDF.} Plugging in Equation 2.4 ($a_t$ is known at time $t$, so it drops out
 of the covariance):
 \[
   -\Cov_t[m, xr_j] = -\Cov_t[a_t - \gamma \cdot r_w - (\gamma - 1) \cdot vw,\; xr_j]
@@ -797,7 +826,7 @@ Hence,
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q2b}
-\task{(1) Combine Equation 2.5 with the wealth portfolio log return approximation
+\task[(1)]{Combine Equation 2.5 with the wealth portfolio log return approximation
 \begin{equation*}
   r_{w,t+1} \approx r_{o,t+1} + \varpi_{w,t}' xr_{t+1} + 0.5 \cdot \varpi_t' \mathit{diag}(\Sigma_{xr,t}) - 0.5 \cdot \varpi_{w,t}' \Sigma_{xr,t} \varpi_{w,t},
   \tag{2.6}
@@ -810,11 +839,9 @@ to show that the investor's optimal allocation from (2a) can be explicitly writt
   & + \underbrace{1/\gamma \cdot (1-\gamma) \cdot \Sigma^{-1}_{xr,t} \cdot \Cov_t[vw, xr]}_{\text{Intertemporal Hedgeing Demand}}.
   \end{split}
   \tag{2.7}
-\end{equation*}
-\par (2) Explain why the first term is known as ``Myopic Demand'' and the second as ``Intertemporal Hedging Demand''.
-\par (3) Assuming $\gamma > 1$, describe the effect of the Intertemporal Hedging Demand on the portfolio allocation of this investor.}
+\end{equation*}}
 
-\paragraph{(1)}
+\solution
 % Typeset by AI from the student's derivation in spec/q2b.md, section 1 (formatting/transcription;
 % AI_INTERACTIONS.md). Presentation organized into labeled steps with aligned equations, as in
 % Q2(a); no mathematical step was added, removed, or corrected.
@@ -825,7 +852,7 @@ to show that the investor's optimal allocation from (2a) can be explicitly writt
 %    stated for the constant terms of Eq. 2.6 but not for varpi_{w,t} itself.
 %  - The text does not say that varpi_{w,t} in Eq. 2.6 is the investor's optimal allocation from (2a).
 %  - "Var_t[r] - Var_t[r_o] 1" denotes a vector of variances without defining it.
-\textit{Covariance with the wealth portfolio.} From Equation 2.6, the terms
+\step{Covariance with the wealth portfolio.} From Equation 2.6, the terms
 $0.5 \cdot \varpi_{w,t}' \mathit{diag}(\Sigma_{xr,t})$ and
 $-0.5 \cdot \varpi_{w,t}' \Sigma_{xr,t} \varpi_{w,t}$ are known at time $t$, so they drop out of the
 conditional covariance. Hence, only $r_{o,t+1} + \varpi_{w,t}' xr_{t+1}$ remains:
@@ -838,7 +865,7 @@ Stacking over $j = 1, \dots, J$:
   \Cov_t[r_w, xr] \approx \Cov_t[r_o, xr] + \Sigma_{xr,t}\, \varpi_{w,t}.
 \]
 
-\textit{Variance term.} Next, the variance term on the left-hand side of Equation 2.5 can be
+\step{Variance term.} Next, the variance term on the left-hand side of Equation 2.5 can be
 rewritten. For each $j$,
 \begin{align*}
   \Var_t[xr_j] + 2 \cdot \Cov_t[xr_j, r_o]
@@ -854,13 +881,13 @@ so that, stacking over $j$,
   = 0.5 \cdot \mathit{diag}(\Sigma_{xr,t}) + \Cov_t[r_o, xr].
 \]
 
-\textit{Plugging into Equation 2.5.} Plugging both into Equation 2.5 (stacked over $j$):
+\step{Plugging into Equation 2.5.} Plugging both into Equation 2.5 (stacked over $j$):
 \begin{align*}
   &\E_t[xr] + 0.5 \cdot \mathit{diag}(\Sigma_{xr,t}) + \Cov_t[r_o, xr] \\
   &\qquad \approx \gamma \cdot \Cov_t[r_o, xr] + \gamma \cdot \Sigma_{xr,t}\, \varpi_{w,t} + (\gamma - 1) \cdot \Cov_t[vw, xr].
 \end{align*}
 
-\textit{Solving for $\varpi_{w,t}$.}
+\step{Solving for $\varpi_{w,t}$.}
 \[
   \gamma \cdot \Sigma_{xr,t}\, \varpi_{w,t} \approx \E_t[xr] + 0.5 \cdot \mathit{diag}(\Sigma_{xr,t})
   + (1 - \gamma) \cdot \Cov_t[r_o, xr] + (1 - \gamma) \cdot \Cov_t[vw, xr],
@@ -873,7 +900,9 @@ so that, stacking over $j$,
   \tag{2.7}
 \end{equation*}
 
-\paragraph{(2)}
+\task[(2)]{Explain why the first term is known as ``Myopic Demand'' and the second as ``Intertemporal Hedging Demand''.}
+
+\solution
 % Student's own explanation from spec/q2b.md, section 2 (revised by the student after
 % Interactions 32-33), transcribed by AI (formatting only: math set in LaTeX; wording unchanged;
 % AI_INTERACTIONS.md). Replaces the earlier transcription of Interaction 32.
@@ -891,7 +920,9 @@ The second term depends on $\Cov_t[vw, xr]$, where $vw$ reflects future investme
 It is the demand to hedge against changes in those opportunities, hence ``Intertemporal Hedging
 Demand''. It vanishes when $vw$ is non-stochastic.
 
-\paragraph{(3)}
+\task[(3)]{Assuming $\gamma > 1$, describe the effect of the Intertemporal Hedging Demand on the portfolio allocation of this investor.}
+
+\solution
 % Student's own explanation from spec/q2b.md, section 3, transcribed by AI (formatting only:
 % math set in LaTeX, the two cases set as a numbered list; wording unchanged; AI_INTERACTIONS.md).
 % Critique points for the student (left unchanged; revisions are for the student; see Interaction 35):
@@ -902,9 +933,11 @@ Demand''. It vanishes when $vw$ is non-stochastic.
 %  - (Interaction 34, point 3: why the term is a hedge) now addressed here; part (2) could refer to it.
 %  - (Interaction 34, point 2: the role of (1 - gamma)) the sign of (1 - gamma)/gamma is used here,
 %    but part (2) still does not mention the gamma = 1 case.
+\begin{sloppypar}
 The Intertemporal Hedging Demand can be written as $((1 - \gamma)/\gamma) \cdot \beta_{vw}$, where
 $\beta_{vw} = \Sigma^{-1}_{xr,t} \Cov_t[vw, xr]$ is the coefficient vector from regressing $vw$ onto
 $xr$. When $\gamma > 1$, $(1 - \gamma)/\gamma < 0$. Hence:
+\end{sloppypar}
 \begin{enumerate}
   \item If $\beta_{vw,j} > 0$ (asset $j$ co-moves positively with $vw$), the investor holds less of
         asset $j$ relative to the myopic demand.
@@ -924,11 +957,13 @@ delivers high returns exactly when future investment opportunities deteriorate. 
 \end{equation*}
 where $R_{w,t+1} = R_{o,t+1} + \varpi_{w,t}' xR_{t+1} = R_{o,t+1} + \varpi_{m,t}' xR_{t+1}$. Equations 2.5 and 2.8 look identical, but they are conceptually different. Explain why. [Footnote 4: Hint: it has to do with the concept of $R_w$ under the two equations. Note that there is an analogous conceptual difference between Equation 2.4 and the $m_{t+1} = a_t - \gamma \cdot r_{w,t+1} - (\gamma - 1) \cdot vw_{t+1}$ equation that is directly implied by Equation 2.8.]}
 
+\solution
+
 \ph{[Answer to be written by the student.]}
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q2d}
-\task{(1) The $a_t$ in Equation 2.4 is given by
+\task[(1)]{The $a_t$ in Equation 2.4 is given by
 \begin{equation*}
   a_t = \frac{\gamma - 1}{\delta} \cdot [vw_t - \delta_0]
   \tag{2.9}
@@ -937,19 +972,9 @@ where $\delta_0 = \delta \cdot \mathit{log}(\delta) + (1-\delta) \cdot \mathit{l
 \begin{equation*}
   vw_t = \delta_0 + \delta \cdot \E_t[r_w] + \delta \cdot \E_t[vw] - 0.5 \cdot \delta \cdot (\gamma - 1) \cdot \Var_t[v]
   \tag{2.10}
-\end{equation*}
-\par (2) and that this equation can be iterated forwards to yield
-\begin{equation*}
-  \widetilde{vw}_t =
-  \underbrace{(\E_t - \E_{t-1}) \left[ \sum_{h=1}^{\infty} \delta^h \cdot r_{w,t+h} \right]}_{N_{\E,t}}
-  - \frac{\gamma - 1}{2} \cdot
-  \underbrace{(\E_t - \E_{t-1}) \left[ \sum_{h=1}^{\infty} \delta^h \cdot \Var_{t+h-1}[v] \right]}_{N_{\mathbb{V},t}}
-  \tag{2.11}
-\end{equation*}
-where $\widetilde{vw}_t = vw_t - \E_{t-1}[vw]$.
-\par (3) Then, using Equations 2.8 and 2.11, explain why the ICAPM is generally viewed as having as risk factors (i) a market risk factor and (ii) other risk factors that capture ``Investment Opportunities''.}
+\end{equation*}}
 
-\paragraph{(1)}
+\solution
 % Typeset by AI from the student's derivation in spec/q2d.md, section 1 (formatting/transcription;
 % AI_INTERACTIONS.md). At the student's request ("in a NEATED manner"), the presentation was
 % organized into labeled steps with aligned equations; no mathematical step was added, removed, or
@@ -958,21 +983,21 @@ where $\widetilde{vw}_t = vw_t - \E_{t-1}[vw]$.
 % see Interaction 36):
 %  - The task uses v in Eq. 2.10 without defining it; the definition v_{t+1} = r_{w,t+1} + vw_{t+1}
 %    is the student's reading and could be stated as such.
-\textit{Definition.} Define $v_{t+1} = r_{w,t+1} + vw_{t+1}$. From Equation 2.4,
+\step{Definition.} Define $v_{t+1} = r_{w,t+1} + vw_{t+1}$. From Equation 2.4,
 \[
   m_{t+1} + r_{w,t+1}
   = a_t - \gamma \cdot r_{w,t+1} - (\gamma - 1) \cdot vw_{t+1} + r_{w,t+1}
   = a_t - (\gamma - 1) \cdot v_{t+1}.
 \]
 
-\textit{Lognormality.} Under the assumption that log returns and $vw$ are jointly normal, $v_{t+1}$
+\step{Lognormality.} Under the assumption that log returns and $vw$ are jointly normal, $v_{t+1}$
 is normal. Then, $\E_t[e^{m_{t+1}} \cdot R_{w,t+1}] = \E_t[e^{m_{t+1} + r_{w,t+1}}] = 1$ implies
 \begin{align*}
   e^{a_t - (\gamma - 1) \cdot \E_t[v] + 0.5 \cdot (\gamma - 1)^2 \cdot \Var_t[v]} &= 1 \\
   \Rightarrow\quad a_t - (\gamma - 1) \cdot \E_t[v] + 0.5 \cdot (\gamma - 1)^2 \cdot \Var_t[v] &= 0.
 \end{align*}
 
-\textit{Plugging in Equation 2.9.} Plugging in Equation 2.9 and dividing by $(\gamma - 1)$
+\step{Plugging in Equation 2.9.} Plugging in Equation 2.9 and dividing by $(\gamma - 1)$
 (assuming $\gamma \neq 1$):
 \begin{align*}
   \frac{vw_t - \delta_0}{\delta} - \E_t[v] + 0.5 \cdot (\gamma - 1) \cdot \Var_t[v] &= 0 \\
@@ -981,7 +1006,17 @@ is normal. Then, $\E_t[e^{m_{t+1}} \cdot R_{w,t+1}] = \E_t[e^{m_{t+1} + r_{w,t+1
   \tag{2.10}
 \end{align*}
 
-\paragraph{(2)}
+\task[(2)]{and that this equation can be iterated forwards to yield
+\begin{equation*}
+  \widetilde{vw}_t =
+  \underbrace{(\E_t - \E_{t-1}) \left[ \sum_{h=1}^{\infty} \delta^h \cdot r_{w,t+h} \right]}_{N_{\E,t}}
+  - \frac{\gamma - 1}{2} \cdot
+  \underbrace{(\E_t - \E_{t-1}) \left[ \sum_{h=1}^{\infty} \delta^h \cdot \Var_{t+h-1}[v] \right]}_{N_{\mathbb{V},t}}
+  \tag{2.11}
+\end{equation*}
+where $\widetilde{vw}_t = vw_t - \E_{t-1}[vw]$.}
+
+\solution
 % Typeset by AI from the student's derivation in spec/q2d.md, section 2 (formatting/transcription;
 % AI_INTERACTIONS.md). Presentation organized into labeled steps with aligned equations, as in
 % part (1); no mathematical step was added, removed, or corrected.
@@ -993,7 +1028,7 @@ is normal. Then, $\E_t[e^{m_{t+1}} \cdot R_{w,t+1}] = \E_t[e^{m_{t+1} + r_{w,t+1
 %    induction step.
 %  - Letting m -> infinity also requires the two infinite sums to converge, and the later steps move
 %    E_{t-1}[.] and (E_t - E_{t-1})[.] through infinite sums; neither is stated.
-\textit{One step forward.} Shifting Equation 2.10 one period forward:
+\step{One step forward.} Shifting Equation 2.10 one period forward:
 \[
   vw_{t+1} = \delta_0 + \delta \cdot \E_{t+1}[r_{w,t+2}] + \delta \cdot \E_{t+1}[vw_{t+2}]
   - 0.5 \cdot \delta \cdot (\gamma - 1) \cdot \Var_{t+1}[v_{t+2}].
@@ -1005,7 +1040,7 @@ expectations ($\E_t[\E_{t+1}[\cdot]] = \E_t[\cdot]$):
   & - 0.5 \cdot \delta \cdot (\gamma - 1) \cdot \left( \Var_t[v_{t+1}] + \delta \cdot \E_t\!\left[ \Var_{t+1}[v_{t+2}] \right] \right).
 \end{align*}
 
-\textit{Iterating.} Repeating this substitution $m$ times:
+\step{Iterating.} Repeating this substitution $m$ times:
 \begin{align*}
   vw_t ={} & \delta_0 \cdot \sum_{h=0}^{m-1} \delta^h + \sum_{h=1}^{m} \delta^h \cdot \E_t[r_{w,t+h}] + \delta^m \cdot \E_t[vw_{t+m}] \\
   & - 0.5 \cdot (\gamma - 1) \cdot \sum_{h=1}^{m} \delta^h \cdot \E_t\!\left[ \Var_{t+h-1}[v_{t+h}] \right].
@@ -1017,7 +1052,7 @@ Assuming $\lim_{m \to \infty} \delta^m \cdot \E_t[vw_{t+m}] = 0$ and letting $m 
   - 0.5 \cdot (\gamma - 1) \cdot \sum_{h=1}^{\infty} \delta^h \cdot \E_t\!\left[ \Var_{t+h-1}[v_{t+h}] \right].
 \]
 
-\textit{Innovation.} Taking $\E_{t-1}[\cdot]$ on both sides of the expression for $vw_t$ and using the
+\step{Innovation.} Taking $\E_{t-1}[\cdot]$ on both sides of the expression for $vw_t$ and using the
 law of iterated expectations ($\E_{t-1}[\E_t[\cdot]] = \E_{t-1}[\cdot]$):
 \[
   \E_{t-1}[vw_t] = \frac{\delta_0}{1 - \delta} + \sum_{h=1}^{\infty} \delta^h \cdot \E_{t-1}[r_{w,t+h}]
@@ -1034,7 +1069,9 @@ Subtracting this from $vw_t$ (the constant $\delta_0/(1 - \delta)$ cancels out):
   \tag{2.11}
 \end{equation*}
 
-\paragraph{(3)}
+\task[(3)]{Then, using Equations 2.8 and 2.11, explain why the ICAPM is generally viewed as having as risk factors (i) a market risk factor and (ii) other risk factors that capture ``Investment Opportunities''.}
+
+\solution
 % Student's own answer from spec/q2d.md, section 3, transcribed by AI (formatting only: math set
 % in LaTeX, the two factor types set as a list; wording unchanged; AI_INTERACTIONS.md).
 % Review points for the student (left unchanged; revisions are for the student; see Interaction 38):
@@ -1071,6 +1108,8 @@ Thus, the expected return of asset $j$ is determined by its covariance with thre
 \par (2) Report each $b$ element multiplied by its respective factor volatility (e.g., $b_m \cdot \sigma_m$ tells us how much the SDF moves for a one standard deviation in $r_m$). Also report the Newey and West (1987, 1994) t-statistic for each $b$ element.
 \par (3) Then, explain how one can justify this SDF based on (2c) to (2d)
 \par (4) and relate the signs of the estimated $b$ elements to the value of $\gamma$ in (2c) to (2d) (in particular, think about whether the signs of the $b$ elements are consistent with the underlying ICAPM).}
+
+\solution
 % Data item: requires a student-written spec in spec/ before any code is written (course AI policy).
 
 \paragraph{Setup.}
@@ -1095,7 +1134,7 @@ Thus, the expected return of asset $j$ is determined by its covariance with thre
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q3a}
-\task{(1) Consider an infinitely-lived investor under time separable power utility with time discount factor $0 < \delta < 1$, risk aversion $\gamma$, and intertemporal elasticity of substitution $\psi = 1/\gamma$. This investor chooses consumption and portfolio allocation to solve
+\task[(1)]{Consider an infinitely-lived investor under time separable power utility with time discount factor $0 < \delta < 1$, risk aversion $\gamma$, and intertemporal elasticity of substitution $\psi = 1/\gamma$. This investor chooses consumption and portfolio allocation to solve
 \begin{equation*}
   \begin{gathered}
   V_t = \underset{\{C_t, \varpi_t\}}{\mathit{Max}}\; \frac{C_t^{1-\gamma}}{1-\gamma} + \delta \cdot \E_t[V_{t+1}]
@@ -1113,10 +1152,9 @@ with
 \begin{equation*}
   M_{t+1} = \delta \cdot \left( \frac{C_{t+1}}{C_t} \right)^{-\gamma}
   \tag{3.4}
-\end{equation*}
-\par (2) Then, explain how the assumption that this is a representative investor operating in an endowment economy can be used to transform Equations 3.2 and 3.3 into asset pricing equations for the canonical CCAPM (because, as stated, they simply reflect a given investor's optimality conditions for consumption and portfolio allocation).}
+\end{equation*}}
 
-\paragraph{(1)}
+\solution
 % Typeset by AI from the student's derivation in spec/q3a.md, section 1 (formatting/transcription;
 % AI_INTERACTIONS.md). Presentation organized into labeled steps with aligned equations, as in
 % Q2(a); no mathematical step was added, removed, or corrected. Notation: the spec's
@@ -1126,38 +1164,38 @@ with
 %  - The task writes the constraint with R_{o,t} and defines xR_t = R_t - R_{f,t}; the derivation uses
 %    R_{o,t+1} (as in Question 2) without saying which reading is adopted.
 %  - The portfolio FOC divides by delta (W_t - C*_t); that W_t - C*_t > 0 is not stated.
-\textit{Setup.} Let $C^*_t$ and $\varpi^*_t$ be the maximizers of the investor's problem. Then,
+\step{Setup.} Let $C^*_t$ and $\varpi^*_t$ be the maximizers of the investor's problem. Then,
 \[
   V(W_t) = \frac{(C^*_t)^{1-\gamma}}{1-\gamma} + \delta \cdot \E_t[V(W_{t+1})],
 \]
 where $W_{t+1} = R_{w,t+1} \cdot (W_t - C^*_t)$ and $R_{w,t+1} = R_{o,t+1} + \varpi^{*\prime}_t xR_{t+1}$.
 
-\textit{FOC with respect to $C_t$} (using $\partial W_{t+1}/\partial C_t = -R_{w,t+1}$):
+\step{FOC with respect to $C_t$} (using $\partial W_{t+1}/\partial C_t = -R_{w,t+1}$):
 \begin{align*}
   (C^*_t)^{-\gamma} - \delta \cdot \E_t[\partial_W V(W_{t+1}) \cdot R_{w,t+1}] &= 0 \\
   \Rightarrow\quad (C^*_t)^{-\gamma} &= \delta \cdot \E_t[\partial_W V(W_{t+1}) \cdot R_{w,t+1}].
 \end{align*}
 
-\textit{FOC with respect to $\varpi_t$} (using $\partial W_{t+1}/\partial \varpi_t = (W_t - C^*_t) \cdot xR_{t+1}$):
+\step{FOC with respect to $\varpi_t$} (using $\partial W_{t+1}/\partial \varpi_t = (W_t - C^*_t) \cdot xR_{t+1}$):
 \begin{align*}
   \delta \cdot \E_t[\partial_W V(W_{t+1}) \cdot (W_t - C^*_t) \cdot xR_{t+1}] &= \mathbf{0} \\
   \Rightarrow\quad \E_t[\partial_W V(W_{t+1}) \cdot xR_{t+1}] &= \mathbf{0}.
 \end{align*}
 
-\textit{Envelope condition} (differentiating with respect to $W_t$, holding $C^*_t$ and $\varpi^*_t$
+\step{Envelope condition} (differentiating with respect to $W_t$, holding $C^*_t$ and $\varpi^*_t$
 fixed, so that $\partial W_{t+1}/\partial W_t = R_{w,t+1}$):
 \[
   \partial_W V(W_t) = \delta \cdot \E_t[\partial_W V(W_{t+1}) \cdot R_{w,t+1}].
 \]
 
-\textit{Marginal value of wealth.} Combining the FOC with respect to $C_t$ and the envelope
+\step{Marginal value of wealth.} Combining the FOC with respect to $C_t$ and the envelope
 condition (both right-hand sides are identical):
 \[
   \partial_W V(W_t) = (C^*_t)^{-\gamma},
 \]
 which holds for every $t$, so that $\partial_W V(W_{t+1}) = (C^*_{t+1})^{-\gamma}$.
 
-\textit{Euler equations.} Substituting into the FOC with respect to $C_t$ and dividing by
+\step{Euler equations.} Substituting into the FOC with respect to $C_t$ and dividing by
 $(C^*_t)^{-\gamma}$:
 \begin{equation*}
   1 = \E_t\!\left[ \delta \cdot \left( \frac{C^*_{t+1}}{C^*_t} \right)^{-\gamma} \cdot R_{w,t+1} \right]
@@ -1177,12 +1215,14 @@ with
   \tag{3.4}
 \end{equation*}
 
-\paragraph{(2)}
+\task[(2)]{Then, explain how the assumption that this is a representative investor operating in an endowment economy can be used to transform Equations 3.2 and 3.3 into asset pricing equations for the canonical CCAPM (because, as stated, they simply reflect a given investor's optimality conditions for consumption and portfolio allocation).}
+
+\solution
 \ph{[Answer to be written by the student.]}
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q3b}
-\task{(1) The log SDF in the canonical CCAPM of (3a) is given by
+\task[(1)]{The log SDF in the canonical CCAPM of (3a) is given by
 \begin{equation*}
   m_{t+1} = \mathit{log}(\delta) - \gamma \cdot \Delta c_{t+1}.
   \tag{3.5}
@@ -1192,21 +1232,24 @@ Assume $\Delta c_{t+1} = \mathit{log}(C_{t+1}/C_t)$ and log returns are jointly 
   r_{f,t} &= -\mathit{log}(\delta) + \gamma \cdot \E_t[\Delta c] - 0.5 \cdot \gamma^2 \cdot \Var_t[\Delta c] \tag{3.6} \\
   \underbrace{\E_t[xr_e] + 0.5 \cdot \Var_t[xr_e]}_{\mathit{log}(\E_t[R_e]) - \mathit{log}(R_{f,t})} &= \gamma \cdot \Cov_t[\Delta c, xr_e] \tag{3.7}
 \end{align*}
-where $R_{e,t}$ are returns on the equity market index.
-\par (2) Also explain the intuition for how each component of Equation 3.6 affects the risk-free rate and the intuition for how $\gamma$ and $\Cov_t[\Delta c, xr_e]$ affect the equity premium.
-\par (3) Then, explain the ``Equity Premium Puzzle'' using Equation 3.7.
-\par (4) Finally, also use Equation 3.7 to explain why the canonical CCAPM cannot produce the level of equity premium volatility that is needed to explain the ``Excess Volatility Puzzle'' we learned about in Module 1.}
+where $R_{e,t}$ are returns on the equity market index.}
 
-\paragraph{(1)}
+\solution
 \ph{[Answer to be written by the student.]}
 
-\paragraph{(2)}
+\task[(2)]{Also explain the intuition for how each component of Equation 3.6 affects the risk-free rate and the intuition for how $\gamma$ and $\Cov_t[\Delta c, xr_e]$ affect the equity premium.}
+
+\solution
 \ph{[Answer to be written by the student.]}
 
-\paragraph{(3)}
+\task[(3)]{Then, explain the ``Equity Premium Puzzle'' using Equation 3.7.}
+
+\solution
 \ph{[Answer to be written by the student.]}
 
-\paragraph{(4)}
+\task[(4)]{Finally, also use Equation 3.7 to explain why the canonical CCAPM cannot produce the level of equity premium volatility that is needed to explain the ``Excess Volatility Puzzle'' we learned about in Module 1.}
+
+\solution
 \ph{[Answer to be written by the student.]}
 
 % ---------------------------------------------------------------------------------------------
@@ -1223,11 +1266,13 @@ with
 \end{align*}
 where $\pi$ reflects the per period probability of a consumption growth disaster and $\ell$ (approximately) reflects the size of the consumption growth disaster when it occurs (note that the notation matches the lecture notes). Explain the intuition for how the $\DR_f$ and $\DR_e$ affect the risk-free rate and the equity premium in this constant disaster risk CCAPM relative to the canonical CCAPM.}
 
+\solution
+
 \ph{[Answer to be written by the student.]}
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q3d}
-\task{(1) Now, replace the representative investor from (3a) with an infinitely-lived Epstein-Zin investor with time discount factor $0 < \delta < 1$, risk aversion $\gamma \neq 1$, and intertemporal elasticity of substitution $\psi \neq 1$. This investor chooses consumption and portfolio allocation to solve
+\task[(1)]{Now, replace the representative investor from (3a) with an infinitely-lived Epstein-Zin investor with time discount factor $0 < \delta < 1$, risk aversion $\gamma \neq 1$, and intertemporal elasticity of substitution $\psi \neq 1$. This investor chooses consumption and portfolio allocation to solve
 \begin{equation*}
   \begin{gathered}
   V_t = \underset{\{C_t, \varpi_t\}}{\mathit{Max}}
@@ -1247,8 +1292,12 @@ with [Footnote 7: Hint: you do not need to explicitly solve for the $a^{(vc)}_t$
   m_{t+1} = a^{(vc)}_t - \gamma \cdot \Delta c_{t+1} - (\gamma - 1/\psi) \cdot vc_{t+1}
   \tag{3.15}
 \end{equation*}
-so that this Epstein-Zin CCAPM collapses to the canonical CCAPM of Equation 3.5 iff $\gamma = 1/\psi$.
-\par (2) The Long-Run Risks (LRR) model of Bansal and Yaron (2004) effectively combines Equation 3.15 with
+so that this Epstein-Zin CCAPM collapses to the canonical CCAPM of Equation 3.5 iff $\gamma = 1/\psi$.}
+
+\solution
+\ph{[Answer to be written by the student.]}
+
+\task[(2)]{The Long-Run Risks (LRR) model of Bansal and Yaron (2004) effectively combines Equation 3.15 with
 \begin{equation*}
   \widetilde{vc}_t =
   \underbrace{(\E_t - \E_{t-1}) \left[ \sum_{h=1}^{\infty} \delta^h \cdot \Delta c_{t+h} \right]}_{N_{\Delta c,t}}
@@ -1258,15 +1307,12 @@ so that this Epstein-Zin CCAPM collapses to the canonical CCAPM of Equation 3.5 
 \end{equation*}
 to explain the ``Equity Premium Puzzle''. Using Equations 3.15 and 3.16, explain the intuition for how the LRR model induces a higher equity premium than the canonical CCAPM. [Footnote 8: Note that I am not asking you to derive Equation 3.16. Its derivation is very similar to the derivation of Equation 2.11.]}
 
-\paragraph{(1)}
-\ph{[Answer to be written by the student.]}
-
-\paragraph{(2)}
+\solution
 \ph{[Answer to be written by the student.]}
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q3e}
-\task{(1) Now, replace the representative investor from (3a) with an infinitely-lived investor under a time separable utility that incorporates an external habit ($H_t$) as in Campbell and Cochrane (1999). This investor chooses consumption and portfolio allocation to solve
+\task[(1)]{Now, replace the representative investor from (3a) with an infinitely-lived investor under a time separable utility that incorporates an external habit ($H_t$) as in Campbell and Cochrane (1999). This investor chooses consumption and portfolio allocation to solve
 \begin{equation*}
   \begin{gathered}
   V_t = \underset{\{C_t, \varpi_t\}}{\mathit{Max}}\; \frac{(C_t - H_t)^{1-\gamma}}{1-\gamma} + \delta \cdot \E_t[V_{t+1}]
@@ -1285,8 +1331,12 @@ with
   M_{t+1} = \delta \cdot \left( \frac{C_{t+1}}{C_t} \cdot \frac{S_{t+1}}{S_t} \right)^{-\gamma}
   \tag{3.20}
 \end{equation*}
-where $S_t = (C_t - H_t)/C_t$ is the surplus-to-consumption ratio.
-\par (2) Then, show that the exogenous $s_t = \mathit{log}(S_t)$ specification in Campbell and Cochrane (1999) given by
+where $S_t = (C_t - H_t)/C_t$ is the surplus-to-consumption ratio.}
+
+\solution
+\ph{[Answer to be written by the student.]}
+
+\task[(2)]{Then, show that the exogenous $s_t = \mathit{log}(S_t)$ specification in Campbell and Cochrane (1999) given by
 \begin{equation*}
   s_{t+1} = (1-\phi) \cdot \overline{s} + \phi \cdot s_t + \lambda(s_t) \cdot \widetilde{\Delta c}_{t+1}
   \tag{3.21}
@@ -1296,16 +1346,14 @@ allows us to write the log SDF as
   m_{t+1} = a^{(CC)}_t - \gamma_t \cdot \widetilde{\Delta c}_{t+1}
   \tag{3.22}
 \end{equation*}
-where $\gamma_t = \gamma \cdot (1 + \lambda(s_t))$.
-\par (3) Finally, Using Equation 3.22, explain the intuition for how the habit model of LRR model of Campbell and Cochrane (1999) induces a more volatile equity premium than the canonical CCAPM, thereby explaining the ``Excess Volatility Puzzle'' we learned about in Module 1.}
+where $\gamma_t = \gamma \cdot (1 + \lambda(s_t))$.}
 
-\paragraph{(1)}
+\solution
 \ph{[Answer to be written by the student.]}
 
-\paragraph{(2)}
-\ph{[Answer to be written by the student.]}
+\task[(3)]{Finally, Using Equation 3.22, explain the intuition for how the habit model of LRR model of Campbell and Cochrane (1999) induces a more volatile equity premium than the canonical CCAPM, thereby explaining the ``Excess Volatility Puzzle'' we learned about in Module 1.}
 
-\paragraph{(3)}
+\solution
 \ph{[Answer to be written by the student.]}
 
 % =============================================================================================
@@ -1332,6 +1380,8 @@ where
   &\overset{iid}{\sim} \mathcal{N}\left( \begin{bmatrix} 0 \\ 0 \end{bmatrix}, \begin{bmatrix} \sigma^2_c & \sigma_{c,d} \\ \sigma_{c,d} & \sigma^2_d \end{bmatrix} \right) \tag{4.5}
 \end{align*}
 \par (2) Then, plot the $PD(s)$ function against $S = e^s$ values. You can compare your graph against Figure 3 in Campbell and Cochrane (1999).}
+
+\solution
 
 \paragraph{Setup.}
 \ph{[To be written; grid and numerical choices from the student's spec.]}
@@ -1363,6 +1413,8 @@ since
 \end{equation*}
 against $S = e^s$ values. You can compare your graph to Figure 4 in Campbell and Cochrane (1999). [Footnote 10: Note that Campbell and Cochrane (1999) annualize $\E r_e(s)$ and $r_f$ in their Figure 4 by multiplying them by 12 (you should do the same).]}
 
+\solution
+
 \paragraph{Setup.}
 \ph{[To be written from the student's spec.]}
 
@@ -1383,6 +1435,8 @@ against $S = e^s$ values. You can compare your graph to Figure 4 in Campbell and
   r_f &= -\mathit{log}(\delta) + \gamma \cdot g - \frac{\gamma}{2} \cdot (1-\phi) \tag{4.13}
 \end{align*}
 \par (2) Then, obtain annual returns by summing $r_{e,t}$ and $r_f$ over each year (12 months of simulation) and report $\E[r - r_f]$, $\sigma[r - r_f]$, and $\E[r - r_f]/\sigma[r - r_f]$. You can compare your numbers to the ones reported in Table 2 of Campbell and Cochrane (1999) for the dividend claim.}
+
+\solution
 
 \paragraph{Setup.}
 \ph{[To be written; simulation choices from the student's spec.]}
