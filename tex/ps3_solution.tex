@@ -854,7 +854,28 @@ It is the demand to hedge against changes in those opportunities, hence ``Intert
 Demand''. It vanishes when $vw$ is non-stochastic.
 
 \paragraph{(3)}
-\ph{[Answer to be written by the student.]}
+% Student's own explanation from spec/q2b.md, section 3, transcribed by AI (formatting only:
+% math set in LaTeX, the two cases set as a numbered list; wording unchanged; AI_INTERACTIONS.md).
+% Critique points for the student (left unchanged; revisions are for the student; see Interaction 35):
+%  - beta_{vw,j} is a multiple-regression (partial) coefficient; describing its sign as asset j
+%    "co-moving" with vw conflates it with the sign of Cov_t[vw, xr_j], which can differ when the
+%    assets are correlated with each other.
+%  - "A high vw reflects good future investment opportunities" is asserted without a reason.
+%  - (Interaction 34, point 3: why the term is a hedge) now addressed here; part (2) could refer to it.
+%  - (Interaction 34, point 2: the role of (1 - gamma)) the sign of (1 - gamma)/gamma is used here,
+%    but part (2) still does not mention the gamma = 1 case.
+The Intertemporal Hedging Demand can be written as $((1 - \gamma)/\gamma) \cdot \beta_{vw}$, where
+$\beta_{vw} = \Sigma^{-1}_{xr,t} \Cov_t[vw, xr]$ is the coefficient vector from regressing $vw$ onto
+$xr$. When $\gamma > 1$, $(1 - \gamma)/\gamma < 0$. Hence:
+\begin{enumerate}
+  \item If $\beta_{vw,j} > 0$ (asset $j$ co-moves positively with $vw$), the investor holds less of
+        asset $j$ relative to the myopic demand.
+  \item If $\beta_{vw,j} < 0$ (asset $j$ co-moves negatively with $vw$), the investor holds more of
+        asset $j$.
+\end{enumerate}
+Since a high $vw$ reflects good future investment opportunities, an asset with $\beta_{vw,j} < 0$
+delivers high returns exactly when future investment opportunities deteriorate. Thus, it acts as
+``insurance'' against bad future investment opportunities, and the investor demands more of it.
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q2c}
