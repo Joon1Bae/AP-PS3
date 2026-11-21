@@ -1079,7 +1079,65 @@ with
 \par (2) Then, explain how the assumption that this is a representative investor operating in an endowment economy can be used to transform Equations 3.2 and 3.3 into asset pricing equations for the canonical CCAPM (because, as stated, they simply reflect a given investor's optimality conditions for consumption and portfolio allocation).}
 
 \paragraph{(1)}
-\ph{[Answer to be written by the student.]}
+% Typeset by AI from the student's derivation in spec/q3a.md, section 1 (formatting/transcription;
+% AI_INTERACTIONS.md). Presentation organized into labeled steps with aligned equations, as in
+% Q2(a); no mathematical step was added, removed, or corrected. Notation: the spec's
+% "\omega^bar_t" is rendered as \varpi_t, the symbol of the task (Eq. 3.1).
+% Items flagged for the student to check (left unchanged; corrections are for the student;
+% see Interaction 39):
+%  - The task writes the constraint with R_{o,t} and defines xR_t = R_t - R_{f,t}; the derivation uses
+%    R_{o,t+1} (as in Question 2) without saying which reading is adopted.
+%  - The portfolio FOC divides by delta (W_t - C*_t); that W_t - C*_t > 0 is not stated.
+\textit{Setup.} Let $C^*_t$ and $\varpi^*_t$ be the maximizers of the investor's problem. Then,
+\[
+  V(W_t) = \frac{(C^*_t)^{1-\gamma}}{1-\gamma} + \delta \cdot \E_t[V(W_{t+1})],
+\]
+where $W_{t+1} = R_{w,t+1} \cdot (W_t - C^*_t)$ and $R_{w,t+1} = R_{o,t+1} + \varpi^{*\prime}_t xR_{t+1}$.
+
+\textit{FOC with respect to $C_t$} (using $\partial W_{t+1}/\partial C_t = -R_{w,t+1}$):
+\begin{align*}
+  (C^*_t)^{-\gamma} - \delta \cdot \E_t[\partial_W V(W_{t+1}) \cdot R_{w,t+1}] &= 0 \\
+  \Rightarrow\quad (C^*_t)^{-\gamma} &= \delta \cdot \E_t[\partial_W V(W_{t+1}) \cdot R_{w,t+1}].
+\end{align*}
+
+\textit{FOC with respect to $\varpi_t$} (using $\partial W_{t+1}/\partial \varpi_t = (W_t - C^*_t) \cdot xR_{t+1}$):
+\begin{align*}
+  \delta \cdot \E_t[\partial_W V(W_{t+1}) \cdot (W_t - C^*_t) \cdot xR_{t+1}] &= \mathbf{0} \\
+  \Rightarrow\quad \E_t[\partial_W V(W_{t+1}) \cdot xR_{t+1}] &= \mathbf{0}.
+\end{align*}
+
+\textit{Envelope condition} (differentiating with respect to $W_t$, holding $C^*_t$ and $\varpi^*_t$
+fixed, so that $\partial W_{t+1}/\partial W_t = R_{w,t+1}$):
+\[
+  \partial_W V(W_t) = \delta \cdot \E_t[\partial_W V(W_{t+1}) \cdot R_{w,t+1}].
+\]
+
+\textit{Marginal value of wealth.} Combining the FOC with respect to $C_t$ and the envelope
+condition (both right-hand sides are identical):
+\[
+  \partial_W V(W_t) = (C^*_t)^{-\gamma},
+\]
+which holds for every $t$, so that $\partial_W V(W_{t+1}) = (C^*_{t+1})^{-\gamma}$.
+
+\textit{Euler equations.} Substituting into the FOC with respect to $C_t$ and dividing by
+$(C^*_t)^{-\gamma}$:
+\begin{equation*}
+  1 = \E_t\!\left[ \delta \cdot \left( \frac{C^*_{t+1}}{C^*_t} \right)^{-\gamma} \cdot R_{w,t+1} \right]
+    = \E_t[M_{t+1} \cdot R_{w,t+1}].
+  \tag{3.2}
+\end{equation*}
+Substituting into the FOC with respect to $\varpi_t$ and multiplying by $\delta/(C^*_t)^{-\gamma}$
+(known at time $t$):
+\begin{equation*}
+  \mathbf{0} = \E_t\!\left[ \delta \cdot \left( \frac{C^*_{t+1}}{C^*_t} \right)^{-\gamma} \cdot xR_{t+1} \right]
+    = \E_t[M_{t+1} \cdot xR_{t+1}],
+  \tag{3.3}
+\end{equation*}
+with
+\begin{equation*}
+  M_{t+1} = \delta \cdot \left( \frac{C^*_{t+1}}{C^*_t} \right)^{-\gamma}.
+  \tag{3.4}
+\end{equation*}
 
 \paragraph{(2)}
 \ph{[Answer to be written by the student.]}
