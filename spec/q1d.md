@@ -96,7 +96,7 @@ Therefore, we can easily check that SR[xR_m]^2 + SR[xR^H]^2 = SR[xR_{max}]^2, wh
 
 # 3. Using this result and your knowledge of the SDF theory, provide a justification for reduced-form multifactor models.
 
-Fact 1 (Eq. 1.14). SR[xR_{max}]^2 - SR[xR_m]^2 = \sum^J_{j=1} \alpha^2_{j, t} / \sigma^2_{\epsilon, j, t}. Hence, if any \alpha_{j, t} != 0, the market alone is not the maximum Sharpe ratio portfolio.
+Fact 1 (Eq. 1.14). (\alpha_{H, t} / \sigma_{\epsilon, H, t})^2 = SR[xR_{max}]^2 - SR[xR_m]^2. Hence, if any \alpha_{j, t} != 0, a hedging portfolio with \alpha_{H, t} != 0 exists, and the market alone is not the maximum Sharpe ratio portfolio.
 
 Fact 2 (Eq. 1.15). The maximum Sharpe ratio portfolio is a combination of the market and a single hedging portfolio that maximizes \alpha_{H, t} / \sigma_{\epsilon, H, t}.
 
