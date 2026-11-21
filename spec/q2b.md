@@ -36,3 +36,13 @@ Solving for \varpi_{w, t}:
 The first term depends only on one-period moments (E_t[xr], \Sigma_{xr, t}, Cov_t[r_o, xr]). It is the allocation of an investor who cares only about next-period wealth (V_{t+1} = W_{t+1}, so vw = 0), hence "Myopic Demand".
 
 The second term depends on Cov_t[vw, xr], where vw reflects future investment opportunities. It is the demand to hedge against changes in those opportunities, hence "Intertemporal Hedging Demand". It vanishes when vw is non-stochastic.
+
+
+# 3. Assuming \gamma >1, describe the effect of the Intertemporal Hedging Demand on the portfolio allocation of this investor
+
+The Intertemporal Hedging Demand can be written as ((1 - \gamma) / \gamma) * \beta_{vw}, where \beta_{vw} = \Sigma^{-1}_{xr, t} Cov_t[vw, xr] is the coefficient vector from regressing vw onto xr. When \gamma > 1, (1 - \gamma) / \gamma < 0. Hence:
+
+    1. If \beta_{vw, j} > 0 (asset j co-moves positively with vw), the investor holds less of asset j relative to the myopic demand.
+    2. If \beta_{vw, j} < 0 (asset j co-moves negatively with vw), the investor holds more of asset j.
+
+Since a high vw reflects good future investment opportunities, an asset with \beta_{vw, j} < 0 delivers high returns exactly when future investment opportunities deteriorate. Thus, it acts as "insurance" against bad future investment opportunities, and the investor demands more of it.
