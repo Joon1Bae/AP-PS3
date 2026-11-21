@@ -944,7 +944,57 @@ is normal. Then, $\E_t[e^{m_{t+1}} \cdot R_{w,t+1}] = \E_t[e^{m_{t+1} + r_{w,t+1
 \end{align*}
 
 \paragraph{(2)}
-\ph{[Answer to be written by the student.]}
+% Typeset by AI from the student's derivation in spec/q2d.md, section 2 (formatting/transcription;
+% AI_INTERACTIONS.md). Presentation organized into labeled steps with aligned equations, as in
+% part (1); no mathematical step was added, removed, or corrected.
+% Items flagged for the student to check (left unchanged; corrections are for the student;
+% see Interaction 37):
+%  - "Repeating this substitution m times": Eq. 2.10 is the m = 1 case and one substitution gives
+%    the m = 2 case, so the displayed m-term expression results from a different number of
+%    substitutions than stated. The general form is also stated from the pattern, without an
+%    induction step.
+%  - Letting m -> infinity also requires the two infinite sums to converge, and the later steps move
+%    E_{t-1}[.] and (E_t - E_{t-1})[.] through infinite sums; neither is stated.
+\textit{One step forward.} Shifting Equation 2.10 one period forward:
+\[
+  vw_{t+1} = \delta_0 + \delta \cdot \E_{t+1}[r_{w,t+2}] + \delta \cdot \E_{t+1}[vw_{t+2}]
+  - 0.5 \cdot \delta \cdot (\gamma - 1) \cdot \Var_{t+1}[v_{t+2}].
+\]
+Substituting this into the right-hand side of Equation 2.10 and using the law of iterated
+expectations ($\E_t[\E_{t+1}[\cdot]] = \E_t[\cdot]$):
+\begin{align*}
+  vw_t ={} & \delta_0 \cdot (1 + \delta) + \delta \cdot \E_t[r_{w,t+1}] + \delta^2 \cdot \E_t[r_{w,t+2}] + \delta^2 \cdot \E_t[vw_{t+2}] \\
+  & - 0.5 \cdot \delta \cdot (\gamma - 1) \cdot \left( \Var_t[v_{t+1}] + \delta \cdot \E_t\!\left[ \Var_{t+1}[v_{t+2}] \right] \right).
+\end{align*}
+
+\textit{Iterating.} Repeating this substitution $m$ times:
+\begin{align*}
+  vw_t ={} & \delta_0 \cdot \sum_{h=0}^{m-1} \delta^h + \sum_{h=1}^{m} \delta^h \cdot \E_t[r_{w,t+h}] + \delta^m \cdot \E_t[vw_{t+m}] \\
+  & - 0.5 \cdot (\gamma - 1) \cdot \sum_{h=1}^{m} \delta^h \cdot \E_t\!\left[ \Var_{t+h-1}[v_{t+h}] \right].
+\end{align*}
+Assuming $\lim_{m \to \infty} \delta^m \cdot \E_t[vw_{t+m}] = 0$ and letting $m \to \infty$
+(with $0 < \delta < 1$):
+\[
+  vw_t = \frac{\delta_0}{1 - \delta} + \sum_{h=1}^{\infty} \delta^h \cdot \E_t[r_{w,t+h}]
+  - 0.5 \cdot (\gamma - 1) \cdot \sum_{h=1}^{\infty} \delta^h \cdot \E_t\!\left[ \Var_{t+h-1}[v_{t+h}] \right].
+\]
+
+\textit{Innovation.} Taking $\E_{t-1}[\cdot]$ on both sides of the expression for $vw_t$ and using the
+law of iterated expectations ($\E_{t-1}[\E_t[\cdot]] = \E_{t-1}[\cdot]$):
+\[
+  \E_{t-1}[vw_t] = \frac{\delta_0}{1 - \delta} + \sum_{h=1}^{\infty} \delta^h \cdot \E_{t-1}[r_{w,t+h}]
+  - 0.5 \cdot (\gamma - 1) \cdot \sum_{h=1}^{\infty} \delta^h \cdot \E_{t-1}\!\left[ \Var_{t+h-1}[v_{t+h}] \right].
+\]
+Subtracting this from $vw_t$ (the constant $\delta_0/(1 - \delta)$ cancels out):
+\begin{equation*}
+  \begin{split}
+  \widetilde{vw}_t &= vw_t - \E_{t-1}[vw_t] \\
+  &= (\E_t - \E_{t-1}) \left[ \sum_{h=1}^{\infty} \delta^h \cdot r_{w,t+h} \right]
+     - \frac{\gamma - 1}{2} \cdot (\E_t - \E_{t-1}) \left[ \sum_{h=1}^{\infty} \delta^h \cdot \Var_{t+h-1}[v] \right] \\
+  &= N_{\E,t} - \frac{\gamma - 1}{2} \cdot N_{\mathbb{V},t}.
+  \end{split}
+  \tag{2.11}
+\end{equation*}
 
 \paragraph{(3)}
 \ph{[Answer to be written by the student.]}
