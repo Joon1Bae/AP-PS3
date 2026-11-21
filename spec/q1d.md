@@ -92,3 +92,14 @@ From (4), since 1 - \omega_{m, t} = \sum^J_{k=1} (\alpha_{k, t} / \sigma^2_{\eps
 
 
 Therefore, we can easily check that SR[xR_m]^2 + SR[xR^H]^2 = SR[xR_{max}]^2, which is equivalent to Equation 1.14.
+
+
+# 3. Using this result and your knowledge of the SDF theory, provide a justification for reduced-form multifactor models.
+
+Fact 1 (Eq. 1.14). SR[xR_{max}]^2 - SR[xR_m]^2 = \sum^J_{j=1} \alpha^2_{j, t} / \sigma^2_{\epsilon, j, t}. Hence, if any \alpha_{j, t} != 0, the market alone is not the maximum Sharpe ratio portfolio.
+
+Fact 2 (Eq. 1.15). The maximum Sharpe ratio portfolio is a combination of the market and a single hedging portfolio that maximizes \alpha_{H, t} / \sigma_{\epsilon, H, t}.
+
+SDF theory. A linear SDF M_{t+1} = a_t - b_t' f_{t+1} prices all assets if and only if the factors f span the maximum Sharpe ratio portfolio.
+
+Justification. By Facts 1 and 2 and SDF theory, M_{t+1} = a_t - b_t * xR_{m, t+1} - c_t * xR^H_{t+1} prices all assets. Factors only need to span the maximum Sharpe ratio portfolio, so they can be chosen by a statistical criterion without an economic theory behind them.
