@@ -912,7 +912,36 @@ where $\widetilde{vw}_t = vw_t - \E_{t-1}[vw]$.
 \par (3) Then, using Equations 2.8 and 2.11, explain why the ICAPM is generally viewed as having as risk factors (i) a market risk factor and (ii) other risk factors that capture ``Investment Opportunities''.}
 
 \paragraph{(1)}
-\ph{[Answer to be written by the student.]}
+% Typeset by AI from the student's derivation in spec/q2d.md, section 1 (formatting/transcription;
+% AI_INTERACTIONS.md). At the student's request ("in a NEATED manner"), the presentation was
+% organized into labeled steps with aligned equations; no mathematical step was added, removed, or
+% corrected.
+% Items flagged for the student to check (left unchanged; corrections are for the student;
+% see Interaction 36):
+%  - The task uses v in Eq. 2.10 without defining it; the definition v_{t+1} = r_{w,t+1} + vw_{t+1}
+%    is the student's reading and could be stated as such.
+\textit{Definition.} Define $v_{t+1} = r_{w,t+1} + vw_{t+1}$. From Equation 2.4,
+\[
+  m_{t+1} + r_{w,t+1}
+  = a_t - \gamma \cdot r_{w,t+1} - (\gamma - 1) \cdot vw_{t+1} + r_{w,t+1}
+  = a_t - (\gamma - 1) \cdot v_{t+1}.
+\]
+
+\textit{Lognormality.} Under the assumption that log returns and $vw$ are jointly normal, $v_{t+1}$
+is normal. Then, $\E_t[e^{m_{t+1}} \cdot R_{w,t+1}] = \E_t[e^{m_{t+1} + r_{w,t+1}}] = 1$ implies
+\begin{align*}
+  e^{a_t - (\gamma - 1) \cdot \E_t[v] + 0.5 \cdot (\gamma - 1)^2 \cdot \Var_t[v]} &= 1 \\
+  \Rightarrow\quad a_t - (\gamma - 1) \cdot \E_t[v] + 0.5 \cdot (\gamma - 1)^2 \cdot \Var_t[v] &= 0.
+\end{align*}
+
+\textit{Plugging in Equation 2.9.} Plugging in Equation 2.9 and dividing by $(\gamma - 1)$
+(assuming $\gamma \neq 1$):
+\begin{align*}
+  \frac{vw_t - \delta_0}{\delta} - \E_t[v] + 0.5 \cdot (\gamma - 1) \cdot \Var_t[v] &= 0 \\
+  \Rightarrow\quad vw_t &= \delta_0 + \delta \cdot \E_t[v] - 0.5 \cdot \delta \cdot (\gamma - 1) \cdot \Var_t[v] \\
+  \Rightarrow\quad vw_t &= \delta_0 + \delta \cdot \E_t[r_w] + \delta \cdot \E_t[vw] - 0.5 \cdot \delta \cdot (\gamma - 1) \cdot \Var_t[v].
+  \tag{2.10}
+\end{align*}
 
 \paragraph{(2)}
 \ph{[Answer to be written by the student.]}
