@@ -561,7 +561,42 @@ Step 5,
 which is equivalent to Equation 1.14.
 
 \paragraph{(3)}
-\ph{[Answer to be written by the student.]}
+% Student's own explanation from spec/q1d.md, section 3, transcribed by AI (formatting only:
+% math set in LaTeX, the four labeled points kept as run-in headings; wording unchanged;
+% AI_INTERACTIONS.md).
+% Critique points for the student (left unchanged; revisions are for the student; see Interaction 40):
+%  - Fact 1 is labeled "Eq. 1.14", but Eq. 1.14 is stated in terms of alpha_{H,t}/sigma_{epsilon,H,t};
+%    the sum form comes from part (2), Step 8, which uses the particular weights
+%    omega^H_{j,t} = omega_{j,t}/(1 - omega_{m,t}) (see the part (2) flag on the approach).
+%  - Fact 2 is the two-step equivalence stated in the task (Gibbons, Ross, and Shanken), not
+%    Eq. 1.15 alone; the condition alpha_{H,t} > 0 assumed in part (2) is not mentioned.
+%  - SDF theory: the statement is given without a source or argument (e.g., which result of the SDF
+%    module it is), and it does not say what the factors are (traded excess returns or not) or which
+%    set of assets "all assets" refers to.
+%  - Justification: the step from "spans the maximum Sharpe ratio portfolio" to an SDF linear in
+%    xR_m and xR^H relies on Eq. 1.15 writing xR_max as a combination of the two; this link is not
+%    stated.
+%  - The last sentence is the core of the answer but is asserted: it does not say which statistical
+%    criterion (the task's point is maximizing alpha_{H,t}/sigma_{epsilon,H,t} in the second step),
+%    why that criterion needs no economic theory, or what "reduced-form" means as opposed to a
+%    structural model.
+%  - The result gives two factors (market plus one hedging portfolio); the answer does not connect
+%    this to models with several factors.
+\textit{Fact 1 (Eq.~1.14).} $\SR[xR_{max}]^2 - \SR[xR_m]^2 = \sum_{j=1}^{J} \alpha^2_{j,t}/\sigma^2_{\epsilon,j,t}$.
+Hence, if any $\alpha_{j,t} \neq 0$, the market alone is not the maximum Sharpe ratio portfolio.
+
+\textit{Fact 2 (Eq.~1.15).} The maximum Sharpe ratio portfolio is a combination of the market and a
+single hedging portfolio that maximizes $\alpha_{H,t}/\sigma_{\epsilon,H,t}$.
+
+\textit{SDF theory.} A linear SDF $M_{t+1} = a_t - b_t' f_{t+1}$ prices all assets if and only if the
+factors $f$ span the maximum Sharpe ratio portfolio.
+
+\textit{Justification.} By Facts 1 and 2 and SDF theory,
+\[
+  M_{t+1} = a_t - b_t \cdot xR_{m,t+1} - c_t \cdot xR^H_{t+1}
+\]
+prices all assets. Factors only need to span the maximum Sharpe ratio portfolio, so they can be
+chosen by a statistical criterion without an economic theory behind them.
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q1e}
