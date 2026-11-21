@@ -997,7 +997,35 @@ Subtracting this from $vw_t$ (the constant $\delta_0/(1 - \delta)$ cancels out):
 \end{equation*}
 
 \paragraph{(3)}
-\ph{[Answer to be written by the student.]}
+% Student's own answer from spec/q2d.md, section 3, transcribed by AI (formatting only: math set
+% in LaTeX, the two factor types set as a list; wording unchanged; AI_INTERACTIONS.md).
+% Review points for the student (left unchanged; revisions are for the student; see Interaction 38):
+%  - (Math) The substitution of the shifted Eq. 2.11 into Eq. 2.8 and the covariance step are correct.
+%  - The displayed equation keeps -0.5 (Var_t[r_j] - Var_t[r_o]) on the right-hand side, so
+%    "the expected return of asset j is determined by its covariance with three factors" is not
+%    exactly what the equation says.
+%  - N_V is news about the future variance of v = r_w + vw (Eq. 2.11), not only about future
+%    market volatility; "news about future volatility" is imprecise.
+%  - "These capture changes in future investment opportunities" is asserted rather than argued:
+%    the text does not say why revisions in expected future returns and risk are "investment
+%    opportunities", or why the investor cares about covariance with them (the hedging motive).
+%  - The prices of the investment-opportunity factors carry (gamma - 1); the text does not note
+%    that they drop out when gamma = 1, which bears on why they are viewed as separate factors.
+From Equation 2.11 (shifted one period forward),
+$\widetilde{vw}_{t+1} = N_{\E,t+1} - ((\gamma - 1)/2) \cdot N_{\mathbb{V},t+1}$. Since
+$\E_t[vw_{t+1}]$ is known at time $t$, $\Cov_t[vw, xr_j] = \Cov_t[\widetilde{vw}_{t+1}, xr_j]$.
+Substituting into Equation 2.8:
+\begin{align*}
+  \E_t[xr_j] ={} & -0.5 \cdot (\Var_t[r_j] - \Var_t[r_o]) + \gamma \cdot \Cov_t[r_w, xr_j] \\
+  & + (\gamma - 1) \cdot \Cov_t[N_{\E,t+1}, xr_j] - \frac{(\gamma - 1)^2}{2} \cdot \Cov_t[N_{\mathbb{V},t+1}, xr_j].
+\end{align*}
+Thus, the expected return of asset $j$ is determined by its covariance with three factors:
+\begin{enumerate}
+  \item[(i)] Market risk factor: $r_w$, which is the market return due to market clearing.
+  \item[(ii)] Investment opportunity factors: $N_{\E}$ (news about future expected market returns)
+        and $N_{\mathbb{V}}$ (news about future volatility). These capture changes in future
+        investment opportunities.
+\end{enumerate}
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q2e}
