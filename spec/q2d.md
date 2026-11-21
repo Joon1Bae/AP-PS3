@@ -46,3 +46,15 @@ Subtracting this from vw_t (the constant \delta_0 / (1 - \delta) cancels out):
     vw~_t = vw_t - E_{t-1}[vw_t]
           = (E_t - E_{t-1})[\sum^inf_{h=1} \delta^h * r_{w, t+h}] - ((\gamma - 1) / 2) * (E_t - E_{t-1})[\sum^inf_{h=1} \delta^h * Var_{t+h-1}[v]]
           = N_{E, t} - ((\gamma - 1) / 2) * N_{V, t}    (2.11)
+
+
+# 3. Explain why the ICAPM is generally viewed as having as risk factors (i) a market risk factor and (ii) other risk factors that capture “Investment Opportunities”.
+
+From Equation 2.11 (shifted one period forward), vw~_{t+1} = N_{E, t+1} - ((\gamma - 1) / 2) * N_{V, t+1}. Since E_t[vw_{t+1}] is known at time t, Cov_t[vw, xr_j] = Cov_t[vw~_{t+1}, xr_j]. Substituting into Equation 2.8:
+
+    E_t[xr_j] = -0.5 * (Var_t[r_j] - Var_t[r_o]) + \gamma * Cov_t[r_w, xr_j] + (\gamma - 1) * Cov_t[N_{E, t+1}, xr_j] - ((\gamma - 1)^2 / 2) * Cov_t[N_{V, t+1}, xr_j]
+
+Thus, the expected return of asset j is determined by its covariance with three factors:
+
+    (i) Market risk factor: r_w, which is the market return due to market clearing.
+    (ii) Investment opportunity factors: N_E (news about future expected market returns) and N_V (news about future volatility). These capture changes in future investment opportunities.
