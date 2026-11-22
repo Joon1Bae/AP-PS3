@@ -1026,7 +1026,30 @@ where $R_{w,t+1} = R_{o,t+1} + \varpi_{w,t}' xR_{t+1} = R_{o,t+1} + \varpi_{m,t}
 
 \solution
 
-\ph{[Answer to be written by the student.]}
+% Student's own explanation from spec/q2c.md, transcribed by AI (formatting only: math set in
+% LaTeX, one spelling correction "invesotr" -> "investor"; wording otherwise unchanged;
+% AI_INTERACTIONS.md).
+% Critique points for the student (left unchanged; revisions are for the student; see Interaction 47):
+%  - Last paragraph: the investor's m_{t+1} in Eq. 2.4 also satisfies the Euler equation (Eq. 2.3)
+%    for every asset, so "prices all assets" does not by itself separate the two SDFs; the paragraph
+%    does not state what changes in the m_{t+1} implied by Eq. 2.8 (the analogue of the R_w point the
+%    hint refers to).
+%  - Eq. 2.8 also contains vw; the answer discusses only R_w and does not say whether the meaning of
+%    vw changes under market clearing (optional; the hint focuses on R_w).
+%  - The answer does not say why the distinction matters (what one can do with Eq. 2.8 that one
+%    cannot do with Eq. 2.5).
+The difference lies in $R_w$.
+
+In Equation 2.5, $R_w$ is the return on the investor's chosen portfolio. Expected returns are
+given, and the equation determines $\varpi_{w,t}$. It is an optimality condition (portfolio
+choice).
+
+In Equation 2.8, market clearing makes $R_w$ the market portfolio return because there is only one
+representative investor. The market portfolio is given by supply, and the equation determines
+expected returns. It is an equilibrium asset pricing equation (the ICAPM).
+
+Similarly, $m_{t+1}$ in Equation 2.4 is the investor's marginal rate of substitution, while the
+$m_{t+1}$ implied by Equation 2.8 is the SDF that prices all assets.
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q2d}
