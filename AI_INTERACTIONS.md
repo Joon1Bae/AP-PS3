@@ -1457,4 +1457,4 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Type of assistance:** other (review of empirical specification; identification of open
   design choices)
 - **Grouped follow-up requests:** none
-- **Git commit after:** PENDING
+- **Git commit after:** d795d914cdb1a47a05817b71a00304a4823145f2
