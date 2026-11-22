@@ -37,3 +37,14 @@ Substituting into the FOC with respect to \omega^bar_t and multiplying by \delta
 with
 
     M_{t+1} = \delta * (C*_{t+1} / C*_t)^{-\gamma}    (3.4)
+
+
+# 2. Explain how the assumption that this is a representative investor operating in an endowment economy can be used to transform Equations 3.2 and 3.3 into asset pricing equations for the canonical CCAPM
+
+Equations 3.2 and 3.3 are the investor's optimality conditions. Given returns, they determine optimal consumption and portfolio allocation.
+
+In an endowment economy, the consumption good is an exogenous endowment E_t. Since the representative investor is the only consumer, market clearing implies C_t = E_t. Hence,
+
+    M_{t+1} = \delta * (E_{t+1} / E_t)^{-\gamma}
+
+is determined by the exogenous (and observable to econometrician) aggregate consumption. Prices then adjust so that the investor is willing to consume the endowment and hold all assets. Thus, Equations 3.2 and 3.3 become asset pricing equations. Given consumption, they determine returns (the canonical CCAPM).
