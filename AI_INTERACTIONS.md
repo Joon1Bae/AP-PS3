@@ -1419,3 +1419,42 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Type of assistance:** formatting/translation (layout of the LaTeX document)
 - **Grouped follow-up requests:** none
 - **Git commit after:** 40bc4567b45421a3ead25375ada911cc0eb2d78b
+
+## Interaction 43 — Q1(e) — 2026-11-21 21:06
+
+- **Problem set item:** Q1(e), part (1) (empirical steps)
+- **Substantive prompt (verbatim):** "I just write down the analysis for problem 1e.
+  Please take a look and write down the code for it."
+- **Purpose:** Review the student's empirical specification spec/q1e.md before implementing it;
+  identify substantive choices the spec leaves open.
+- **Git commit before:** dc52d95621d62e989bc146bdadbc7ac857c5b90e
+- **Assistance provided:** Read the student's spec (new file, included in the "before" snapshot)
+  and inspected the two data files: the value-weighted monthly block of 25_Portfolios_5x5.csv and
+  the monthly block of F-F_Research_Data_Factors.csv both cover 192607-202609 (1,203 months) with
+  no missing-value codes, so no missing-data decision is needed. Identified four substantive
+  ambiguities and asked the student to decide (multiple-choice question; answers quoted below).
+  Per CLAUDE.md, the student records these decisions in spec/q1e.md before any code is written; no
+  code was written in this interaction. The student had not invoked /TP; the student was reminded
+  and the /TP procedure was run.
+- **Files inspected:** spec/q1e.md, data/25_Portfolios_5x5.csv, data/F-F_Research_Data_Factors.csv,
+  data/README.md, pyproject.toml, AI_INTERACTIONS.md
+- **Files directly modified by AI:** AI_INTERACTIONS.md (this entry)
+- **Errors, omissions, or ambiguities identified:**
+  1. PCA input and construction of the PC return series (covariance vs. correlation matrix;
+     raw vs. demeaned returns; with demeaned returns the PC means are zero and the alphas lose
+     their meaning). Student's decision (verbatim): "Cov matrix, raw returns" (eigenvectors of
+     the sample covariance matrix of the 25 excess returns; PC_k,t = w_k' xR_t from the raw excess
+     returns).
+  2. Sign of each eigenvector (arbitrary; flips the signs of that PC's alpha and betas). Student's
+     decision (verbatim): "Loadings sum > 0".
+  3. Newey-West lag length (the spec cites Newey and West (1987, 1994) without a lag rule).
+     Student's decision (verbatim): "NW (1994) automatic" (data-driven plug-in bandwidth, chosen
+     separately for each regression, Bartlett kernel).
+  4. Units of the regressions and of the reported alphas. Student's decision (verbatim):
+     "Percent per month".
+- **Substantive mathematical / economic / empirical suggestions made:** the answer options listed
+  above (as choices for the student); the note that demeaned PCs make the alphas meaningless.
+- **Type of assistance:** other (review of empirical specification; identification of open
+  design choices)
+- **Grouped follow-up requests:** none
+- **Git commit after:** PENDING
