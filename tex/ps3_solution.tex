@@ -998,11 +998,13 @@ Demand''. It vanishes when $vw$ is non-stochastic.
 %  - (Interaction 34, point 3: why the term is a hedge) now addressed here; part (2) could refer to it.
 %  - (Interaction 34, point 2: the role of (1 - gamma)) the sign of (1 - gamma)/gamma is used here,
 %    but part (2) still does not mention the gamma = 1 case.
-\begin{sloppypar}
+% Layout (Interaction 46): the definition of beta_vw is displayed so the paragraph breaks cleanly.
 The Intertemporal Hedging Demand can be written as $((1 - \gamma)/\gamma) \cdot \beta_{vw}$, where
-$\beta_{vw} = \Sigma^{-1}_{xr,t} \Cov_t[vw, xr]$ is the coefficient vector from regressing $vw$ onto
+\[
+  \beta_{vw} = \Sigma^{-1}_{xr,t} \Cov_t[vw, xr]
+\]
+is the coefficient vector from regressing $vw$ onto
 $xr$. When $\gamma > 1$, $(1 - \gamma)/\gamma < 0$. Hence:
-\end{sloppypar}
 \begin{enumerate}
   \item If $\beta_{vw,j} > 0$ (asset $j$ co-moves positively with $vw$), the investor holds less of
         asset $j$ relative to the myopic demand.
