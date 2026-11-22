@@ -1348,7 +1348,49 @@ Assume $\Delta c_{t+1} = \mathit{log}(C_{t+1}/C_t)$ and log returns are jointly 
 where $R_{e,t}$ are returns on the equity market index.}
 
 \solution
-\ph{[Answer to be written by the student.]}
+% Typeset by AI from the student's derivation in spec/q3b.md, section 1 (formatting/transcription;
+% AI_INTERACTIONS.md). Presentation organized into labeled steps with aligned equations; no
+% mathematical step was added, removed, or corrected.
+% Items flagged for the student to check (left unchanged; corrections are for the student;
+% see Interaction 51):
+%  - Step (2): the expansion of Var_t[r_e - gamma * Delta c] into its three terms is not shown
+%    (the second line uses it).
+%  - Lognormality: the text states that m_{t+1} is normal, but the steps apply the formula to
+%    m_{t+1} + r_{f,t} and m_{t+1} + r_{e,t+1}; that these sums are normal (from joint normality)
+%    is not stated.
+%  - R = e^r (r = log R) is used without being stated.
+%  - Optional: the identity under the brace in Eq. 3.7 (log E_t[R_e] - log R_{f,t}) is not shown.
+\step{Lognormality.} Since log returns and $\Delta c$ are jointly normal,
+$m_{t+1} = \mathit{log}(\delta) - \gamma \cdot \Delta c_{t+1}$ is normal, and we use
+\[
+  \E_t[e^X] = e^{\E_t[X] + 0.5 \cdot \Var_t[X]} \qquad \text{for normal } X.
+\]
+
+\step{(1) Risk-free asset.} Since $r_{f,t}$ is known at time $t$,
+\begin{align*}
+  1 &= \E_t\big[e^{m_{t+1} + r_{f,t}}\big]
+     = \exp\!\big(r_{f,t} + \mathit{log}(\delta) - \gamma \cdot \E_t[\Delta c]
+       + 0.5 \cdot \gamma^2 \cdot \Var_t[\Delta c]\big) \\
+  \Rightarrow\quad r_{f,t} &= -\mathit{log}(\delta) + \gamma \cdot \E_t[\Delta c]
+       - 0.5 \cdot \gamma^2 \cdot \Var_t[\Delta c]. \tag{3.6}
+\end{align*}
+
+\step{(2) Equity market index.}
+\begin{align*}
+  1 &= \E_t\big[e^{m_{t+1} + r_{e,t+1}}\big] \\
+    &= \exp\!\big(\mathit{log}(\delta) - \gamma \cdot \E_t[\Delta c] + \E_t[r_e]
+       + 0.5 \cdot \Var_t[r_e - \gamma \cdot \Delta c]\big) \\
+  \Rightarrow\quad \E_t[r_e] + 0.5 \cdot \Var_t[r_e]
+    &= -\mathit{log}(\delta) + \gamma \cdot \E_t[\Delta c] - 0.5 \cdot \gamma^2 \cdot \Var_t[\Delta c] \\
+    &\qquad + \gamma \cdot \Cov_t[\Delta c, r_e].
+\end{align*}
+
+\step{Excess return.} Subtracting (3.6) from (2), and using that $r_{f,t}$ is known at time $t$
+(so $\Var_t[r_e] = \Var_t[xr_e]$ and $\Cov_t[\Delta c, r_e] = \Cov_t[\Delta c, xr_e]$) with
+$xr_{e,t+1} = r_{e,t+1} - r_{f,t}$:
+\begin{equation*}
+  \E_t[xr_e] + 0.5 \cdot \Var_t[xr_e] = \gamma \cdot \Cov_t[\Delta c, xr_e]. \tag{3.7}
+\end{equation*}
 
 \task[(2)]{Also explain the intuition for how each component of Equation 3.6 affects the risk-free rate and the intuition for how $\gamma$ and $\Cov_t[\Delta c, xr_e]$ affect the equity premium.}
 
