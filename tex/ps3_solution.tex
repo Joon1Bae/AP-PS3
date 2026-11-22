@@ -1309,7 +1309,29 @@ with
 \task[(2)]{Then, explain how the assumption that this is a representative investor operating in an endowment economy can be used to transform Equations 3.2 and 3.3 into asset pricing equations for the canonical CCAPM (because, as stated, they simply reflect a given investor's optimality conditions for consumption and portfolio allocation).}
 
 \solution
-\ph{[Answer to be written by the student.]}
+% Student's own explanation from spec/q3a.md, section 2, transcribed by AI (formatting only: math
+% set in LaTeX, the SDF displayed; wording unchanged; AI_INTERACTIONS.md).
+% Critique points for the student (left unchanged; revisions are for the student; see Interaction 50):
+%  - Asset-market clearing: the answer says the investor must "hold all assets" but does not say
+%    what R_{w,t+1} in Eq. 3.2 becomes once the representative investor holds everything.
+%  - "Given consumption, they determine returns": loosely stated; returns are random, so it is not
+%    clear what exactly the equations pin down (prices? expected returns? the full return?).
+%  - Exogeneity of consumption is stated, but why it matters is not: the answer does not say what
+%    would prevent the reversal (consumption -> prices instead of returns -> consumption) if
+%    consumption were not exogenous.
+%  - Notation: E_t for the endowment can be confused with the expectation operator E_t[.].
+Equations 3.2 and 3.3 are the investor's optimality conditions. Given returns, they determine
+optimal consumption and portfolio allocation.
+
+In an endowment economy, the consumption good is an exogenous endowment $E_t$. Since the
+representative investor is the only consumer, market clearing implies $C_t = E_t$. Hence,
+\[
+  M_{t+1} = \delta \cdot \left( \frac{E_{t+1}}{E_t} \right)^{-\gamma}
+\]
+is determined by the exogenous (and observable to econometrician) aggregate consumption. Prices then
+adjust so that the investor is willing to consume the endowment and hold all assets. Thus,
+Equations 3.2 and 3.3 become asset pricing equations. Given consumption, they determine returns
+(the canonical CCAPM).
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q3b}
