@@ -1504,4 +1504,4 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
   from the spec (Setup and Method paragraphs, table caption and note); formatting/translation
   (table layout)
 - **Grouped follow-up requests:** none
-- **Git commit after:** PENDING
+- **Git commit after:** 99934b96c4a799c2c83007dc32ac550a697a0fed
