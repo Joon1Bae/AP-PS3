@@ -1535,4 +1535,4 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Substantive mathematical / economic / empirical suggestions made:** none
 - **Type of assistance:** formatting/translation (table layout); code (table writer only)
 - **Grouped follow-up requests:** none
-- **Git commit after:** PENDING
+- **Git commit after:** ab5384906c6c0fd8192092bd16df8954bf027ceb
