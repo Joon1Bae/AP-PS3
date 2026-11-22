@@ -27,4 +27,7 @@ Leave it as placeholder(blank) regarding (1) the explanation of motivation for t
 
 # Additional Decisions
 
-NA
+1. PCA: eigenvectors of the sample covariance matrix of the 25 excess returns. Each PC is the loadings times the raw (not demeaned) excess returns.
+2. PC sign: flip each eigenvector so its 25 loadings sum to a positive number.
+3. Newey–West: the Newey–West (1994) automatic bandwidth, chosen per regression, with the Bartlett kernel.
+4. Units: returns stay in percent per month, so alphas are in % per month.
