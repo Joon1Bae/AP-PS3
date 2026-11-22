@@ -1458,3 +1458,50 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
   design choices)
 - **Grouped follow-up requests:** none
 - **Git commit after:** d795d914cdb1a47a05817b71a00304a4823145f2
+
+## Interaction 44 — Q1(e) — 2026-11-21 21:11
+
+- **Problem set item:** Q1(e), part (1) (empirical steps)
+- **Substantive prompt (verbatim):** "I just added some details."
+  (Context: follow-up to Interaction 43; the student added the four decisions to the "Additional
+  Decisions" section of spec/q1e.md, and the request is to implement the spec.)
+- **Purpose:** Implement the student's specification spec/q1e.md (PCA of the 25 Size/BM portfolio
+  excess returns; regressions of the normalized PCs on Mkt-RF and on the FF3 factors with
+  Newey-West t-statistics) and put the results in the solution file.
+- **Git commit before:** b5305d6dd1fec34d96b759c59d57d857ec94b59e
+- **Assistance provided:** Empirical implementation of the spec, with the student's decisions
+  from spec/q1e.md "Additional Decisions" (recorded verbatim in Interaction 43): covariance-matrix
+  PCA with PCs formed from raw excess returns; eigenvector sign so that loadings sum to a positive
+  number; Newey-West (1994) automatic bandwidth per regression, Bartlett kernel; percent per month.
+  Wrote src/q1e.py: reads the value-weighted monthly block of 25_Portfolios_5x5.csv and the
+  monthly block of F-F_Research_Data_Factors.csv (192607-202609, T = 1203; the script stops if a
+  missing-value code appears, since the spec does not cover missing data); excess returns over RF;
+  PCA; normalization by sigma_Mkt/sigma_PC (full-sample standard deviations); OLS regressions
+  (ii) and (iii) for PC1-PC3 via linearmodels IV2SLS with cov_type="kernel", kernel="bartlett" and
+  the automatic bandwidth; adjusted R^2. Writes output/q1e_table.tex and output/q1e_results.csv.
+  Programming choices (no substantive effect): linearmodels' implementation of the Newey-West
+  (1994) rule applies it to the sum of the score series of the slope regressors (constant
+  excluded), with no small-sample degrees-of-freedom correction (package defaults; the standard
+  Newey-West estimator); numpy eigh for the eigen-decomposition; sample standard deviations with
+  ddof = 1 for both sigma_Mkt and sigma_PC (the ratio is unaffected by this choice).
+  Verification: t-statistics and adjusted R^2 reproduced with statsmodels OLS (HAC, same lags, no
+  correction) to within 1e-12; normalized PC volatilities equal that of Mkt-RF; all loading sums
+  positive. In tex/ps3_solution.tex, Q1(e): Setup and Method paragraphs drafted by AI from the
+  spec (labeled in a LaTeX comment as "other: methodological description drafted from the spec"),
+  table included via \input in "Result (1)"; "Interpretation (2)" and "(3)" left as placeholders as
+  the spec instructs. Compiled with tectonic (no errors or overfull boxes; output kept outside the
+  repo). The untracked .DS_Store file was excluded from the snapshots. The student had not invoked
+  /TP; the student was reminded and the /TP procedure was run.
+- **Files inspected:** spec/q1e.md, data/25_Portfolios_5x5.csv, data/F-F_Research_Data_Factors.csv,
+  tex/ps3_solution.tex, linearmodels source (iv/covariance.py, bandwidth selection),
+  rendered PDF pages, AI_INTERACTIONS.md
+- **Files directly modified by AI:** src/q1e.py (new), output/q1e_table.tex (new, generated),
+  output/q1e_results.csv (new, generated), tex/ps3_solution.tex (Q1(e) Setup, Method, Result (1)),
+  AI_INTERACTIONS.md (this entry)
+- **Errors, omissions, or ambiguities identified:** none beyond those resolved in Interaction 43.
+- **Substantive mathematical / economic / empirical suggestions made:** none
+- **Type of assistance:** empirical implementation; other: methodological description drafted
+  from the spec (Setup and Method paragraphs, table caption and note); formatting/translation
+  (table layout)
+- **Grouped follow-up requests:** none
+- **Git commit after:** PENDING
