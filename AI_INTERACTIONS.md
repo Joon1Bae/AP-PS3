@@ -1769,4 +1769,4 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Type of assistance:** economic reasoning review; formatting/translation (transcription into
   LaTeX)
 - **Grouped follow-up requests:** none
-- **Git commit after:** PENDING
+- **Git commit after:** c63f8b89166a943d5f02808093e8e04deb6d2af3
