@@ -27,3 +27,10 @@ Intuition for Equation 3.6 (the consumption path is fixed by the endowment, so r
 2. E_t[\Delta c]: A higher E_t[\Delta c] raises r_{f, t}. With higher future consumption, tomorrow's marginal utility is lower, so the investor wants to borrow. r_{f, t} must rise to make the investor willing to save.
 
 3. Var_t[\Delta c]: A higher Var_t[\Delta c] lowers r_{f, t} (precautionary saving). Since marginal utility is convex, higher variance raises expected future marginal utility, so the investor wants to save more. r_{f, t} must fall to offset this.
+
+
+Intuition for Equation 3.7 (the investor must hold the equity market in equilibrium, so its expected return adjusts):
+
+1. \gamma: A higher \gamma raises the equity premium (given Cov_t[\Delta c, xr_e] > 0). A more risk-averse investor requires a higher expected excess return to keep holding equity.
+
+2. Cov_t[\Delta c, xr_e]: A higher covariance raises the equity premium. Such equity pays off when consumption is high (marginal utility is low), so it is a poor hedge and less valuable to the investor. Its expected excess return must rise to compensate.
