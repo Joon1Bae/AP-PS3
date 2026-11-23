@@ -39,3 +39,7 @@ Intuition for Equation 3.7 (the investor must hold the equity market in equilibr
 # 3. Then, explain the “Equity Premium Puzzle” using Equation 3.7.
 
 In the data, the equity premium (left-hand side of Equation 3.7) is large, while Cov_t[\Delta c, xr_e] is very small because consumption growth is smooth and only weakly correlated with equity returns. Hence, Equation 3.7 requires an implausibly large \gamma to match the equity premium. Even if we accept this large \gamma, plugging it into Equation 3.6 requires an implausible \delta to match the low risk-free rate. The model can fit the data only with implausible values of both risk aversion and time preference.
+
+# 4. Finally, also use Equation 3.7 to explain why the canonical CCAPM cannot produce the level of equity premium volatility that is needed to explain the “Excess Volatility Puzzle” we learned about in Module 1
+
+From Module 1, pd_t variation mostly comes from time variation in E_t[xr_e]. By Equation 3.7, E_t[xr_e] ≈ \gamma * Cov_t[\Delta c, xr_e]. Since \gamma is constant and consumption growth is smooth and close to iid, Cov_t[\Delta c, xr_e] is nearly constant. Hence, the equity premium is nearly constant and cannot generate the observed pd_t volatility.
