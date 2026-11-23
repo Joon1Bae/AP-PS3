@@ -1438,7 +1438,20 @@ return adjusts):
 \task[(3)]{Then, explain the ``Equity Premium Puzzle'' using Equation 3.7.}
 
 \solution
-\ph{[Answer to be written by the student.]}
+% Student's own explanation from spec/q3b.md, section 3, transcribed by AI (formatting only: math
+% set in LaTeX; wording unchanged; AI_INTERACTIONS.md).
+% Critique points for the student (left unchanged; revisions are for the student; see Interaction 54):
+%  - "Large", "very small", and "implausibly large" are asserted without magnitudes; the answer
+%    gives no data moments or implied value of gamma that would show the size of the gap.
+%  - Risk-free-rate step: the answer does not say in which direction delta must move or why, i.e.,
+%    which term of Eq. 3.6 dominates once gamma is large (gamma E_t[Delta c] vs.
+%    -0.5 gamma^2 Var_t[Delta c]).
+In the data, the equity premium (left-hand side of Equation 3.7) is large, while
+$\Cov_t[\Delta c, xr_e]$ is very small because consumption growth is smooth and only weakly
+correlated with equity returns. Hence, Equation 3.7 requires an implausibly large $\gamma$ to match
+the equity premium. Even if we accept this large $\gamma$, plugging it into Equation 3.6 requires an
+implausible $\delta$ to match the low risk-free rate. The model can fit the data only with
+implausible values of both risk aversion and time preference.
 
 \task[(4)]{Finally, also use Equation 3.7 to explain why the canonical CCAPM cannot produce the level of equity premium volatility that is needed to explain the ``Excess Volatility Puzzle'' we learned about in Module 1.}
 
