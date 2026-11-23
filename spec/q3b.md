@@ -15,3 +15,15 @@ Since log returns and \Delta c are jointly normal, m_{t+1} = log(\delta) - \gamm
 Subtracting (3.6) from (2), and using that r_{f, t} is known at time t (so Var_t[r_e] = Var_t[xr_e] and Cov_t[\Delta c, r_e] = Cov_t[\Delta c, xr_e]) with xr_{e, t+1} = r_{e, t+1} - r_{f, t}:
 
     E_t[xr_e] + 0.5 * Var_t[xr_e] = \gamma * Cov_t[\Delta c, xr_e]    (3.7)
+
+
+# 2. Explain the intuition for how each component of Equation 3.6 affects the risk-free rate and the intuition for how γ and Covt[∆c,xre] affect the equity premium
+
+
+Intuition for Equation 3.6 (the consumption path is fixed by the endowment, so r_{f, t} adjusts to clear the market):
+
+1. \delta: A higher \delta lowers r_{f, t}. A more patient investor wants to save more, which raises the price of the risk-free asset and lowers its return.
+
+2. E_t[\Delta c]: A higher E_t[\Delta c] raises r_{f, t}. With higher future consumption, tomorrow's marginal utility is lower, so the investor wants to borrow. r_{f, t} must rise to make the investor willing to save.
+
+3. Var_t[\Delta c]: A higher Var_t[\Delta c] lowers r_{f, t} (precautionary saving). Since marginal utility is convex, higher variance raises expected future marginal utility, so the investor wants to save more. r_{f, t} must fall to offset this.
