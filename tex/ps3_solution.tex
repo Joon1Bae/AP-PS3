@@ -1456,7 +1456,21 @@ implausible values of both risk aversion and time preference.
 \task[(4)]{Finally, also use Equation 3.7 to explain why the canonical CCAPM cannot produce the level of equity premium volatility that is needed to explain the ``Excess Volatility Puzzle'' we learned about in Module 1.}
 
 \solution
-\ph{[Answer to be written by the student.]}
+% Student's own explanation from spec/q3b.md, section 4, transcribed by AI (formatting only: math
+% set in LaTeX; wording unchanged; AI_INTERACTIONS.md).
+% Critique points for the student (left unchanged; revisions are for the student; see Interaction 55):
+%  - "E_t[xr_e] approx gamma * Cov_t[Delta c, xr_e]" drops the 0.5 Var_t[xr_e] term of Eq. 3.7 without
+%    saying why it can be ignored (or why it is also nearly constant).
+%  - Cov_t[Delta c, xr_e] depends on the conditional behavior of the equity return as well as of
+%    consumption growth; the answer infers that it is nearly constant from consumption growth alone,
+%    without saying why the equity return's conditional moments (which the model itself determines)
+%    do not vary.
+%  - Module 1 attributes pd_t variation to expected returns; the answer moves to expected excess
+%    returns without mentioning the risk-free rate component.
+From Module 1, $pd_t$ variation mostly comes from time variation in $\E_t[xr_e]$. By Equation 3.7,
+$\E_t[xr_e] \approx \gamma \cdot \Cov_t[\Delta c, xr_e]$. Since $\gamma$ is constant and consumption
+growth is smooth and close to iid, $\Cov_t[\Delta c, xr_e]$ is nearly constant. Hence, the equity
+premium is nearly constant and cannot generate the observed $pd_t$ volatility.
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q3c}
