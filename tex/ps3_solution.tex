@@ -1396,10 +1396,14 @@ $xr_{e,t+1} = r_{e,t+1} - r_{f,t}$:
 
 \solution
 % Student's own explanation from spec/q3b.md, section 2, transcribed by AI (formatting only: math
-% set in LaTeX, the three components set as a numbered list; wording unchanged; AI_INTERACTIONS.md).
-% Critique points for the student (left unchanged; revisions are for the student; see Interaction 52):
-%  - The second half of the task (how gamma and Cov_t[Delta c, xr_e] affect the equity premium,
-%    Eq. 3.7) is not answered yet.
+% set in LaTeX, the components set as numbered lists; wording unchanged; AI_INTERACTIONS.md).
+% Equity-premium part added by the student (Interaction 53); Interaction 52 point 1 is resolved.
+% Critique points for the student (left unchanged; revisions are for the student; see
+% Interactions 52-53):
+%  - Eq. 3.7 part: "equity premium" is not tied to a side of Eq. 3.7; its left-hand side includes
+%    the 0.5 Var_t[xr_e] term (log E_t[R_e] - log R_{f,t}), not only E_t[xr_e].
+%  - Eq. 3.7, item 1: the gamma effect is explained by risk aversion in general; how gamma and the
+%    covariance interact in Eq. 3.7 (the product gamma * Cov) is not discussed.
 %  - gamma enters both the E_t[Delta c] term and the Var_t[Delta c] term of Eq. 3.6 (as gamma and
 %    gamma^2); the answer does not discuss its role in the risk-free rate (e.g., why the
 %    consumption-growth effect is scaled by gamma).
@@ -1421,7 +1425,15 @@ clear the market):
         so the investor wants to save more. $r_{f,t}$ must fall to offset this.
 \end{enumerate}
 
-\ph{[Equity premium part (effects of $\gamma$ and $\Cov_t[\Delta c, xr_e]$) to be written by the student.]}
+Intuition for Equation 3.7 (the investor must hold the equity market in equilibrium, so its expected
+return adjusts):
+\begin{enumerate}
+  \item $\gamma$: A higher $\gamma$ raises the equity premium (given $\Cov_t[\Delta c, xr_e] > 0$). A
+        more risk-averse investor requires a higher expected excess return to keep holding equity.
+  \item $\Cov_t[\Delta c, xr_e]$: A higher covariance raises the equity premium. Such equity pays
+        off when consumption is high (marginal utility is low), so it is a poor hedge and less
+        valuable to the investor. Its expected excess return must rise to compensate.
+\end{enumerate}
 
 \task[(3)]{Then, explain the ``Equity Premium Puzzle'' using Equation 3.7.}
 
