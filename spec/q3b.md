@@ -34,3 +34,8 @@ Intuition for Equation 3.7 (the investor must hold the equity market in equilibr
 1. \gamma: A higher \gamma raises the equity premium (given Cov_t[\Delta c, xr_e] > 0). A more risk-averse investor requires a higher expected excess return to keep holding equity.
 
 2. Cov_t[\Delta c, xr_e]: A higher covariance raises the equity premium. Such equity pays off when consumption is high (marginal utility is low), so it is a poor hedge and less valuable to the investor. Its expected excess return must rise to compensate.
+
+
+# 3. Then, explain the “Equity Premium Puzzle” using Equation 3.7.
+
+In the data, the equity premium (left-hand side of Equation 3.7) is large, while Cov_t[\Delta c, xr_e] is very small because consumption growth is smooth and only weakly correlated with equity returns. Hence, Equation 3.7 requires an implausibly large \gamma to match the equity premium. Even if we accept this large \gamma, plugging it into Equation 3.6 requires an implausible \delta to match the low risk-free rate. The model can fit the data only with implausible values of both risk aversion and time preference.
