@@ -31,3 +31,28 @@ Substituting into the FOC with respect to C_t and dividing by (1 - \delta) * C*_
 with
 
     e^{m_{t+1}} = \delta * (C*_{t+1} / C*_t)^{-1/\psi} * (V(W_{t+1}) / (E_t[V(W_{t+1})^{1 - \gamma}])^{1 / (1 - \gamma)})^{1/\psi - \gamma}
+
+
+FOC with respect to \omega^bar_t (using \partial W_{t+1} / \partial \omega^bar_t = (W_t - C*_t) * xR_{t+1}):
+
+    \delta * V(W_t)^{1/\psi} * (E_t[V(W_{t+1})^{1 - \gamma}])^{(1 - 1/\psi) / (1 - \gamma) - 1} * (W_t - C*_t) * E_t[V(W_{t+1})^{-\gamma} * \partial_W V(W_{t+1}) * xR_{t+1}] = 0
+
+Since all terms outside the last expectation are positive and known at time t,
+
+    E_t[V(W_{t+1})^{-\gamma} * \partial_W V(W_{t+1}) * xR_{t+1}] = 0
+
+Substituting \partial_W V(W_{t+1}) = (1 - \delta) * V(W_{t+1})^{1/\psi} * C*_{t+1}^{-1/\psi} and multiplying by \delta * C*_t^{1/\psi} * (E_t[V(W_{t+1})^{1 - \gamma}])^{-(1/\psi - \gamma) / (1 - \gamma)} / (1 - \delta) (known at time t):
+
+    0 = E_t[\delta * (C*_{t+1} / C*_t)^{-1/\psi} * (V(W_{t+1}) / (E_t[V(W_{t+1})^{1 - \gamma}])^{1 / (1 - \gamma)})^{1/\psi - \gamma} * xR_{t+1}]
+      = E_t[e^{m_{t+1}} * xR_{t+1}]    (3.14)
+
+Log SDF. Taking logs of e^{m_{t+1}}:
+
+    m_{t+1} = log(\delta) - (1/\psi) * \Delta c_{t+1} + (1/\psi - \gamma) * (log(V_{t+1}) - log(E_t[V_{t+1}^{1 - \gamma}]) / (1 - \gamma))
+
+Define vc_{t+1} = log(V_{t+1} / C_{t+1}), so that log(V_{t+1}) = c_t + \Delta c_{t+1} + vc_{t+1}. Then,
+
+    m_{t+1} = log(\delta) - (1/\psi) * \Delta c_{t+1} + (1/\psi - \gamma) * (c_t + \Delta c_{t+1} + vc_{t+1} - log(E_t[V_{t+1}^{1 - \gamma}]) / (1 - \gamma))
+            = a^{(vc)}_t - \gamma * \Delta c_{t+1} - (\gamma - 1/\psi) * vc_{t+1}    (3.15)
+
+where a^{(vc)}_t = log(\delta) + (1/\psi - \gamma) * (c_t - log(E_t[V_{t+1}^{1 - \gamma}]) / (1 - \gamma)) is known at time t.
