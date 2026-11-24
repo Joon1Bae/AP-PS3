@@ -56,3 +56,5 @@ Define vc_{t+1} = log(V_{t+1} / C_{t+1}), so that log(V_{t+1}) = c_t + \Delta c_
             = a^{(vc)}_t - \gamma * \Delta c_{t+1} - (\gamma - 1/\psi) * vc_{t+1}    (3.15)
 
 where a^{(vc)}_t = log(\delta) + (1/\psi - \gamma) * (c_t - log(E_t[V_{t+1}^{1 - \gamma}]) / (1 - \gamma)) is known at time t.
+
+# 2. Explain the intuition for how the LRR model induces a higher equity premium than the canonical CCAPM

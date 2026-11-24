@@ -1543,16 +1543,17 @@ so that this Epstein-Zin CCAPM collapses to the canonical CCAPM of Equation 3.5 
 % steps with displayed equations; \omega^bar is written \varpi as in the problem statement. No
 % mathematical step was added, removed, or corrected.
 % Items flagged for the student to check (left unchanged; corrections are for the student;
-% see Interaction 57):
-%  - The derivation stops at (3.13) and the definition of e^{m_{t+1}}. Not yet shown:
-%    (a) Eq. 3.14 (no FOC with respect to varpi_t is taken);
-%    (b) Eq. 3.15 (the step from e^{m_{t+1}} to the log form in terms of Delta c_{t+1} and
-%        vc_{t+1}, with a^{(vc)}_t; vc is not defined in the derivation);
-%    (c) the "collapses to Eq. 3.5 iff gamma = 1/psi" statement.
-%  - FOC with respect to C_t: the factor 1/(1 - 1/psi) from the outer power and the factor
-%    (1 - 1/psi) from differentiating the bracket cancel; this cancellation is used but not stated.
-%  - Final substitution: rewriting (E_t[V^{1-gamma}])^{(gamma - 1/psi)/(1-gamma)} * V^{1/psi - gamma}
-%    as (V / (E_t[V^{1-gamma}])^{1/(1-gamma)})^{1/psi - gamma} is done in one step; optional to show.
+% see Interactions 57 and 58):
+%  - Not yet shown: the "collapses to Eq. 3.5 iff gamma = 1/psi" statement (an "iff", so both
+%    directions are asked for).
+%  - FOCs with respect to C_t and varpi_t: the constant factors from the outer power
+%    (1/(1 - 1/psi)) and from differentiating the bracket ((1 - 1/psi), (1 - gamma)) cancel; this
+%    cancellation is used but not stated.
+%  - FOC with respect to varpi_t: "all terms outside the last expectation are positive" requires
+%    W_t - C*_t > 0, which is not stated.
+%  - Log SDF: lowercase c_t (= log C*_t) is used without being defined.
+%  - Optional: the rewriting of (E_t[V^{1-gamma}])^{(gamma - 1/psi)/(1-gamma)} * V^{1/psi - gamma}
+%    as (V / (E_t[V^{1-gamma}])^{1/(1-gamma)})^{1/psi - gamma} is done in one step.
 Let $C^*_t$ and $\varpi^*_t$ be the maximizers of the investor's problem. Then
 \begin{equation*}
   V(W_t) = \left[ (1-\delta) \cdot C_t^{*\,1-1/\psi}
@@ -1601,7 +1602,51 @@ with
     \cdot \left( \frac{V(W_{t+1})}{\big(\E_t[V(W_{t+1})^{1-\gamma}]\big)^{\frac{1}{1-\gamma}}} \right)^{1/\psi-\gamma}.
 \end{equation*}
 
-\ph{[Derivation of Eq.~3.14, Eq.~3.15, and the $\gamma = 1/\psi$ case to be written by the student.]}
+\step{FOC with respect to $\varpi_t$.} Using
+$\partial W_{t+1} / \partial \varpi_t = (W_t - C^*_t) \cdot xR_{t+1}$:
+\begin{equation*}
+  \delta \cdot V(W_t)^{1/\psi}
+    \cdot \big(\E_t[V(W_{t+1})^{1-\gamma}]\big)^{\frac{1-1/\psi}{1-\gamma} - 1}
+    \cdot (W_t - C^*_t)
+    \cdot \E_t\big[V(W_{t+1})^{-\gamma} \cdot \partial_W V(W_{t+1}) \cdot xR_{t+1}\big] = \mathbf{0}.
+\end{equation*}
+Since all terms outside the last expectation are positive and known at time $t$,
+\begin{equation*}
+  \E_t\big[V(W_{t+1})^{-\gamma} \cdot \partial_W V(W_{t+1}) \cdot xR_{t+1}\big] = \mathbf{0}.
+\end{equation*}
+Substituting $\partial_W V(W_{t+1}) = (1-\delta) \cdot V(W_{t+1})^{1/\psi} \cdot C_{t+1}^{*\,-1/\psi}$
+and multiplying by
+$\delta \cdot C_t^{*\,1/\psi} \cdot \big(\E_t[V(W_{t+1})^{1-\gamma}]\big)^{-\frac{1/\psi-\gamma}{1-\gamma}} / (1-\delta)$
+(known at time $t$):
+\begin{align*}
+  \mathbf{0} &= \E_t\left[ \delta \cdot \left(\frac{C^*_{t+1}}{C^*_t}\right)^{-1/\psi}
+    \cdot \left( \frac{V(W_{t+1})}{\big(\E_t[V(W_{t+1})^{1-\gamma}]\big)^{\frac{1}{1-\gamma}}} \right)^{1/\psi-\gamma}
+    \cdot xR_{t+1} \right] \\
+    &= \E_t[e^{m_{t+1}} \cdot xR_{t+1}]. \tag{3.14}
+\end{align*}
+
+\step{Log SDF.} Taking logs of $e^{m_{t+1}}$:
+\begin{equation*}
+  m_{t+1} = \mathit{log}(\delta) - (1/\psi) \cdot \Delta c_{t+1}
+    + (1/\psi - \gamma) \cdot \left( \mathit{log}(V_{t+1})
+    - \frac{\mathit{log}(\E_t[V_{t+1}^{1-\gamma}])}{1-\gamma} \right).
+\end{equation*}
+Define $vc_{t+1} = \mathit{log}(V_{t+1} / C_{t+1})$, so that
+$\mathit{log}(V_{t+1}) = c_t + \Delta c_{t+1} + vc_{t+1}$. Then
+\begin{align*}
+  m_{t+1} &= \mathit{log}(\delta) - (1/\psi) \cdot \Delta c_{t+1}
+    + (1/\psi - \gamma) \cdot \left( c_t + \Delta c_{t+1} + vc_{t+1}
+    - \frac{\mathit{log}(\E_t[V_{t+1}^{1-\gamma}])}{1-\gamma} \right) \\
+  &= a^{(vc)}_t - \gamma \cdot \Delta c_{t+1} - (\gamma - 1/\psi) \cdot vc_{t+1}, \tag{3.15}
+\end{align*}
+where
+\begin{equation*}
+  a^{(vc)}_t = \mathit{log}(\delta) + (1/\psi - \gamma) \cdot
+    \left( c_t - \frac{\mathit{log}(\E_t[V_{t+1}^{1-\gamma}])}{1-\gamma} \right)
+\end{equation*}
+is known at time $t$.
+
+\ph{[The ``collapses to Eq.~3.5 iff $\gamma = 1/\psi$'' part to be written by the student.]}
 
 \task[(2)]{The Long-Run Risks (LRR) model of Bansal and Yaron (2004) effectively combines Equation 3.15 with
 \begin{equation*}
