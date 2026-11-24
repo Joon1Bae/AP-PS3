@@ -2001,4 +2001,4 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Substantive mathematical / economic / empirical suggestions made:** none
 - **Type of assistance:** formatting/translation (removal of a placeholder at the student's request)
 - **Grouped follow-up requests:** none
-- **Git commit after:** PENDING
+- **Git commit after:** dfae6b6d7dc9bdf9b165f0c19ecb61300e590971
