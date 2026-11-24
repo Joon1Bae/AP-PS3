@@ -1488,7 +1488,30 @@ where $\pi$ reflects the per period probability of a consumption growth disaster
 
 \solution
 
-\ph{[Answer to be written by the student.]}
+% Student's own explanation from spec/q3c.md, transcribed by AI (formatting only: math set in
+% LaTeX, the two effects set as a numbered list; wording unchanged; AI_INTERACTIONS.md).
+% Critique points for the student (left unchanged; revisions are for the student; see Interaction 56):
+%  - "Relative to the canonical CCAPM": the answer gives the direction of each effect but not why
+%    these effects are absent from the canonical model's Var/Cov terms (what the lognormal model
+%    misses about rare, large consumption drops).
+%  - Magnitude: the answer does not say why DR_f and DR_e can matter even though pi is small (the
+%    role of gamma in (1 - l)^{-gamma}).
+%  - Item 1: "marginal utility rises to (1 - l)^{-gamma}" -- (1 - l)^{-gamma} is the factor by which
+%    marginal utility is multiplied relative to no disaster, not its level.
+%  - Item 2: "equity loses l exactly in disasters" relies on the no-leverage assumption (tau = 1,
+%    Footnote 6), which is not mentioned.
+Since $\gamma > 0$, $\pi > 0$, and $0 < \ell < 1$, we have $(1 - \ell)^{-\gamma} > 1$, so
+$\DR_f > 0$ and $\DR_e > 0$. Relative to the canonical CCAPM, disaster risk lowers the risk-free
+rate and raises the equity premium.
+\begin{enumerate}
+  \item $\DR_f$ (lower $r_{f,t}$): In a disaster, consumption drops sharply and marginal utility
+        rises to $(1 - \ell)^{-\gamma}$. This raises expected future marginal utility, so the
+        investor wants to save more (precautionary saving). Since consumption is fixed by the
+        endowment, $r_{f,t}$ must fall.
+  \item $\DR_e$ (higher equity premium): Equity loses $\ell$ exactly in disasters, when marginal
+        utility is highest. This makes equity a poor hedge against disasters, so the investor
+        requires a higher expected excess return to hold it.
+\end{enumerate}
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q3d}
