@@ -58,3 +58,25 @@ Define vc_{t+1} = log(V_{t+1} / C_{t+1}), so that log(V_{t+1}) = c_t + \Delta c_
 where a^{(vc)}_t = log(\delta) + (1/\psi - \gamma) * (c_t - log(E_t[V_{t+1}^{1 - \gamma}]) / (1 - \gamma)) is known at time t.
 
 # 2. Explain the intuition for how the LRR model induces a higher equity premium than the canonical CCAPM
+
+
+LRR SDF. Since E_t[vc_{t+1}] is known at time t, write vc_{t+1} = E_t[vc_{t+1}] + vc~_{t+1} and absorb E_t[vc_{t+1}] into the constant. Using Equation 3.16 (shifted one period forward), vc~_{t+1} = N_{\Delta c, t+1} - ((\gamma - 1) / 2) * N_{V, t+1}, so Equation 3.15 becomes
+
+    m_{t+1} = a^{(LRR)}_t - \gamma * \Delta c_{t+1} - (\gamma - 1/\psi) * N_{\Delta c, t+1} + 0.5 * (\gamma - 1/\psi) * (\gamma - 1) * N_{V, t+1}
+
+Equity premium. Assume a risk-free asset exists and that m_{t+1} and log returns are jointly normal. From 1 = E_t[e^{m_{t+1} + r_{e, t+1}}] and 1 = E_t[e^{m_{t+1} + r_{f, t}}]:
+
+    E_t[m_{t+1}] + E_t[r_e] + 0.5 * Var_t[m_{t+1} + r_e] = 0
+    E_t[m_{t+1}] + r_{f, t} + 0.5 * Var_t[m_{t+1}] = 0
+
+Subtracting the second from the first:
+
+    log(E_t[R_e]) - log(R_{f, t}) = E_t[r_e - r_f] + 0.5 * Var_t[r_e] = -Cov_t[m_{t+1}, r_e]
+
+Plugging in Equation 3.15:
+
+    E_t[r_e - r_f] + 0.5 * Var_t[r_e] = \gamma * Cov_t[\Delta c, r_e] + (\gamma - 1/\psi) * Cov_t[vc, r_e]
+
+and, using the LRR SDF above,
+
+    E_t[r_e - r_f] + 0.5 * Var_t[r_e] = \gamma * Cov_t[\Delta c, r_e] + (\gamma - 1/\psi) * Cov_t[N_{\Delta c}, r_e] - 0.5 * (\gamma - 1/\psi) * (\gamma - 1) * Cov_t[N_V, r_e]
