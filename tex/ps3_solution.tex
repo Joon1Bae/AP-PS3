@@ -1538,7 +1538,70 @@ with [Footnote 7: Hint: you do not need to explicitly solve for the $a^{(vc)}_t$
 so that this Epstein-Zin CCAPM collapses to the canonical CCAPM of Equation 3.5 iff $\gamma = 1/\psi$.}
 
 \solution
-\ph{[Answer to be written by the student.]}
+% Typeset by AI from the student's derivation in spec/q4d.md (file name says q4d; content is
+% Q3(d)(1)) (formatting/transcription; AI_INTERACTIONS.md). Presentation organized into labeled
+% steps with displayed equations; \omega^bar is written \varpi as in the problem statement. No
+% mathematical step was added, removed, or corrected.
+% Items flagged for the student to check (left unchanged; corrections are for the student;
+% see Interaction 57):
+%  - The derivation stops at (3.13) and the definition of e^{m_{t+1}}. Not yet shown:
+%    (a) Eq. 3.14 (no FOC with respect to varpi_t is taken);
+%    (b) Eq. 3.15 (the step from e^{m_{t+1}} to the log form in terms of Delta c_{t+1} and
+%        vc_{t+1}, with a^{(vc)}_t; vc is not defined in the derivation);
+%    (c) the "collapses to Eq. 3.5 iff gamma = 1/psi" statement.
+%  - FOC with respect to C_t: the factor 1/(1 - 1/psi) from the outer power and the factor
+%    (1 - 1/psi) from differentiating the bracket cancel; this cancellation is used but not stated.
+%  - Final substitution: rewriting (E_t[V^{1-gamma}])^{(gamma - 1/psi)/(1-gamma)} * V^{1/psi - gamma}
+%    as (V / (E_t[V^{1-gamma}])^{1/(1-gamma)})^{1/psi - gamma} is done in one step; optional to show.
+Let $C^*_t$ and $\varpi^*_t$ be the maximizers of the investor's problem. Then
+\begin{equation*}
+  V(W_t) = \left[ (1-\delta) \cdot C_t^{*\,1-1/\psi}
+    + \delta \cdot \big(\E_t[V(W_{t+1})^{1-\gamma}]\big)^{\frac{1-1/\psi}{1-\gamma}} \right]^{\frac{1}{1-1/\psi}},
+\end{equation*}
+where (1) $W_{t+1} = R_{w,t+1} \cdot (W_t - C^*_t)$ and (2) $R_{w,t+1} = R_{o,t+1} + \varpi^{*\prime}_t xR_{t+1}$.
+Note that $[\,\cdots]^{\frac{1}{1-1/\psi} - 1} = V(W_t)^{1/\psi}$.
+
+\step{FOC with respect to $C_t$.} Using $\partial W_{t+1} / \partial C_t = -R_{w,t+1}$:
+\begin{multline*}
+  V(W_t)^{1/\psi} \cdot \Big[ (1-\delta) \cdot C_t^{*\,-1/\psi} \\
+    - \delta \cdot \big(\E_t[V(W_{t+1})^{1-\gamma}]\big)^{\frac{\gamma-1/\psi}{1-\gamma}}
+    \cdot \E_t\big[V(W_{t+1})^{-\gamma} \cdot \partial_W V(W_{t+1}) \cdot R_{w,t+1}\big] \Big] = 0
+\end{multline*}
+\begin{equation*}
+  \Rightarrow\quad (1-\delta) \cdot C_t^{*\,-1/\psi}
+    = \delta \cdot \big(\E_t[V(W_{t+1})^{1-\gamma}]\big)^{\frac{\gamma-1/\psi}{1-\gamma}}
+    \cdot \E_t\big[V(W_{t+1})^{-\gamma} \cdot \partial_W V(W_{t+1}) \cdot R_{w,t+1}\big].
+\end{equation*}
+
+\step{Envelope condition.} Holding $C^*_t$ and $\varpi^*_t$ fixed, so that
+$\partial W_{t+1} / \partial W_t = R_{w,t+1}$:
+\begin{equation*}
+  \partial_W V(W_t) = V(W_t)^{1/\psi} \cdot \delta
+    \cdot \big(\E_t[V(W_{t+1})^{1-\gamma}]\big)^{\frac{\gamma-1/\psi}{1-\gamma}}
+    \cdot \E_t\big[V(W_{t+1})^{-\gamma} \cdot \partial_W V(W_{t+1}) \cdot R_{w,t+1}\big].
+\end{equation*}
+The last two terms are the right-hand side of the FOC with respect to $C_t$. Hence
+\begin{equation*}
+  \partial_W V(W_t) = (1-\delta) \cdot V(W_t)^{1/\psi} \cdot C_t^{*\,-1/\psi},
+\end{equation*}
+which holds for every $t$, so that
+$\partial_W V(W_{t+1}) = (1-\delta) \cdot V(W_{t+1})^{1/\psi} \cdot C_{t+1}^{*\,-1/\psi}$.
+
+\step{Euler equation.} Substituting into the FOC with respect to $C_t$ and dividing by
+$(1-\delta) \cdot C_t^{*\,-1/\psi}$:
+\begin{align*}
+  1 &= \E_t\left[ \delta \cdot \left(\frac{C^*_{t+1}}{C^*_t}\right)^{-1/\psi}
+    \cdot \left( \frac{V(W_{t+1})}{\big(\E_t[V(W_{t+1})^{1-\gamma}]\big)^{\frac{1}{1-\gamma}}} \right)^{1/\psi-\gamma}
+    \cdot R_{w,t+1} \right] \\
+    &= \E_t[e^{m_{t+1}} \cdot R_{w,t+1}] \tag{3.13}
+\end{align*}
+with
+\begin{equation*}
+  e^{m_{t+1}} = \delta \cdot \left(\frac{C^*_{t+1}}{C^*_t}\right)^{-1/\psi}
+    \cdot \left( \frac{V(W_{t+1})}{\big(\E_t[V(W_{t+1})^{1-\gamma}]\big)^{\frac{1}{1-\gamma}}} \right)^{1/\psi-\gamma}.
+\end{equation*}
+
+\ph{[Derivation of Eq.~3.14, Eq.~3.15, and the $\gamma = 1/\psi$ case to be written by the student.]}
 
 \task[(2)]{The Long-Run Risks (LRR) model of Bansal and Yaron (2004) effectively combines Equation 3.15 with
 \begin{equation*}
