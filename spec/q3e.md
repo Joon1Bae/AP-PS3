@@ -58,3 +58,8 @@ Also, \Delta c_{t+1} = E_t[\Delta c_{t+1}] + \Delta c~_{t+1} = g + \Delta c~_{t+
             = a^{(CC)}_t - \gamma_t * \Delta c~_{t+1}    (3.22)
 
 where a^{(CC)}_t = log(\delta) - \gamma * g - \gamma * (1 - \phi) * (s_bar - s_t) is known at time t, and \gamma_t = \gamma * (1 + \lambda(s_t)).
+
+
+# 3. Finally, Using Equation 3.22, explain the intuition for how the habit model of LRR model of Campbell and Cochrane (1999) induces a more volatile equity premium than the canonical CCAPM, thereby explaining the “Excess Volatility Puzzle” we learned about in Module 1.
+
+In the canonical CCAPM, \gamma is constant, so the equity premium is nearly constant. In the CC model, \gamma_t = \gamma * (1 + \lambda(s_t)) is time-varying, with \lambda(s) decreasing in s. In bad times (low s_t), \gamma_t and the equity premium rise. But, in good times, they fall. Hence, the equity premium varies over time even with iid consumption growth, generating the observed pd_t volatility.
