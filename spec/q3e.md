@@ -38,3 +38,23 @@ Substituting into the FOC with respect to \omega^bar_t and multiplying by \delta
 Since S_t = (C_t - H_t) / C_t, we have C_t - H_t = C_t * S_t. Hence,
 
     M_{t+1} = \delta * (C_{t+1} * S_{t+1} / (C_t * S_t))^{-\gamma} = \delta * (C_{t+1} / C_t * S_{t+1} / S_t)^{-\gamma}    (3.20)
+
+
+
+# 2. Show that the exogenous st = log(St) specification in Campbell and Cochrane (1999) given by (3.21) allows us to write the log SDF as (3.22).
+
+Taking logs of Equation 3.20 (with \Delta c_{t+1} = log(C_{t+1} / C_t) and \Delta s_{t+1} = s_{t+1} - s_t):
+
+    m_{t+1} = log(\delta) - \gamma * \Delta c_{t+1} - \gamma * \Delta s_{t+1}
+
+From Equation 3.21 (where s_bar denotes the steady-state value of s_t),
+
+    \Delta s_{t+1} = (1 - \phi) * s_bar + \phi * s_t + \lambda(s_t) * \Delta c~_{t+1} - s_t = (1 - \phi) * (s_bar - s_t) + \lambda(s_t) * \Delta c~_{t+1}
+
+Also, \Delta c_{t+1} = E_t[\Delta c_{t+1}] + \Delta c~_{t+1} = g + \Delta c~_{t+1}, where \Delta c~_{t+1} is the consumption growth shock. Substituting both:
+
+    m_{t+1} = log(\delta) - \gamma * (g + \Delta c~_{t+1}) - \gamma * ((1 - \phi) * (s_bar - s_t) + \lambda(s_t) * \Delta c~_{t+1})
+            = a^{(CC)}_t - \gamma * (1 + \lambda(s_t)) * \Delta c~_{t+1}
+            = a^{(CC)}_t - \gamma_t * \Delta c~_{t+1}    (3.22)
+
+where a^{(CC)}_t = log(\delta) - \gamma * g - \gamma * (1 - \phi) * (s_bar - s_t) is known at time t, and \gamma_t = \gamma * (1 + \lambda(s_t)).
