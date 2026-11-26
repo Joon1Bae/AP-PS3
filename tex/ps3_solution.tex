@@ -1802,7 +1802,42 @@ allows us to write the log SDF as
 where $\gamma_t = \gamma \cdot (1 + \lambda(s_t))$.}
 
 \solution
-\ph{[Answer to be written by the student.]}
+% Typeset by AI from the student's derivation in spec/q3e.md, section 2 (formatting/transcription;
+% AI_INTERACTIONS.md). Presentation organized into labeled steps with displayed equations; no
+% mathematical step was added, removed, or corrected.
+% Items flagged for the student to check (left unchanged; corrections are for the student;
+% see Interaction 62):
+%  - E_t[Delta c_{t+1}] = g: g is not defined in the problem statement; treating expected
+%    consumption growth as a constant is an assumption that is not stated.
+\step{Log SDF.} Taking logs of Equation 3.20 (with $\Delta c_{t+1} = \mathit{log}(C_{t+1}/C_t)$ and
+$\Delta s_{t+1} = s_{t+1} - s_t$):
+\begin{equation*}
+  m_{t+1} = \mathit{log}(\delta) - \gamma \cdot \Delta c_{t+1} - \gamma \cdot \Delta s_{t+1}.
+\end{equation*}
+
+\step{Surplus dynamics.} From Equation 3.21 (where $\overline{s}$ denotes the steady-state value
+of $s_t$),
+\begin{align*}
+  \Delta s_{t+1} &= (1-\phi) \cdot \overline{s} + \phi \cdot s_t
+    + \lambda(s_t) \cdot \widetilde{\Delta c}_{t+1} - s_t \\
+  &= (1-\phi) \cdot (\overline{s} - s_t) + \lambda(s_t) \cdot \widetilde{\Delta c}_{t+1}.
+\end{align*}
+
+\step{Substitution.} Also,
+$\Delta c_{t+1} = \E_t[\Delta c_{t+1}] + \widetilde{\Delta c}_{t+1} = g + \widetilde{\Delta c}_{t+1}$,
+where $\widetilde{\Delta c}_{t+1}$ is the consumption growth shock. Substituting both:
+\begin{align*}
+  m_{t+1} &= \mathit{log}(\delta) - \gamma \cdot (g + \widetilde{\Delta c}_{t+1})
+    - \gamma \cdot \big( (1-\phi) \cdot (\overline{s} - s_t)
+    + \lambda(s_t) \cdot \widetilde{\Delta c}_{t+1} \big) \\
+  &= a^{(CC)}_t - \gamma \cdot (1 + \lambda(s_t)) \cdot \widetilde{\Delta c}_{t+1} \\
+  &= a^{(CC)}_t - \gamma_t \cdot \widetilde{\Delta c}_{t+1}, \tag{3.22}
+\end{align*}
+where
+\begin{equation*}
+  a^{(CC)}_t = \mathit{log}(\delta) - \gamma \cdot g - \gamma \cdot (1-\phi) \cdot (\overline{s} - s_t)
+\end{equation*}
+is known at time $t$, and $\gamma_t = \gamma \cdot (1 + \lambda(s_t))$.
 
 \task[(3)]{Finally, Using Equation 3.22, explain the intuition for how the habit model of LRR model of Campbell and Cochrane (1999) induces a more volatile equity premium than the canonical CCAPM, thereby explaining the ``Excess Volatility Puzzle'' we learned about in Module 1.}
 
