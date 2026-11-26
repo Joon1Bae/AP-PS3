@@ -80,3 +80,6 @@ Plugging in Equation 3.15:
 and, using the LRR SDF above,
 
     E_t[r_e - r_f] + 0.5 * Var_t[r_e] = \gamma * Cov_t[\Delta c, r_e] + (\gamma - 1/\psi) * Cov_t[N_{\Delta c}, r_e] - 0.5 * (\gamma - 1/\psi) * (\gamma - 1) * Cov_t[N_V, r_e]
+
+
+The LRR model adds two priced risks. Equity falls on bad long-run growth news and on higher volatility news, so Cov_t[N_{\Delta c}, r_e] > 0 and Cov_t[N_V, r_e] < 0. With \gamma > 1/\psi and \gamma > 1, both terms raise the equity premium. Since N_{\Delta c} reflects persistent growth shocks, its covariance with equity is large. Hence, a moderate \gamma suffices.
