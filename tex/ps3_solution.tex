@@ -1538,8 +1538,8 @@ with [Footnote 7: Hint: you do not need to explicitly solve for the $a^{(vc)}_t$
 so that this Epstein-Zin CCAPM collapses to the canonical CCAPM of Equation 3.5 iff $\gamma = 1/\psi$.}
 
 \solution
-% Typeset by AI from the student's derivation in spec/q4d.md (file name says q4d; content is
-% Q3(d)(1)) (formatting/transcription; AI_INTERACTIONS.md). Presentation organized into labeled
+% Typeset by AI from the student's derivation in spec/q3d.md, section 1 (named q4d.md at the
+% time; renamed by the student) (formatting/transcription; AI_INTERACTIONS.md). Presentation organized into labeled
 % steps with displayed equations; \omega^bar is written \varpi as in the problem statement. No
 % mathematical step was added, removed, or corrected.
 % Items flagged for the student to check (left unchanged; corrections are for the student;
@@ -1658,8 +1658,8 @@ is known at time $t$.
 to explain the ``Equity Premium Puzzle''. Using Equations 3.15 and 3.16, explain the intuition for how the LRR model induces a higher equity premium than the canonical CCAPM. [Footnote 8: Note that I am not asking you to derive Equation 3.16. Its derivation is very similar to the derivation of Equation 2.11.]}
 
 \solution
-% Typeset by AI from the student's derivation in spec/q4d.md, section 2 (file name says q4d;
-% content is Q3(d)) (formatting/transcription; AI_INTERACTIONS.md). Presentation organized into
+% Typeset by AI from the student's derivation in spec/q3d.md, section 2 (named q4d.md at the
+% time; renamed by the student) (formatting/transcription; AI_INTERACTIONS.md). Presentation organized into
 % labeled steps with displayed equations; no mathematical step was added, removed, or corrected.
 % Items flagged for the student to check (left unchanged; corrections are for the student;
 % see Interaction 60):
@@ -1728,7 +1728,66 @@ with
 where $S_t = (C_t - H_t)/C_t$ is the surplus-to-consumption ratio.}
 
 \solution
-\ph{[Answer to be written by the student.]}
+% Typeset by AI from the student's derivation in spec/q3e.md, section 1 (formatting/transcription;
+% AI_INTERACTIONS.md). Presentation organized into labeled steps with displayed equations;
+% \omega^bar is written \varpi as in the problem statement. No mathematical step was added,
+% removed, or corrected.
+% Items flagged for the student to check (left unchanged; corrections are for the student;
+% see Interaction 61):
+%  - FOC with respect to varpi_t: dividing by delta * (W_t - C*_t) requires W_t - C*_t > 0, which
+%    is not stated.
+%  - (C*_t - H_t)^{-gamma} requires C*_t > H_t (S_t > 0); not stated (optional).
+%  - Notation: the budget constraint uses R_{o,t+1}, while Eq. 3.17 in the problem statement
+%    writes R_{o,t}; and C*_t becomes C_t in the last step (Eq. 3.20).
+Let $C^*_t$ and $\varpi^*_t$ be the maximizers of the investor's problem. Then
+\begin{equation*}
+  V(W_t, H_t) = \frac{(C^*_t - H_t)^{1-\gamma}}{1-\gamma} + \delta \cdot \E_t[V(W_{t+1}, H_{t+1})],
+\end{equation*}
+where (1) $W_{t+1} = R_{w,t+1} \cdot (W_t - C^*_t)$ and (2) $R_{w,t+1} = R_{o,t+1} + \varpi^{*\prime}_t xR_{t+1}$.
+Since the habit is external, $H_t$ and $H_{t+1}$ are not affected by the investor's choices or
+by $W_t$.
+
+\step{FOC with respect to $C_t$.} Using $\partial W_{t+1} / \partial C_t = -R_{w,t+1}$:
+\begin{equation*}
+  (C^*_t - H_t)^{-\gamma} - \delta \cdot \E_t\big[\partial_W V(W_{t+1}, H_{t+1}) \cdot R_{w,t+1}\big] = 0.
+\end{equation*}
+
+\step{FOC with respect to $\varpi_t$.} Using
+$\partial W_{t+1} / \partial \varpi_t = (W_t - C^*_t) \cdot xR_{t+1}$:
+\begin{equation*}
+  \delta \cdot (W_t - C^*_t) \cdot \E_t\big[\partial_W V(W_{t+1}, H_{t+1}) \cdot xR_{t+1}\big] = \mathbf{0}
+  \quad\Rightarrow\quad
+  \E_t\big[\partial_W V(W_{t+1}, H_{t+1}) \cdot xR_{t+1}\big] = \mathbf{0}.
+\end{equation*}
+
+\step{Envelope condition.} Holding $C^*_t$ and $\varpi^*_t$ fixed:
+\begin{equation*}
+  \partial_W V(W_t, H_t) = \delta \cdot \E_t\big[\partial_W V(W_{t+1}, H_{t+1}) \cdot R_{w,t+1}\big].
+\end{equation*}
+Combining the FOC with respect to $C_t$ and the envelope condition:
+\begin{equation*}
+  \partial_W V(W_t, H_t) = (C^*_t - H_t)^{-\gamma},
+\end{equation*}
+which holds for every $t$, so that $\partial_W V(W_{t+1}, H_{t+1}) = (C^*_{t+1} - H_{t+1})^{-\gamma}$.
+
+\step{Euler equations.} Substituting into the FOC with respect to $C_t$ and dividing by
+$(C^*_t - H_t)^{-\gamma}$:
+\begin{equation*}
+  1 = \E_t\left[ \delta \cdot \left( \frac{C^*_{t+1} - H_{t+1}}{C^*_t - H_t} \right)^{-\gamma}
+    \cdot R_{w,t+1} \right] = \E_t[M_{t+1} \cdot R_{w,t+1}]. \tag{3.18}
+\end{equation*}
+Substituting into the FOC with respect to $\varpi_t$ and multiplying by
+$\delta / (C^*_t - H_t)^{-\gamma}$ (known at time $t$):
+\begin{equation*}
+  \mathbf{0} = \E_t\left[ \delta \cdot \left( \frac{C^*_{t+1} - H_{t+1}}{C^*_t - H_t} \right)^{-\gamma}
+    \cdot xR_{t+1} \right] = \E_t[M_{t+1} \cdot xR_{t+1}]. \tag{3.19}
+\end{equation*}
+
+\step{Surplus ratio.} Since $S_t = (C_t - H_t)/C_t$, we have $C_t - H_t = C_t \cdot S_t$. Hence
+\begin{equation*}
+  M_{t+1} = \delta \cdot \left( \frac{C_{t+1} \cdot S_{t+1}}{C_t \cdot S_t} \right)^{-\gamma}
+    = \delta \cdot \left( \frac{C_{t+1}}{C_t} \cdot \frac{S_{t+1}}{S_t} \right)^{-\gamma}. \tag{3.20}
+\end{equation*}
 
 \task[(2)]{Then, show that the exogenous $s_t = \mathit{log}(S_t)$ specification in Campbell and Cochrane (1999) given by
 \begin{equation*}
