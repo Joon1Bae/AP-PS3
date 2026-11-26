@@ -2072,4 +2072,4 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
   corrected or continued derivation was supplied.
 - **Type of assistance:** math review; formatting/translation (transcription into LaTeX)
 - **Grouped follow-up requests:** none
-- **Git commit after:** PENDING
+- **Git commit after:** be5fd012ae0774f410fa4fd38ab97ab09175c1cd
