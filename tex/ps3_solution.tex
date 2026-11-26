@@ -1844,7 +1844,7 @@ is known at time $t$, and $\gamma_t = \gamma \cdot (1 + \lambda(s_t))$.
 \solution
 % Student's own explanation from spec/q3e.md, section 3, transcribed by AI (formatting only: math
 % set in LaTeX; wording unchanged; AI_INTERACTIONS.md).
-% Critique points for the student (left unchanged; revisions are for the student; see Interaction 63):
+% Critique points for the student (left unchanged; revisions are for the student; see Interactions 63 and 64):
 %  - "Using Equation 3.22": the answer does not show how gamma_t enters the equity premium (e.g.,
 %    the analogue of the Q3(b) premium equation with the SDF in 3.22); the step "gamma_t rises, so
 %    the equity premium rises" is asserted rather than derived from 3.22.
@@ -1854,12 +1854,16 @@ is known at time $t$, and $\gamma_t = \gamma \cdot (1 + \lambda(s_t))$.
 %  - "lambda(s) decreasing in s" is a property of the Campbell-Cochrane specification that is not
 %    given in the problem; it is stated without justification, and the economic reason why
 %    effective risk aversion is higher when consumption is close to the habit (low s_t) is missing.
-%  - Last sentence: the link from a time-varying equity premium to pd_t volatility (the Module 1
-%    "Excess Volatility Puzzle") is asserted, not explained -- the channel through which expected
-%    returns move prices is not described. pd_t is also not defined.
-In the canonical CCAPM, $\gamma$ is constant, so the equity premium is nearly constant. In the CC
-model, $\gamma_t = \gamma \cdot (1 + \lambda(s_t))$ is time-varying, with $\lambda(s)$ decreasing
-in $s$. In bad times (low $s_t$), $\gamma_t$ and the equity premium rise. But, in good times, they
+%  - Link to the Excess Volatility Puzzle (revised in Interaction 64, which added the first
+%    sentence): "pd_t volatility requires a time-varying equity premium" overstates the Module 1
+%    result -- pd_t can in principle move with expected dividend growth or expected returns; the
+%    Module 1 finding is an empirical one about which of the two accounts for most of the
+%    variation (the Q3(b)(4) answer itself says "mostly comes from"). The channel through which a
+%    higher premium moves prices (the direction of the pd_t response) is still not described, and
+%    pd_t is still not defined.
+From Module 1, $pd_t$ volatility requires a time-varying equity premium. In the canonical CCAPM,
+$\gamma$ is constant, so the equity premium is nearly constant. In the CC model,
+$\gamma_t = \gamma \cdot (1 + \lambda(s_t))$ is time-varying, with $\lambda(s)$ decreasing in $s$. In bad times (low $s_t$), $\gamma_t$ and the equity premium rise. But, in good times, they
 fall. Hence, the equity premium varies over time even with iid consumption growth, generating the
 observed $pd_t$ volatility.
 
