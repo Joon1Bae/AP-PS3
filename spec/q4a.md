@@ -25,9 +25,9 @@ where
     s_max = s_bar + 0.5 * (1 - S_bar^2),    S_max = exp(s_max)
 
 # Grid
-- 20 grid points equally spaced in S, excluding S = 0:
+- 100 grid points equally spaced in S, excluding S = 0:
 
-    S_k = k * S_max / 20,    k = 1, 2, ..., 20
+    S_k = k * S_max / 100,    k = 1, 2, ..., 100
 
 - Corresponding state values: s_k = log(S_k)
 
@@ -39,13 +39,17 @@ where
 
     \Omega = [\sigma_c^2, \rho_{c, d} * \sigma_c * \sigma_d; \rho_{c, d} * \sigma_c * \sigma_d, \sigma_d^2]
 
-- Number of draws: N = 100
+- Number of draws: N = 1000
 
 # Interpolation / Extrapolation
-- Extrapolation outside the grid: linear
-- Interpolation between grid points: linear
 - Space for interpolation / extrapolation: S
+- Interpolation between grid points: linear
+- Extrapolation outside the grid: flat, i.e., PD(S') = PD(S_1) if S' < S_1 and PD(S') = PD(S_max) if S' > S_max
 
 # Iteration
 - Update PD(s) on the grid using the functional equation until convergence.
-- Convergence criterion: max over grid points of |PD_new(s) - PD_old(s)| / |PD_old(s)| < 0.001
+- Convergence criterion: max over grid points of |PD_new(s) - PD_old(s)| / |PD_old(s)| < 0.00001
+
+
+# Plot (Task 2)
+- Plot PD(s) against S = exp(s), with PD in monthly units (price over monthly dividend; not annualized).
