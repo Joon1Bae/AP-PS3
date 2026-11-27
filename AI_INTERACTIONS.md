@@ -2533,3 +2533,48 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Type of assistance:** other (specification review; numerical check of quadrature weights)
 - **Grouped follow-up requests:** none
 - **Git commit after:** afe15c8c47d1c8643f7af0256187343ca85fe7c7
+
+## Interaction 74 — Q4(a)-(b) — 2026-11-26 22:44
+
+- **Problem set item:** Q4(a) Task 1-2 and Q4(b) Task 1-2
+- **Substantive prompt (verbatim):** "I just added some details about how to calculate the weights.
+Please take a look and revise the current code. And then rerun the codes for Problem 4a and 4b."
+- **Purpose:** Implement the quadrature expectation with the student's weight normalization
+  (spec/q4a.md, decision recorded in Interaction 73) and rerun Q4(a) and Q4(b).
+- **Git commit before:** 8a5c13a676ab142d8b2712135ddb00c003cc543e
+- **Assistance provided:**
+  1. The student did not invoke /TP; the AI reminded the student and ran the /TP procedure.
+  2. Checked the spec update: spec/q4a.md now says "Use w_i / sqrt(2*pi), so the weights sum to 1
+     in each dimension and the double sum is a true expectation under N(0, I)"; spec/q4b.md uses
+     "The same Gauss-Hermite nodes, weights, and shocks" as Task 1.
+  3. src/q4a.py: replaced the Monte Carlo block with Gauss-Hermite quadrature: hermegauss(20) nodes
+     and weights, weights divided by sqrt(2*pi), the 400 shock pairs L (z_i, z_j)' with Omega = L L'
+     (Cholesky), product weights w_i w_j (assert that they sum to 1), and a helper expect() for the
+     weighted sum. The function iteration, grid, interpolation in s, convergence rule, 20,000
+     cap, and progress log are unchanged.
+  4. src/q4b.py: switched to s_next with interpolation in s, the quadrature weights via expect(),
+     and the grid check on s. If the Task (a) PD is marked not converged, Q4(b) now prints a
+     warning and marks its CSV and plot the same way (a programming extension of the student's
+     earlier "Save outputs + warn" decision; not triggered in this run). Moved the two direct labels
+     at the right edge of the plot apart, because the curves cross there (display only).
+  5. Results. Q4(a) converged after 1,184 iterations (max relative change 9.95e-06). PD(s), monthly
+     units, rises from 99.1 at S = 1e-30 to 461.8 at S_max = 0.0938. Of the 500 grid points, 17 have
+     S > 0.01. Q4(b): r_f = 0.1323% per month = 1.588% per year. Annualized E[r_e](s) is 14.10% at
+     S_1, peaks at 15.86% at S = 3.3e-16 (k = 251), is 11.59% at S = 0.011, and falls to 1.04% at
+     S_max, below r_f; the two curves cross between S = 0.082 and S_max.
+  6. The typeset Q4(a)-(b) answers in tex/ps3_solution.tex were not changed (not requested); they
+     still describe the earlier 100-point S grid with Monte Carlo.
+  7. Correction to Interaction 73 (recorded here because entries are append-only): its field label
+     read "Substantive mathematical / empirical suggestions made" instead of the template's
+     "Substantive mathematical / economic / empirical suggestions made"; the content is unaffected.
+- **Files inspected:** spec/q4a.md, spec/q4b.md, src/q4a.py, src/q4b.py, output/q4a_pd.png,
+  output/q4b_returns.png, AI_INTERACTIONS.md
+- **Files directly modified by AI:** src/q4a.py, src/q4b.py, output/q4a_pd.csv, output/q4a_pd.pdf,
+  output/q4a_pd.png, output/q4b_returns.csv, output/q4b_returns.pdf, output/q4b_returns.png,
+  AI_INTERACTIONS.md
+- **Errors, omissions, or ambiguities identified:**
+  1. The typeset Q4(a)-(b) text and tables are now out of date relative to the outputs.
+- **Substantive mathematical / economic / empirical suggestions made:** none
+- **Type of assistance:** empirical implementation; other (plot label placement)
+- **Grouped follow-up requests:** none
+- **Git commit after:** PENDING

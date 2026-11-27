@@ -1,7 +1,7 @@
 """Q4(a): price-dividend ratio PD(s) in the Campbell-Cochrane (1999) model by function iteration.
 
 Implements the student's specification in spec/q4a.md (calibration, functional equation 4.1-4.5,
-grid, initial guess, Monte Carlo expectation, interpolation/extrapolation, convergence rule, and
+grid, initial guess, Gauss-Hermite quadrature expectation, interpolation/extrapolation, convergence rule, and
 the Task (2) plot). Run from the repository root:
 
     uv run python src/q4a.py
@@ -57,25 +57,31 @@ S_grid = np.exp(s_grid)
 lam_grid = lam(s_grid)
 
 # ------------------------------------------------------------------------------------------------
-# Monte Carlo draws with moment matching (spec: "Expectation"): N = 20,000 iid draws from
-# N(0, Omega) with seed 0, transformed so that their sample mean is exactly 0 and their sample
-# covariance is exactly Omega; fixed across iterations.
+# Expectation by Gauss-Hermite quadrature (spec: "Expectation (Quadrature)"): n = 20 nodes per
+# dimension from hermegauss(20), weights divided by sqrt(2 pi) so that each set sums to 1; the
+# n x n = 400 shock pairs are (dc_ij, dd_ij)' = L (z_i, z_j)' with Omega = L L' (Cholesky), and
+# E[h] = sum_i sum_j w_i w_j h(dc_ij, dd_ij).
 # ------------------------------------------------------------------------------------------------
-N = 20_000
-SEED = 0
+N_GH = 20
 Omega = np.array([[sigma_c**2, rho_cd * sigma_c * sigma_d],
                   [rho_cd * sigma_c * sigma_d, sigma_d**2]])
-raw = np.random.default_rng(SEED).multivariate_normal(np.zeros(2), Omega, size=N)
-# Moment matching (implementation: Cholesky factors; sample covariance with the N - 1 divisor, as
-# in np.cov): X~ = (X - mean) L_hat^{-T} L_Omega^T, where L_hat L_hat' = sample cov, L_Omega L_Omega' = Omega.
-centered = raw - raw.mean(axis=0)
-L_hat = np.linalg.cholesky(np.cov(centered, rowvar=False))
 L_omega = np.linalg.cholesky(Omega)
-draws = centered @ np.linalg.inv(L_hat).T @ L_omega.T
-assert np.allclose(draws.mean(axis=0), 0, atol=1e-15) and np.allclose(np.cov(draws, rowvar=False), Omega, rtol=1e-12, atol=0)
-dc, dd = draws[:, 0], draws[:, 1]
+z, w = np.polynomial.hermite_e.hermegauss(N_GH)
+w = w / np.sqrt(2 * np.pi)
+zi, zj = np.meshgrid(z, z, indexing="ij")               # pair (i, j) -> (z_i, z_j), flattened below
+shocks = np.column_stack([zi.ravel(), zj.ravel()]) @ L_omega.T   # rows: (dc_ij, dd_ij)
+W = np.outer(w, w).ravel()                              # w_i w_j, same (i, j) order
+assert np.isclose(W.sum(), 1.0, rtol=0, atol=1e-12)
+dc, dd = shocks[:, 0], shocks[:, 1]
 
-# f(s_k, dc_n, dd_n) (Eq. 4.2) and next-period state s'(s_k, dc_n) for every grid point and draw: (K, N)
+
+def expect(x: np.ndarray) -> np.ndarray:
+    """Quadrature expectation over the shock pairs (last axis of x)."""
+    return x @ W
+
+
+# f(s_k, dc_ij, dd_ij) (Eq. 4.2) and next-period state s'(s_k, dc_ij) for every grid point and shock
+# pair: (K, 400)
 f = np.exp(np.log(delta) + (1 - gamma) * g + gamma * (1 - phi) * (s_grid[:, None] - s_bar)
            - gamma * (1 + lam_grid[:, None]) * dc[None, :] + dd[None, :])
 s_next = (1 - phi) * s_bar + phi * s_grid[:, None] + lam_grid[:, None] * dc[None, :]
@@ -119,7 +125,7 @@ def solve_pd() -> tuple[np.ndarray, int, float, bool]:
     PD = np.zeros(K)
     for it in range(1, MAX_ITER + 1):
         with np.errstate(over="ignore", invalid="ignore"):
-            PD_new = (f * (1 + interp_pd(s_next, PD))).mean(axis=1)
+            PD_new = expect(f * (1 + interp_pd(s_next, PD)))
         if not np.isfinite(PD_new).all():
             raise RuntimeError(f"PD(s) is no longer finite at iteration {it}: the iteration diverged")
         with np.errstate(divide="ignore", invalid="ignore"):
