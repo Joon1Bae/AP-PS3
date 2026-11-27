@@ -25,11 +25,18 @@ where
     s_max = s_bar + 0.5 * (1 - S_bar^2),    S_max = exp(s_max)
 
 # Grid
-- 100 grid points equally spaced in S, excluding S = 0:
+- 500 grid points equally spaced in s = log(S):
 
-    S_k = k * S_max / 100,    k = 1, 2, ..., 100
+    s_k = s_low + (k - 1) * (s_max - s_low) / 499,    k = 1, 2, ..., 500
 
-- Corresponding state values: s_k = log(S_k)
+  with s_low = log(10^{-30}) and s_max = s_bar + 0.5 * (1 - S_bar^2).
+
+- Corresponding surplus ratios: S_k = exp(s_k)
+
+# Interpolation / Extrapolation
+- Space for interpolation / extrapolation: s
+- Interpolation between grid points: linear
+- Extrapolation outside the grid: flat, i.e., PD(s') = PD(s_1) if s' < s_1 and PD(s') = PD(s_max) if s' > s_max
 
 # Initial Guess
 - PD(s) = 0 for all grid points.
