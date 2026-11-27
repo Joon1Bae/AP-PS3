@@ -52,6 +52,8 @@ where
 
     \Omega = [\sigma_c^2, \rho_{c, d} * \sigma_c * \sigma_d; \rho_{c, d} * \sigma_c * \sigma_d, \sigma_d^2]
 
+- Use w_i / sqrt(2*pi), so the weights sum to 1 in each dimension and the double sum is a true expectation under N(0, I)
+
 - Compute the expectation as the weighted sum over all pairs:
 
     E[h(\Delta c~, \Delta d~)] = \sum_i \sum_j w_i * w_j * h(\Delta c~_{ij}, \Delta d~_{ij})
