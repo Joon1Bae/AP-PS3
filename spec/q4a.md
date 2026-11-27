@@ -53,11 +53,6 @@ where
 
 - Use the transformed draws X~_n, fixed across all iterations, to compute the expectation as the sample average.
 
-# Interpolation / Extrapolation
-- Space for interpolation / extrapolation: S
-- Interpolation between grid points: linear
-- Extrapolation outside the grid: flat, i.e., PD(S') = PD(S_1) if S' < S_1 and PD(S') = PD(S_max) if S' > S_max
-
 # Iteration
 - Update PD(s) on the grid using the functional equation until convergence.
 - Convergence criterion: max over grid points of |PD_new(s) - PD_old(s)| / |PD_old(s)| < 0.00001
