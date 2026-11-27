@@ -2361,4 +2361,4 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Type of assistance:** other: methodological description drafted from the spec (Setup, Method,
   captions, result sentence); formatting (figure and table layout)
 - **Grouped follow-up requests:** none
-- **Git commit after:** PENDING
+- **Git commit after:** 20ed78f6675f3dbc218bd53b767ece4bdbe6e320
