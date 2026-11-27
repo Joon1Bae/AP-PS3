@@ -2532,4 +2532,4 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
   "normalize by sqrt(2*pi)" and "use raw weights as written"; the choice was left to the student.
 - **Type of assistance:** other (specification review; numerical check of quadrature weights)
 - **Grouped follow-up requests:** none
-- **Git commit after:** PENDING
+- **Git commit after:** afe15c8c47d1c8643f7af0256187343ca85fe7c7
