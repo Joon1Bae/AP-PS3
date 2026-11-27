@@ -2577,4 +2577,4 @@ Please take a look and revise the current code. And then rerun the codes for Pro
 - **Substantive mathematical / economic / empirical suggestions made:** none
 - **Type of assistance:** empirical implementation; other (plot label placement)
 - **Grouped follow-up requests:** none
-- **Git commit after:** PENDING
+- **Git commit after:** 2f8e1c657664c5cbb001c6b65b964cf6dcd7c17c
