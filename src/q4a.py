@@ -89,52 +89,66 @@ def interp_pd(S: np.ndarray, PD: np.ndarray) -> np.ndarray:
 
 
 # ------------------------------------------------------------------------------------------------
+# Plot styling shared by the Q4 figures (programming choice)
+# ------------------------------------------------------------------------------------------------
+def style_axes(ax) -> None:
+    ax.set_xlim(0, S_max * 1.02)
+    ax.grid(True, color="#e4e3df", linewidth=0.6)
+    ax.set_axisbelow(True)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        ax.spines[side].set_color("#9a9994")
+    ax.tick_params(colors="#52514e", labelsize=9)
+    ax.xaxis.label.set_color("#0b0b0b")
+    ax.yaxis.label.set_color("#0b0b0b")
+
+
+# ------------------------------------------------------------------------------------------------
 # Function iteration (spec: initial guess PD = 0; stop when max_k |PD_new - PD_old| / |PD_old| < 0.00001)
 # ------------------------------------------------------------------------------------------------
 TOL = 0.00001
 MAX_ITER = 1_000_000   # safeguard only
 
-PD = np.zeros(K)
-for it in range(1, MAX_ITER + 1):
-    with np.errstate(over="ignore", invalid="ignore"):
-        PD_new = (f * (1 + interp_pd(S_next, PD))).mean(axis=1)
-    if not np.isfinite(PD_new).all():
-        raise RuntimeError(f"PD(s) is no longer finite at iteration {it}: the iteration diverged")
-    with np.errstate(divide="ignore", invalid="ignore"):
-        # With PD_old = 0 (the initial guess) the relative change is undefined; it is treated as
-        # infinite, i.e. not converged.
-        rel = np.where(PD != 0, np.abs(PD_new - PD) / np.abs(PD), np.inf).max()
-    PD = PD_new
-    if rel < TOL:
-        break
-else:
+
+def solve_pd() -> tuple[np.ndarray, int, float]:
+    """Return the converged PD on the grid, the number of iterations, and the last relative change."""
+    PD = np.zeros(K)
+    for it in range(1, MAX_ITER + 1):
+        with np.errstate(over="ignore", invalid="ignore"):
+            PD_new = (f * (1 + interp_pd(S_next, PD))).mean(axis=1)
+        if not np.isfinite(PD_new).all():
+            raise RuntimeError(f"PD(s) is no longer finite at iteration {it}: the iteration diverged")
+        with np.errstate(divide="ignore", invalid="ignore"):
+            # With PD_old = 0 (the initial guess) the relative change is undefined; it is treated as
+            # infinite, i.e. not converged.
+            rel = np.where(PD != 0, np.abs(PD_new - PD) / np.abs(PD), np.inf).max()
+        PD = PD_new
+        if rel < TOL:
+            return PD, it, rel
     raise RuntimeError(f"no convergence after {MAX_ITER} iterations")
 
-# ------------------------------------------------------------------------------------------------
-# Output
-# ------------------------------------------------------------------------------------------------
-OUT.mkdir(exist_ok=True)
-res = pd.DataFrame({"k": np.arange(1, K + 1), "S": S_grid, "s": s_grid, "lambda": lam_grid, "PD": PD})
-res.to_csv(OUT / "q4a_pd.csv", index=False, encoding="utf-8")
 
-# Task (2) plot (spec: "Plot"): PD(s) against S = exp(s), monthly units (not annualized)
-fig, ax = plt.subplots(figsize=(6.0, 3.6))
-ax.plot(S_grid, PD, color="#2a78d6", linewidth=1.5)
-ax.set_xlabel(r"Surplus consumption ratio $S = e^{s}$")
-ax.set_ylabel(r"$PD(s)$ (price / monthly dividend)")
-ax.set_xlim(0, S_max * 1.02)
-ax.grid(True, color="#e4e3df", linewidth=0.6)
-ax.set_axisbelow(True)
-for side in ("top", "right"):
-    ax.spines[side].set_visible(False)
-for side in ("left", "bottom"):
-    ax.spines[side].set_color("#9a9994")
-ax.tick_params(colors="#52514e", labelsize=9)
-ax.xaxis.label.set_color("#0b0b0b"); ax.yaxis.label.set_color("#0b0b0b")
-fig.tight_layout()
-fig.savefig(OUT / "q4a_pd.pdf")
-fig.savefig(OUT / "q4a_pd.png", dpi=150)   # preview copy
+# ------------------------------------------------------------------------------------------------
+# Output (only when run as a script; src/q4b.py imports the setup above and reads output/q4a_pd.csv)
+# ------------------------------------------------------------------------------------------------
+if __name__ == "__main__":
+    PD, it, rel = solve_pd()
 
-print(f"S_max = {S_max:.6f}, s_max = {s_max:.6f}")
-print(f"Converged after {it} iterations (max relative change {rel:.2e} < {TOL})")
-print(res.iloc[::10].to_string(index=False))
+    OUT.mkdir(exist_ok=True)
+    res = pd.DataFrame({"k": np.arange(1, K + 1), "S": S_grid, "s": s_grid, "lambda": lam_grid, "PD": PD})
+    res.to_csv(OUT / "q4a_pd.csv", index=False, encoding="utf-8")
+
+    # Task (2) plot (spec: "Plot"): PD(s) against S = exp(s), monthly units (not annualized)
+    fig, ax = plt.subplots(figsize=(6.0, 3.6))
+    ax.plot(S_grid, PD, color="#2a78d6", linewidth=1.5)
+    ax.set_xlabel(r"Surplus consumption ratio $S = e^{s}$")
+    ax.set_ylabel(r"$PD(s)$ (price / monthly dividend)")
+    style_axes(ax)
+    fig.tight_layout()
+    fig.savefig(OUT / "q4a_pd.pdf")
+    fig.savefig(OUT / "q4a_pd.png", dpi=150)   # preview copy
+
+    print(f"S_max = {S_max:.6f}, s_max = {s_max:.6f}")
+    print(f"Converged after {it} iterations (max relative change {rel:.2e} < {TOL})")
+    print(res.iloc[::10].to_string(index=False))

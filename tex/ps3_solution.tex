@@ -8,7 +8,7 @@
 \usepackage{float} % [H]: results tables stay where they are referenced
 \usepackage{siunitx} % decimal-aligned table columns
 \usepackage{xcolor}
-\usepackage{titlesec}
+\usepackage[nobottomtitles*]{titlesec} % no headings stranded at the bottom of a page
 \usepackage[most]{tcolorbox}
 \usepackage{xparse}
 \usepackage{parskip} % space between paragraphs, no indentation
@@ -2005,14 +2005,67 @@ against $S = e^s$ values. You can compare your graph to Figure 4 in Campbell and
 
 \solution
 
+% Setup, Method, and the description of the result: drafted by AI from the student's spec/q4b.md
+% and the output of src/q4b.py (other: methodological description drafted from the spec;
+% AI_INTERACTIONS.md, Interaction 70). The description states what the figure shows; it does not
+% interpret it. All numerical design choices are the student's (spec/q4b.md). Numbers below are
+% copied from output/q4b_returns.csv (re-run src/q4a.py and src/q4b.py and update if they change).
+% Notes for the student (not stated in the text):
+%  - E[r_e](s) rises for S below about 0.023 and falls above it; whether the rise near S = 0
+%    reflects the model or the numerical choices near the lower end of the grid (S_1 = 0.0009,
+%    flat extrapolation below S_1) has not been checked.
+%  - E[r_e](s) < r_f for S >= 0.090 (grid points k >= 96).
+%  - The PD(s) input carries the seed sensitivity noted in Q4(a).
 \paragraph{Setup.}
-\ph{[To be written from the student's spec.]}
+Inputs from Q4(a): the converged $PD(s)$ on the grid $S_k = k \cdot S_{max}/100$,
+$k = 1, \dots, 100$; the same moment-matched draws
+$(\widetilde{\Delta c}_n, \widetilde{\Delta d}_n)$, $n = 1, \dots, N$ (seed 0, $N = 20{,}000$);
+and the same rules for off-grid values (linear interpolation in $S$, flat extrapolation outside
+the grid).
 
 \paragraph{Method.}
-\ph{[To be written from the student's spec.]}
+\begin{enumerate}
+  \item Expected log equity return (Equation 4.6): for each grid point, the expectation is the
+        sample average over the draws,
+        \[
+          \E r_e(s_k) = \frac{1}{N} \sum_{n=1}^{N} \Big[ (g + \widetilde{\Delta d}_n)
+            + \mathit{log}\Big( 1 + PD\big( (1-\phi) \cdot \overline{s} + \phi \cdot s_k
+            + \lambda(s_k) \cdot \widetilde{\Delta c}_n \big) \Big) - \mathit{log}(PD(s_k)) \Big].
+        \]
+  \item Risk-free rate (Equation 4.8), constant across states:
+        $r_f = -\mathit{log}(\delta) + \gamma \cdot g - \frac{\gamma}{2} \cdot (1-\phi)$.
+  \item Annualization: both are multiplied by 12 (Footnote 10).
+\end{enumerate}
 
 \paragraph{Result (1)--(2).}
-\ph{[Figure to be produced by src/ from the student's spec.]}
+Figure~\ref{fig:q4b} plots the annualized $\E r_e(s)$ and $r_f$ against $S = e^s$, and
+Table~\ref{tab:q4b} reports selected grid values. The risk-free rate is constant at 1.59\% per
+year. $\E r_e(s)$ ranges from 1.04\% per year at $S_{max}$ to a maximum of 5.49\% per year at
+$S = 0.0225$; it is 4.39\% per year at the lowest grid point, $S_1 = 0.0009$. It lies above $r_f$
+except at the highest grid points ($S \geq 0.090$).
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{../output/q4b_returns.pdf}
+  \caption{Q4(b)(2): annualized expected log equity return $\E r_e(s)$ and risk-free rate $r_f$
+    (percent per year) against the surplus consumption ratio $S = e^s$.}
+  \label{fig:q4b}
+\end{figure}
+\begin{table}[H]
+  \centering\small
+  \caption{Q4(b)(1): annualized $\E r_e(s)$ and $r_f$ at selected grid points (percent per year).}
+  \label{tab:q4b}
+  \begin{tabular}{r rrr}
+    \toprule
+    $k$ & \multicolumn{1}{c}{$S_k$} & \multicolumn{1}{c}{$\E r_e(s_k)$} & \multicolumn{1}{c}{$r_f$} \\
+    \midrule
+      1 & $0.0009$ & $4.39$ & $1.59$ \\
+     25 & $0.0235$ & $5.49$ & $1.59$ \\
+     50 & $0.0469$ & $4.90$ & $1.59$ \\
+     75 & $0.0704$ & $3.42$ & $1.59$ \\
+    100 & $0.0938$ & $1.04$ & $1.59$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q4c}
