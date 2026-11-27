@@ -58,3 +58,7 @@ where
 
 # Plot (Task 2)
 - Plot PD(s) against S = exp(s), with PD in monthly units (price over monthly dividend; not annualized).
+
+
+# Output
+- With the solved PD, you should plot the PD(s) function against S = e^s values. For now, you don't have to list the figure 3 by CC side by side.
