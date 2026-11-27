@@ -41,17 +41,20 @@ where
 # Initial Guess
 - PD(s) = 0 for all grid points.
 
-# Expectation (Monte Carlo w/ Moment Matching)
-- Draw (\Delta c~, \Delta d~) iid from N(0, \Omega) once, and keep the same draws fixed across all iterations, with
+# Expectation (Quadrature)
+- Use quadrature with n = 20 nodes per dimension (n x n = 400 scenarios in total).
+- Nodes and weights: (z_i, w_i), i = 1, ..., n, from numpy.polynomial.hermite_e.hermegauss(n)
+- For each pair (i, j), construct the shocks
+
+    (\Delta c~_{ij}, \Delta d~_{ij})' = L * (z_i, z_j)'
+
+  where L is the Cholesky factor of \Omega (\Omega = L * L'), with
 
     \Omega = [\sigma_c^2, \rho_{c, d} * \sigma_c * \sigma_d; \rho_{c, d} * \sigma_c * \sigma_d, \sigma_d^2]
 
-- Number of draws: N = 20,000
-- Set the random seed to 0.
+- Compute the expectation as the weighted sum over all pairs:
 
-- Use "Moment matching": transform the draws so that their sample mean is exactly 0 and their sample covariance is exactly \Omega.
-
-- Use the transformed draws X~_n, fixed across all iterations, to compute the expectation as the sample average.
+    E[h(\Delta c~, \Delta d~)] = \sum_i \sum_j w_i * w_j * h(\Delta c~_{ij}, \Delta d~_{ij})
 
 # Iteration
 - Update PD(s) on the grid using the functional equation until convergence.
