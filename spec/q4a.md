@@ -34,12 +34,17 @@ where
 # Initial Guess
 - PD(s) = 0 for all grid points.
 
-# Expectation (Monte Carlo)
+# Expectation (Monte Carlo w/ Moment Matching)
 - Draw (\Delta c~, \Delta d~) iid from N(0, \Omega) once, and keep the same draws fixed across all iterations, with
 
     \Omega = [\sigma_c^2, \rho_{c, d} * \sigma_c * \sigma_d; \rho_{c, d} * \sigma_c * \sigma_d, \sigma_d^2]
 
-- Number of draws: N = 1000
+- Number of draws: N = 20,000
+- Set the random seed to 0.
+
+- Use "Moment matching": transform the draws so that their sample mean is exactly 0 and their sample covariance is exactly \Omega.
+
+- Use the transformed draws X~_n, fixed across all iterations, to compute the expectation as the sample average.
 
 # Interpolation / Extrapolation
 - Space for interpolation / extrapolation: S
