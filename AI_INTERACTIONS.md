@@ -2501,4 +2501,4 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
   (specification review; numerical diagnostics)
 - **Grouped follow-up requests:** items 3-4 above (not explicitly grouped by the student; see
   item 6)
-- **Git commit after:** PENDING
+- **Git commit after:** e211956eb1007dfd97ad5e370a8b05f26861ff47
