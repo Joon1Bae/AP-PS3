@@ -1,17 +1,21 @@
-"""Q4(a)(1): price-dividend ratio PD(s) in the Campbell-Cochrane (1999) model by function iteration.
+"""Q4(a): price-dividend ratio PD(s) in the Campbell-Cochrane (1999) model by function iteration.
 
 Implements the student's specification in spec/q4a.md (calibration, functional equation 4.1-4.5,
-grid, initial guess, Monte Carlo expectation, interpolation/extrapolation, convergence rule).
-Run from the repository root:
+grid, initial guess, Monte Carlo expectation, interpolation/extrapolation, convergence rule, and
+the Task (2) plot). Run from the repository root:
 
     uv run python src/q4a.py
 
-Output (UTF-8):
-    output/q4a_pd.csv   grid points k, S, s, lambda(s) and the converged PD(s)
+Outputs:
+    output/q4a_pd.csv   grid points k, S, s, lambda(s) and the converged PD(s) (UTF-8)
+    output/q4a_pd.pdf   Task (2): PD(s) against S = exp(s), PD in monthly units
 """
 
 from pathlib import Path
 
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
@@ -43,17 +47,17 @@ def lam(s: np.ndarray) -> np.ndarray:
 
 
 # ------------------------------------------------------------------------------------------------
-# Grid (spec: "Grid"): 20 points equally spaced in S, S_k = k * S_max / 20
+# Grid (spec: "Grid"): 100 points equally spaced in S, S_k = k * S_max / 100
 # ------------------------------------------------------------------------------------------------
-K = 20
+K = 100
 S_grid = np.arange(1, K + 1) * S_max / K
 s_grid = np.log(S_grid)
 lam_grid = lam(s_grid)
 
 # ------------------------------------------------------------------------------------------------
-# Monte Carlo draws (spec: "Expectation"): N = 100 iid draws from N(0, Omega), fixed across iterations
+# Monte Carlo draws (spec: "Expectation"): N = 1000 iid draws from N(0, Omega), fixed across iterations
 # ------------------------------------------------------------------------------------------------
-N = 100
+N = 1000
 SEED = 0   # programming choice: fixed seed so the draws (and results) are reproducible
 Omega = np.array([[sigma_c**2, rho_cd * sigma_c * sigma_d],
                   [rho_cd * sigma_c * sigma_d, sigma_d**2]])
@@ -68,26 +72,23 @@ S_next = np.exp(s_next)
 
 
 # ------------------------------------------------------------------------------------------------
-# Interpolation (spec: linear in S between grid points, linear extrapolation outside the grid)
+# Interpolation (spec: linear in S between grid points; flat outside the grid, i.e.
+# PD(S') = PD(S_1) for S' < S_1 and PD(S') = PD(S_max) for S' > S_max). np.interp does exactly this.
 # ------------------------------------------------------------------------------------------------
-def interp_linear(x: np.ndarray, xp: np.ndarray, fp: np.ndarray) -> np.ndarray:
-    """Piecewise-linear interpolation of (xp, fp) at x; beyond the end points the first/last
-    segment is extended linearly."""
-    j = np.clip(np.searchsorted(xp, x) - 1, 0, len(xp) - 2)
-    slope = (fp[j + 1] - fp[j]) / (xp[j + 1] - xp[j])
-    return fp[j] + slope * (x - xp[j])
+def interp_pd(S: np.ndarray, PD: np.ndarray) -> np.ndarray:
+    return np.interp(S, S_grid, PD)
 
 
 # ------------------------------------------------------------------------------------------------
-# Function iteration (spec: initial guess PD = 0; stop when max_k |PD_new - PD_old| / |PD_old| < 0.001)
+# Function iteration (spec: initial guess PD = 0; stop when max_k |PD_new - PD_old| / |PD_old| < 0.00001)
 # ------------------------------------------------------------------------------------------------
-TOL = 0.001
+TOL = 0.00001
 MAX_ITER = 1_000_000   # safeguard only
 
 PD = np.zeros(K)
 for it in range(1, MAX_ITER + 1):
     with np.errstate(over="ignore", invalid="ignore"):
-        PD_new = (f * (1 + interp_linear(S_next, S_grid, PD))).mean(axis=1)
+        PD_new = (f * (1 + interp_pd(S_next, PD))).mean(axis=1)
     if not np.isfinite(PD_new).all():
         raise RuntimeError(f"PD(s) is no longer finite at iteration {it}: the iteration diverged")
     with np.errstate(divide="ignore", invalid="ignore"):
@@ -107,6 +108,24 @@ OUT.mkdir(exist_ok=True)
 res = pd.DataFrame({"k": np.arange(1, K + 1), "S": S_grid, "s": s_grid, "lambda": lam_grid, "PD": PD})
 res.to_csv(OUT / "q4a_pd.csv", index=False, encoding="utf-8")
 
+# Task (2) plot (spec: "Plot"): PD(s) against S = exp(s), monthly units (not annualized)
+fig, ax = plt.subplots(figsize=(6.0, 3.6))
+ax.plot(S_grid, PD, color="#2a78d6", linewidth=1.5)
+ax.set_xlabel(r"Surplus consumption ratio $S = e^{s}$")
+ax.set_ylabel(r"$PD(s)$ (price / monthly dividend)")
+ax.set_xlim(0, S_max * 1.02)
+ax.grid(True, color="#e4e3df", linewidth=0.6)
+ax.set_axisbelow(True)
+for side in ("top", "right"):
+    ax.spines[side].set_visible(False)
+for side in ("left", "bottom"):
+    ax.spines[side].set_color("#9a9994")
+ax.tick_params(colors="#52514e", labelsize=9)
+ax.xaxis.label.set_color("#0b0b0b"); ax.yaxis.label.set_color("#0b0b0b")
+fig.tight_layout()
+fig.savefig(OUT / "q4a_pd.pdf")
+fig.savefig(OUT / "q4a_pd.png", dpi=150)   # preview copy
+
 print(f"S_max = {S_max:.6f}, s_max = {s_max:.6f}")
 print(f"Converged after {it} iterations (max relative change {rel:.2e} < {TOL})")
-print(res.to_string(index=False))
+print(res.iloc[::10].to_string(index=False))
