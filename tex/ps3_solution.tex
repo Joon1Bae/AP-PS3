@@ -2081,13 +2081,58 @@ except at the highest grid points ($S \geq 0.090$).
 
 \solution
 
+
+% Setup, Method, and the description of the result: drafted by AI from the student's spec/q4c.md
+% and the output of src/q4c.py (other: methodological description drafted from the spec;
+% AI_INTERACTIONS.md, Interaction 75). The text reports the numbers; it does not interpret them or
+% compare them with Campbell and Cochrane (1999), Table 2. All design choices are the student's
+% (spec/q4c.md). Numbers are copied from output/q4c_moments.csv (re-run src/q4a.py and
+% src/q4c.py and update if they change).
+% Notes for the student (not stated in the text):
+%  - The simulated S_t stays within [0.00105, 0.0955]; it never falls below the lowest grid point,
+%    and 0.09% of months have s_t slightly above s_max (lambda = 0 there; PD is extrapolated flat).
+%  - The Q4(a) and Q4(b) write-ups above still describe the earlier 100-point grid with Monte
+%    Carlo draws; this answer uses the current Q4(a) specification (500-point grid in s,
+%    Gauss-Hermite quadrature).
 \paragraph{Setup.}
-\ph{[To be written; simulation choices from the student's spec.]}
+Input from Q4(a): the converged $PD(s)$ on the Q4(a) grid, with the same rules for off-grid values
+(linear interpolation in $s$, flat extrapolation outside the grid). The shocks
+$(\widetilde{\Delta c}_t, \widetilde{\Delta d}_t)'$, $t = 1, \dots, T$, are drawn iid from
+$N(0, \Omega)$ (Equation 4.5) with random seed 0 and $T = 500{,}000$ months; the $t$-th draw is
+month $t$. The state starts at $s_0 = \overline{s}$ (Footnote 11).
 
 \paragraph{Method.}
-\ph{[To be written from the student's spec.]}
+\begin{enumerate}
+  \item Monthly simulation: for $t = 1, \dots, T$, compute $s_t$, $pd_t$, $\Delta d_t$, and
+        $r_{e,t}$ from Equations 4.9--4.12, evaluating $PD(\cdot)$ off the grid with the rules
+        above; $r_f$ is the constant monthly rate in Equation 4.13.
+  \item Annual aggregation: the sample is split into $A = \lfloor T/12 \rfloor = 41{,}666$ years
+        (the remaining 8 months are dropped). For year $a$, with months
+        $t = 12(a-1)+1, \dots, 12a$,
+        \[
+          r_a = \sum_{t=12(a-1)+1}^{12a} r_{e,t}, \qquad r_{f,a} = 12 \cdot r_f .
+        \]
+  \item Moments over the $A$ years: the sample mean and the sample standard deviation of the annual
+        excess log return $r_a - r_{f,a}$, both in percent per year, and their ratio.
+\end{enumerate}
 
 \paragraph{Result (1)--(2).}
-\ph{[Table to be produced by src/ from the student's spec.]}
+Table~\ref{tab:q4c} reports the moments of the simulated annual excess log return. The annual
+risk-free rate is $12 \cdot r_f = 1.59\%$.
+\begin{table}[H]
+  \centering\small
+  \caption{Q4(c)(2): moments of the simulated annual excess log return on the dividend claim
+    ($A = 41{,}666$ years from $T = 500{,}000$ simulated months).}
+  \label{tab:q4c}
+  \begin{tabular}{lr}
+    \toprule
+    Statistic & Value \\
+    \midrule
+    $\E[r - r_f]$ (\% per year)                  & $3.62$  \\
+    $\sigma[r - r_f]$ (\% per year)              & $15.20$ \\
+    $\E[r - r_f] / \sigma[r - r_f]$              & $0.238$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \end{document}
