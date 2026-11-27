@@ -1,7 +1,7 @@
 # 1. Plot the Ere(s) function as well as equation (4.8) against S = e^s values
 
 # Inputs (from Task 1)
-- Converged PD(s) on the grid S_k = k * S_max / 100, k = 1, ..., 100.
+- Converged PD(s) on the grid s_k = s_low + (k - 1) * (s_max - s_low) / 499,    k = 1, 2, ..., 500.
 - The same moment-matched draws X~_n = (\Delta c~_n, \Delta d~_n)', n = 1, ..., N (seed 0, N = 20,000).
 - The same interpolation / extrapolation rules as in Task 1 (linear interpolation in S, flat extrapolation outside the grid).
 

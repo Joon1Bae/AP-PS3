@@ -47,11 +47,13 @@ def lam(s: np.ndarray) -> np.ndarray:
 
 
 # ------------------------------------------------------------------------------------------------
-# Grid (spec: "Grid"): 100 points equally spaced in S, S_k = k * S_max / 100
+# Grid (spec: "Grid"): 500 points equally spaced in s = log(S),
+# s_k = s_low + (k - 1) (s_max - s_low) / 499 with s_low = log(1e-30); S_k = exp(s_k)
 # ------------------------------------------------------------------------------------------------
-K = 100
-S_grid = np.arange(1, K + 1) * S_max / K
-s_grid = np.log(S_grid)
+K = 500
+s_low = np.log(1e-30)
+s_grid = s_low + np.arange(K) * (s_max - s_low) / (K - 1)
+S_grid = np.exp(s_grid)
 lam_grid = lam(s_grid)
 
 # ------------------------------------------------------------------------------------------------
@@ -77,15 +79,14 @@ dc, dd = draws[:, 0], draws[:, 1]
 f = np.exp(np.log(delta) + (1 - gamma) * g + gamma * (1 - phi) * (s_grid[:, None] - s_bar)
            - gamma * (1 + lam_grid[:, None]) * dc[None, :] + dd[None, :])
 s_next = (1 - phi) * s_bar + phi * s_grid[:, None] + lam_grid[:, None] * dc[None, :]
-S_next = np.exp(s_next)
 
 
 # ------------------------------------------------------------------------------------------------
-# Interpolation (spec: linear in S between grid points; flat outside the grid, i.e.
-# PD(S') = PD(S_1) for S' < S_1 and PD(S') = PD(S_max) for S' > S_max). np.interp does exactly this.
+# Interpolation (spec: linear in s between grid points; flat outside the grid, i.e.
+# PD(s') = PD(s_1) for s' < s_1 and PD(s') = PD(s_max) for s' > s_max). np.interp does exactly this.
 # ------------------------------------------------------------------------------------------------
-def interp_pd(S: np.ndarray, PD: np.ndarray) -> np.ndarray:
-    return np.interp(S, S_grid, PD)
+def interp_pd(s: np.ndarray, PD: np.ndarray) -> np.ndarray:
+    return np.interp(s, s_grid, PD)
 
 
 # ------------------------------------------------------------------------------------------------
@@ -108,15 +109,17 @@ def style_axes(ax) -> None:
 # Function iteration (spec: initial guess PD = 0; stop when max_k |PD_new - PD_old| / |PD_old| < 0.00001)
 # ------------------------------------------------------------------------------------------------
 TOL = 0.00001
-MAX_ITER = 1_000_000   # safeguard only
+MAX_ITER = 20_000   # spec: stop after 20,000 iterations with a warning if not converged
+PROGRESS_EVERY = 500   # print a progress line every 500 iterations
 
 
-def solve_pd() -> tuple[np.ndarray, int, float]:
-    """Return the converged PD on the grid, the number of iterations, and the last relative change."""
+def solve_pd() -> tuple[np.ndarray, int, float, bool]:
+    """Return PD on the grid, the number of iterations, the last relative change, and whether the
+    convergence criterion was met (False if MAX_ITER was reached first)."""
     PD = np.zeros(K)
     for it in range(1, MAX_ITER + 1):
         with np.errstate(over="ignore", invalid="ignore"):
-            PD_new = (f * (1 + interp_pd(S_next, PD))).mean(axis=1)
+            PD_new = (f * (1 + interp_pd(s_next, PD))).mean(axis=1)
         if not np.isfinite(PD_new).all():
             raise RuntimeError(f"PD(s) is no longer finite at iteration {it}: the iteration diverged")
         with np.errstate(divide="ignore", invalid="ignore"):
@@ -124,19 +127,25 @@ def solve_pd() -> tuple[np.ndarray, int, float]:
             # infinite, i.e. not converged.
             rel = np.where(PD != 0, np.abs(PD_new - PD) / np.abs(PD), np.inf).max()
         PD = PD_new
+        if it % PROGRESS_EVERY == 0:   # progress logging only (programming choice)
+            print(f"iter {it:>8d}  max rel change {rel:.3e}  PD range [{PD.min():.4g}, {PD.max():.4g}]",
+                  flush=True)
         if rel < TOL:
-            return PD, it, rel
-    raise RuntimeError(f"no convergence after {MAX_ITER} iterations")
+            return PD, it, rel, True
+    print(f"WARNING: no convergence after {MAX_ITER} iterations (max relative change {rel:.3e} >= {TOL}); "
+          "outputs are saved and marked as not converged", flush=True)
+    return PD, MAX_ITER, rel, False
 
 
 # ------------------------------------------------------------------------------------------------
 # Output (only when run as a script; src/q4b.py imports the setup above and reads output/q4a_pd.csv)
 # ------------------------------------------------------------------------------------------------
 if __name__ == "__main__":
-    PD, it, rel = solve_pd()
+    PD, it, rel, converged = solve_pd()
 
     OUT.mkdir(exist_ok=True)
-    res = pd.DataFrame({"k": np.arange(1, K + 1), "S": S_grid, "s": s_grid, "lambda": lam_grid, "PD": PD})
+    res = pd.DataFrame({"k": np.arange(1, K + 1), "S": S_grid, "s": s_grid, "lambda": lam_grid, "PD": PD,
+                        "converged": converged})
     res.to_csv(OUT / "q4a_pd.csv", index=False, encoding="utf-8")
 
     # Task (2) plot (spec: "Plot"): PD(s) against S = exp(s), monthly units (not annualized)
@@ -145,10 +154,14 @@ if __name__ == "__main__":
     ax.set_xlabel(r"Surplus consumption ratio $S = e^{s}$")
     ax.set_ylabel(r"$PD(s)$ (price / monthly dividend)")
     style_axes(ax)
+    if not converged:
+        ax.set_title(f"NOT CONVERGED after {it} iterations", color="#b42318", fontsize=10)
     fig.tight_layout()
     fig.savefig(OUT / "q4a_pd.pdf")
     fig.savefig(OUT / "q4a_pd.png", dpi=150)   # preview copy
 
     print(f"S_max = {S_max:.6f}, s_max = {s_max:.6f}")
-    print(f"Converged after {it} iterations (max relative change {rel:.2e} < {TOL})")
-    print(res.iloc[::10].to_string(index=False))
+    status = "Converged" if converged else "NOT converged"
+    print(f"{status} after {it} iterations (max relative change {rel:.2e}; tolerance {TOL})")
+    print(res.iloc[::50].to_string(index=False))
+    print(res.tail(5).to_string(index=False))

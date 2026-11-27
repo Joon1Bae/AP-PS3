@@ -56,6 +56,8 @@ where
 # Iteration
 - Update PD(s) on the grid using the functional equation until convergence.
 - Convergence criterion: max over grid points of |PD_new(s) - PD_old(s)| / |PD_old(s)| < 0.00001
+- Maximum number of iterations: 20,000. If reached without convergence, stop and print a warning.
+- Progress log: every 500 iterations, print the iteration count, the max relative change, and the min and max of PD over the grid.
 
 
 # Plot (Task 2)
