@@ -24,3 +24,7 @@
 
 # Output
 - Report, in annual percent: E[r - r_f], \sigma[r - r_f] (sample standard deviation over the A years), and E[r - r_f] / \sigma[r - r_f].
+- Compare with the dividend claim in Table 2 of Campbell and Cochrane (1999).
+    - 1. E(r - r_f) = 6.52
+    - 2. \sigma(r - r_f) = 20.0
+    - 3. E(r - r_f) / \sigma(r - r_f) = 0.33
