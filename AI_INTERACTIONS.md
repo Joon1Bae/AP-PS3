@@ -2408,4 +2408,4 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
   from the spec (Setup, Method, result description, captions); formatting (figure/table layout,
   heading placement)
 - **Grouped follow-up requests:** none
-- **Git commit after:** PENDING
+- **Git commit after:** 1e82d729883257632bdab775fd9904b882c4350b
