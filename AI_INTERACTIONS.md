@@ -2297,3 +2297,39 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
   specification)
 - **Grouped follow-up requests:** none
 - **Git commit after:** a72fd0067c09409323eaebbc6e8529617ca76f72
+
+## Interaction 68 — Q4(a) — 2026-11-26 20:05
+
+- **Problem set item:** Q4(a)(1)-(2)
+- **Substantive prompt (verbatim):** "I updated spec/q4a.md, please take a look and rerun the code."
+  (The student did not invoke /TP; the AI reminded them and ran the /TP procedure. The revised
+  spec is included in the "TP before" snapshot.)
+- **Purpose:** Implement the student's revised expectation step (N = 20,000 draws, seed 0, moment
+  matching) and rerun Q4(a).
+- **Git commit before:** 1a582699d7581b07b9824234b4b06ef48db1c6e4
+- **Assistance provided:** Updated src/q4a.py: N = 20,000 draws with seed 0, transformed so their
+  sample mean is exactly 0 and sample covariance exactly Omega, X~ = (X - mean) L_hat^{-T}
+  L_Omega^T (Cholesky factors; sample covariance with the N - 1 divisor as in np.cov; the two
+  implementation details not fixed by the spec were chosen by the AI and checked, see below), with
+  an assertion that the moments match. Ran the script: converged after 2,931 iterations; PD(s)
+  rises from 551.4 (S_1) to 746.5 (S_max), monthly units. Wrote output/q4a_pd.csv,
+  output/q4a_pd.pdf (Task (2) plot) and output/q4a_pd.png (preview). Diagnostics in the scratchpad
+  only: (i) N divisor instead of N - 1, or symmetric square roots instead of Cholesky, change PD
+  by less than 0.3%; (ii) seed 2 gives PD within about 2% of seed 0, while seed 1 gives values
+  20-27% lower (404.3 at S_1, 603.7 at S_max); (iii) tolerance 1e-8 (6,776 iterations) gives PD
+  about 0.5% higher than the spec's tolerance 1e-5.
+- **Files inspected:** spec/q4a.md, src/q4a.py, output/q4a_pd.png, AI_INTERACTIONS.md
+- **Files directly modified by AI:** src/q4a.py, output/q4a_pd.csv, output/q4a_pd.pdf,
+  output/q4a_pd.png (new), AI_INTERACTIONS.md
+- **Errors, omissions, or ambiguities identified:**
+  1. Moment-matching implementation details (covariance divisor, matrix square root) are not in
+     the spec; the AI used Cholesky and N - 1 and verified that the alternatives change PD by
+     less than 0.3% (treated as programming choices).
+  2. The level of PD still depends on the seed by up to about 25% (seed 1 vs seed 0) even with
+     N = 20,000 and moment matching (for the student to note or address).
+  3. The tolerance 1e-5 stops about 0.5% below the tighter-tolerance solution.
+- **Substantive mathematical / economic / empirical suggestions made:** none.
+- **Type of assistance:** empirical implementation; other (numerical diagnostics of the student's
+  specification)
+- **Grouped follow-up requests:** none
+- **Git commit after:** PENDING

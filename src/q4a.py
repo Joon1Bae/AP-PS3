@@ -55,13 +55,22 @@ s_grid = np.log(S_grid)
 lam_grid = lam(s_grid)
 
 # ------------------------------------------------------------------------------------------------
-# Monte Carlo draws (spec: "Expectation"): N = 1000 iid draws from N(0, Omega), fixed across iterations
+# Monte Carlo draws with moment matching (spec: "Expectation"): N = 20,000 iid draws from
+# N(0, Omega) with seed 0, transformed so that their sample mean is exactly 0 and their sample
+# covariance is exactly Omega; fixed across iterations.
 # ------------------------------------------------------------------------------------------------
-N = 1000
-SEED = 0   # programming choice: fixed seed so the draws (and results) are reproducible
+N = 20_000
+SEED = 0
 Omega = np.array([[sigma_c**2, rho_cd * sigma_c * sigma_d],
                   [rho_cd * sigma_c * sigma_d, sigma_d**2]])
-draws = np.random.default_rng(SEED).multivariate_normal(np.zeros(2), Omega, size=N)
+raw = np.random.default_rng(SEED).multivariate_normal(np.zeros(2), Omega, size=N)
+# Moment matching (implementation: Cholesky factors; sample covariance with the N - 1 divisor, as
+# in np.cov): X~ = (X - mean) L_hat^{-T} L_Omega^T, where L_hat L_hat' = sample cov, L_Omega L_Omega' = Omega.
+centered = raw - raw.mean(axis=0)
+L_hat = np.linalg.cholesky(np.cov(centered, rowvar=False))
+L_omega = np.linalg.cholesky(Omega)
+draws = centered @ np.linalg.inv(L_hat).T @ L_omega.T
+assert np.allclose(draws.mean(axis=0), 0, atol=1e-15) and np.allclose(np.cov(draws, rowvar=False), Omega, rtol=1e-12, atol=0)
 dc, dd = draws[:, 0], draws[:, 1]
 
 # f(s_k, dc_n, dd_n) (Eq. 4.2) and next-period state s'(s_k, dc_n) for every grid point and draw: (K, N)
