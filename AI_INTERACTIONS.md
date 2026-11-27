@@ -2502,3 +2502,34 @@ Environment: VS Code + Claude Code (Anthropic), workspace = this repository.
 - **Grouped follow-up requests:** items 3-4 above (not explicitly grouped by the student; see
   item 6)
 - **Git commit after:** e211956eb1007dfd97ad5e370a8b05f26861ff47
+
+## Interaction 73 — Q4(a)-(b) — 2026-11-26 22:41
+
+- **Problem set item:** Q4(a) Task 1 and Q4(b) Task 1
+- **Substantive prompt (verbatim):** "I updated both specs from Monte-Carlo to Quadrature method. Please rerun 4a and 4b"
+- **Purpose:** Implement the revised specifications (Gauss-Hermite quadrature in place of Monte Carlo) and rerun Q4(a) and Q4(b).
+- **Git commit before:** f4cf71df8e5560aefc275e59c6803e81575fd93a
+- **Assistance provided:**
+  1. The student did not invoke /TP; the AI reminded the student and ran the /TP procedure.
+  2. Reviewed the revised spec/q4a.md (section "Expectation (Quadrature)": n = 20 nodes per
+     dimension from numpy.polynomial.hermite_e.hermegauss(20), shocks L (z_i, z_j)' with
+     Omega = L L', and E[h] = sum_i sum_j w_i w_j h) and spec/q4b.md (same nodes, weights,
+     shocks, and interpolation rules as Task 1). The earlier q4b.md conflict ("linear
+     interpolation in S") is resolved: both specs now interpolate linearly in s.
+  3. Found that the hermegauss weights are for the weight function exp(-z^2/2) without the
+     1/sqrt(2*pi) factor: checked numerically, sum_i w_i = 2.5066 = sqrt(2*pi), so
+     sum_i sum_j w_i w_j = 2*pi = 6.283. Used as written, the formula would multiply every
+     expectation by 2*pi. The AI stopped and asked the student to decide.
+  4. Student's decision (verbatim, selected answer): "Normalize by sqrt(2*pi)". The option
+     stated that the student adds this to the spec (q4a and q4b) before the AI implements it.
+  5. No code was written or run in this cycle; implementation waits for the spec update.
+- **Files inspected:** spec/q4a.md, spec/q4b.md, AI_INTERACTIONS.md
+- **Files directly modified by AI:** AI_INTERACTIONS.md
+- **Errors, omissions, or ambiguities identified:**
+  1. Gauss-Hermite weight normalization is missing from the spec: raw hermegauss weights sum to
+     sqrt(2*pi) per dimension (resolved by the student: normalize; spec update pending).
+- **Substantive mathematical / empirical suggestions made:** the two options offered were
+  "normalize by sqrt(2*pi)" and "use raw weights as written"; the choice was left to the student.
+- **Type of assistance:** other (specification review; numerical check of quadrature weights)
+- **Grouped follow-up requests:** none
+- **Git commit after:** PENDING
