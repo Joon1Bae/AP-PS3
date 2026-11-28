@@ -1,3 +1,5 @@
+# 1. Perform the following empirical steps: (i), (ii), and (iii)
+
 # Data
 1. 25_Portfolios_5x5.csv
 2. F-F_Research_Data_Factors.csv
@@ -31,3 +33,14 @@ Leave it as placeholder(blank) regarding (1) the explanation of motivation for t
 2. PC sign: flip each eigenvector so its 25 loadings sum to a positive number.
 3. Newey–West: the Newey–West (1994) automatic bandwidth, chosen per regression, with the Bartlett kernel.
 4. Units: returns stay in percent per month, so alphas are in % per month.
+
+
+# 2. Using the results from this empirical exercise, provide a motivation for the 3-Factor model of Fama and French (1993).
+
+1. PC1: The market explains PC1 well (\beta = 0.93, R^2_adj = 0.86, insignificant \alpha). The market captures the first source of common variation.
+
+2. PC2: In the market model, \alpha is significant (0.331, t = 2.29) and R^2_adj is only 0.04. By the argument in (1d), the market alone is not the maximum Sharpe ratio portfolio, which motivates adding a factor.
+
+3. PC3: The market explains almost none of PC3 (R^2_adj = 0.01). Even though \alpha is insignificant, this large common variation should be priced (APT argument), which motivates adding another factor.
+
+4. Why SMB and HML: PC2 loads heavily on SMB (\beta = -1.33, t = -13.93) and PC3 on HML (\beta = -0.92, t = -7.63). Adding SMB and HML raises R^2_adj from 0.04 to 0.66 for PC2 and from 0.01 to 0.40 for PC3. Hence, size and value capture the main common variation beyond the market.
