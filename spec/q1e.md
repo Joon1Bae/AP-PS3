@@ -44,3 +44,9 @@ Leave it as placeholder(blank) regarding (1) the explanation of motivation for t
 3. PC3: The market explains almost none of PC3 (R^2_adj = 0.01). Even though \alpha is insignificant, this large common variation should be priced (APT argument), which motivates adding another factor.
 
 4. Why SMB and HML: PC2 loads heavily on SMB (\beta = -1.33, t = -13.93) and PC3 on HML (\beta = -0.92, t = -7.63). Adding SMB and HML raises R^2_adj from 0.04 to 0.66 for PC2 and from 0.01 to 0.40 for PC3. Hence, size and value capture the main common variation beyond the market.
+
+
+# 3. Dscuss the conceptual limitations associated with this type of motivation for reduced-form factor models.
+
+
+The factors are chosen because they explain the common variation of returns, not because they are derived from economic reasoning or an economic model. This approach does not tell us what risk size and value represent or why they are priced.
