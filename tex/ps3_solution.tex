@@ -715,7 +715,36 @@ Table~\ref{tab:q1e} reports the estimates.
 \end{table}
 
 \paragraph{Interpretation (2).}
-\ph{[Answer to be written by the student.]}
+% Student's own explanation (spec/q1e.md, section "2."), transcribed by AI into LaTeX without
+% changing the wording (formatting/translation only; AI_INTERACTIONS.md, Interaction 77).
+% All numbers were checked against output/q1e_results.csv and agree after rounding.
+% Critique points for the student (not addressed in the text; see Interaction 77):
+%  (a) Item 2 uses a significant alpha to argue that the market alone is not the maximum Sharpe
+%      ratio portfolio. In Panel B, the alphas are significant for all three PCs (PC2 stays
+%      significant; PC1 and PC3 become significant), so the same criterion applied to the
+%      three-factor model is not discussed.
+%  (b) Item 3 calls PC3 "large common variation", but the tables do not report how much of the
+%      variance of the 25 portfolios each PC explains (the PCs are rescaled to the volatility of
+%      Mkt-RF), so "large" is not supported by the reported results.
+%  (c) Item 3 says the variation "should be priced (APT argument)". The APT implies that expected
+%      returns are linear in the factor loadings; it does not by itself imply a nonzero premium on
+%      a given factor. The step from "common variation" to "priced" is stated, not argued.
+%  (d) Item 4: with R^2_adj = 0.40 for PC3, most of its variation is not explained by the three
+%      factors; "the main common variation beyond the market" may overstate the result.
+\begin{enumerate}
+  \item \textbf{PC1:} The market explains PC1 well ($\beta = 0.93$, $R^2_{adj} = 0.86$,
+        insignificant $\alpha$). The market captures the first source of common variation.
+  \item \textbf{PC2:} In the market model, $\alpha$ is significant ($0.331$, $t = 2.29$) and
+        $R^2_{adj}$ is only $0.04$. By the argument in (1d), the market alone is not the maximum
+        Sharpe ratio portfolio, which motivates adding a factor.
+  \item \textbf{PC3:} The market explains almost none of PC3 ($R^2_{adj} = 0.01$). Even though
+        $\alpha$ is insignificant, this large common variation should be priced (APT argument),
+        which motivates adding another factor.
+  \item \textbf{Why SMB and HML:} PC2 loads heavily on SMB ($\beta = -1.33$, $t = -13.93$) and
+        PC3 on HML ($\beta = -0.92$, $t = -7.63$). Adding SMB and HML raises $R^2_{adj}$ from
+        $0.04$ to $0.66$ for PC2 and from $0.01$ to $0.40$ for PC3. Hence, size and value capture
+        the main common variation beyond the market.
+\end{enumerate}
 
 \paragraph{Interpretation (3).}
 \ph{[Answer to be written by the student.]}
