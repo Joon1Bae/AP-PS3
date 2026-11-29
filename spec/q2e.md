@@ -33,3 +33,6 @@ Sample period: available full sample
 1. Report a^hat and b^hat = (b_m, b_E, b_V)'.
 2. Report each b element multiplied by its factor volatility: b_m * \sigma_m, b_E * \sigma_E, b_V * \sigma_V, where \sigma is the sample standard deviation of each factor (computed with 1/T).
 3. Newey-West (1987, 1994) t-statistics for each b element.
+    - Moments g_t = [(a - b'r_t) r_t (3 rows); (a - b'r_t) - 1]. Just-identified GMM in (a, b) with the sandwich formula Var = D^-1 S D^-1' / T, where S is the Newey-West long-run covariance. This accounts for the sampling error in a-hat.
+
+    - Newey-West (1994) automatic bandwidth, as in Q1(e). For a vector of moments, this needs a weighting vector; the standard choice is equal weights on all moment series.
