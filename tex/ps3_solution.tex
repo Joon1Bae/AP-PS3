@@ -1312,7 +1312,42 @@ automatic bandwidth is 10 lags.
 \end{table}
 
 \paragraph{Interpretation (3).}
-\ph{[Answer to be written by the student.]}
+% Student's own answer from spec/q2e.md, section "2.", transcribed by AI into LaTeX without changing
+% the wording (formatting/translation only: math set in LaTeX with the notation of Q2(c)-(d);
+% AI_INTERACTIONS.md, Interaction 83).
+% Review points for the student (left unchanged; revisions are for the student; see Interaction 83):
+%  - (Math) The covariance equation is correct and matches Q2(d)(3).
+%  - (Math) The log SDF step: Eq. 2.11 gives only the innovation of vw_{t+1}, not vw_{t+1} itself,
+%    while the SDF implied by Eq. 2.8 contains vw_{t+1}. The step replaces vw_{t+1} with its
+%    innovation without saying where the part known at time t goes, and the constant keeps the
+%    name a_t, which has a specific meaning in Eqs. 2.4 and 2.9. The text also says "so that"
+%    without showing how the SDF follows from the covariance equation.
+%  - The ICAPM delivers a log SDF that is linear in the factors, whereas the estimated SDF
+%    M_t = a - b'r_t is linear in levels; the answer does not say how one gets from the first to the
+%    second.
+%  - The ICAPM SDF has a time-varying a_t and conditional moments; the estimated SDF has constant
+%    a and b and uses unconditional moments. This gap is not discussed.
+%  - "r_E and r_V are tradable factors that mimic N_E and N_V" is asserted; the answer does not say
+%    in which direction each one mimics its news term (positively or negatively), which matters for
+%    relating the signs of b to gamma in (4).
+Since $\E_t[vw_{t+1}]$ is known at time $t$,
+$\Cov_t[vw, xr_j] = \Cov_t[\widetilde{vw}_{t+1}, xr_j]$. Plugging Equation 2.11 (shifted one period
+forward) into Equation 2.8:
+\begin{align*}
+  \E_t[xr_j] + 0.5 \cdot (\Var_t[r_j] - \Var_t[r_o]) ={} & \gamma \cdot \Cov_t[r_w, xr_j]
+    + (\gamma - 1) \cdot \Cov_t[N_{\E,t+1}, xr_j] \\
+  & - \frac{(\gamma - 1)^2}{2} \cdot \Cov_t[N_{\mathbb{V},t+1}, xr_j],
+\end{align*}
+so that the implied log SDF is
+\[
+  m_{t+1} = a_t - \gamma \cdot r_{w,t+1} - (\gamma - 1) \cdot N_{\E,t+1}
+    + 0.5 \cdot (\gamma - 1)^2 \cdot N_{\mathbb{V},t+1}.
+\]
+Hence, the ICAPM prices assets with three risk factors: (1) the market ($r_w$), (2) news about
+future expected returns ($N_{\E}$), and (3) news about future volatility ($N_{\mathbb{V}}$). This
+motivates the SDF $M_t = a - b_m \cdot r_m - b_{\E} \cdot r_{\E} - b_{\mathbb{V}} \cdot r_{\mathbb{V}}$,
+where $r_m$ proxies for $r_w$, and $r_{\E}$ and $r_{\mathbb{V}}$ are tradable factors that mimic
+$N_{\E}$ and $N_{\mathbb{V}}$, respectively.
 
 \paragraph{Interpretation (4).}
 \ph{[Answer to be written by the student.]}
