@@ -2869,4 +2869,4 @@ I want to report t-statistics rather than standard errors"
 - **Substantive mathematical / economic / empirical suggestions made:** none
 - **Type of assistance:** formatting/translation (LaTeX table layout)
 - **Grouped follow-up requests:** none
-- **Git commit after:** PENDING
+- **Git commit after:** c386037cf7f3d2bdd41726c34967fd363548bef9
