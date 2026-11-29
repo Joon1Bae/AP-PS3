@@ -2840,4 +2840,4 @@ Please take a look at q2e.md file and write a code regarding how to calculate th
 - **Type of assistance:** formatting/translation (LaTeX typesetting); other (methodological
   description drafted from the spec)
 - **Grouped follow-up requests:** none
-- **Git commit after:** PENDING
+- **Git commit after:** 84f99e5dcaf0434159d6da2910e8526378102a8f
