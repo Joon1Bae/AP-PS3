@@ -1350,7 +1350,33 @@ where $r_m$ proxies for $r_w$, and $r_{\E}$ and $r_{\mathbb{V}}$ are tradable fa
 $N_{\E}$ and $N_{\mathbb{V}}$, respectively.
 
 \paragraph{Interpretation (4).}
-\ph{[Answer to be written by the student.]}
+% Student's own answer from spec/q2e.md, section "3.", transcribed by AI into LaTeX
+% (formatting/grammar only, AI_INTERACTIONS.md, Interaction 84): math set in LaTeX; the
+% parenthetical note set as its own sentence with the missing final period added; wording otherwise
+% unchanged. The student asked the AI to "adjust my writing"; per the course AI policy, only
+% grammar and formatting were changed, not the reasoning.
+% Review points for the student (left unchanged; revisions are for the student; see Interaction 84):
+%  - (Math) "b_m = gamma" is stated as an equality, but gamma is the loading of the log SDF on r_w,
+%    while b_m is the loading of the level SDF M = a - b'r under E[M] = 1. The step from one to the
+%    other is not shown, and the answer's own note says that magnitudes depend on the normalization,
+%    which conflicts with an exact equality.
+%  - (Math) From the log SDF in (3), the N_V loading vanishes at gamma = 1, so "b_V < 0" holds only
+%    for gamma != 1; it is stated unconditionally. The joint conclusion "any gamma > 1" is unaffected.
+%  - sign(b_E) = sign(gamma - 1) and b_V < 0 rely on r_E and r_V moving in the same direction as
+%    N_E and N_V; this assumption is not stated (see the review point on "mimic" in (3)).
+%  - The note gives two reasons why magnitudes are not comparable. The normalization rescales all
+%    b elements by the same factor, so on its own it does not prevent comparing ratios of b
+%    elements; the second reason (how well, and at what scale, r_E and r_V mimic N_E and N_V) is
+%    the one that does.
+%  - "All significant": the significance level is not stated (t = 3.53, 3.48, -2.48).
+The ICAPM SDF implies $b_m = \gamma > 0$, $\operatorname{sign}(b_{\E}) = \operatorname{sign}(\gamma - 1)$,
+and $b_{\mathbb{V}} < 0$. The estimates $\hat{b}_m > 0$, $\hat{b}_{\E} > 0$, and
+$\hat{b}_{\mathbb{V}} < 0$ (all significant) satisfy these restrictions jointly for any
+$\gamma > 1$, which is a reasonable level of risk aversion. Hence, the signs of the estimated
+$b$ elements are consistent with the underlying ICAPM.
+
+Note: only the signs are comparable, since the magnitudes depend on the normalization assumption
+($\E[M] = 1$ here) and on how well $r_{\E}$ and $r_{\mathbb{V}}$ mimic $N_{\E}$ and $N_{\mathbb{V}}$.
 
 % =============================================================================================
 \clearpage

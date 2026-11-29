@@ -2914,3 +2914,51 @@ And write it down in the solution file."
   transcription)
 - **Grouped follow-up requests:** none
 - **Git commit after:** 8c60390b1ef9cdf8e638e67b6d3f89904c05e012
+
+## Interaction 84 — Q2(e)(4) — 2026-11-28 21:30
+
+- **Problem set item:** Q2(e) Task 4
+- **Substantive prompt (verbatim):** "I just wrote my interpretation for Q2(e)(4), please take a look
+
+Please typeset my interpretation on task 3 of Q2e on my solution file.
+
+You don't have to copy and paste it. You can adjust my writing based on what I originally wrote down."
+- **Purpose:** Critique the student's answer relating the signs of b to gamma (spec/q2e.md,
+  section "3.", which answers Q2(e)(4)) and typeset it in tex/ps3_solution.tex.
+- **Git commit before:** 88942c87ea3f1cd697d47e3f21231e4f05d000eb
+- **Assistance provided:**
+  1. The student did not invoke /TP; the AI reminded the student and ran the /TP procedure.
+  2. Read "task 3 of Q2e" as the student's spec section "3." (the Q2(e)(4) answer), the only new
+     text in the diff. Q2(e)(3) was already typeset in Interaction 83 and was not changed.
+  3. On "You can adjust my writing": the AI told the student that the course AI policy allows only
+     grammar and formatting changes to an economic-reasoning answer, not rewriting. Changes made:
+     - math set in LaTeX, with hats on the estimated coefficients in the second sentence;
+     - the parenthetical note set as its own "Note:" sentence, with the missing final period added;
+     - wording otherwise unchanged.
+  4. Review points given to the student, also recorded as comments in the .tex rather than in the
+     text:
+     (a) Math: "b_m = gamma" is stated as an equality, but gamma is the log-SDF loading on r_w,
+         while b_m is the loading of the level SDF under E[M] = 1. The step is not shown, and the
+         answer's own note (magnitudes depend on the normalization) conflicts with an exact
+         equality.
+     (b) Math: from the log SDF in (3), the N_V loading vanishes at gamma = 1, so "b_V < 0" holds
+         only for gamma != 1. The joint conclusion for gamma > 1 is unaffected.
+     (c) The sign mapping relies on r_E and r_V moving in the same direction as N_E and N_V, which
+         is not stated.
+     (d) The normalization rescales all b elements by a common factor, so on its own it does not
+         prevent comparing ratios; the mimicking scale does.
+     (e) The significance level behind "all significant" is not stated.
+  5. Inserted the answer as the "Interpretation (4)" paragraph of Q2(e), replacing the placeholder,
+     with a comment block. Compiled with tectonic (no errors or warnings) and checked the rendered
+     page (21).
+- **Files inspected:** spec/q2e.md (and its diff), tex/ps3_solution.tex (Q2(e)), compiled PDF
+  (scratchpad), AI_INTERACTIONS.md
+- **Files directly modified by AI:** tex/ps3_solution.tex, AI_INTERACTIONS.md
+- **Errors, omissions, or ambiguities identified:** review points (a)-(e) above; the request's
+  reference to "task 3" (interpreted as the student's spec section "3." = Q2(e)(4))
+- **Substantive mathematical / economic / empirical suggestions made:** review points (a)-(e)
+  only; no alternative wording, argument, or corrected expression was provided
+- **Type of assistance:** math review; economic reasoning review; formatting/translation (LaTeX
+  transcription; grammar: punctuation)
+- **Grouped follow-up requests:** none
+- **Git commit after:** PENDING
