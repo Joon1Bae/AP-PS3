@@ -1291,22 +1291,23 @@ automatic bandwidth is 10 lags.
   \caption{Q2(e)(1)--(2): GMM estimates of $b$ in $M_t = a - b_m \cdot r_{m,t}
     - b_{\E} \cdot r_{\E,t} - b_{\mathbb{V}} \cdot r_{\mathbb{V},t}$.}
   \label{tab:q2e}
-  \begin{tabular}{l rrr rr}
+  \begin{tabular}{l rrr}
     \toprule
-    & \multicolumn{1}{c}{$\hat{b}$} & \multicolumn{1}{c}{NW s.e.} & \multicolumn{1}{c}{NW $t$}
-    & \multicolumn{1}{c}{$\sigma$} & \multicolumn{1}{c}{$\hat{b} \cdot \sigma$} \\
+    & \multicolumn{1}{c}{$b_m$ ($r_m$)} & \multicolumn{1}{c}{$b_{\E}$ ($r_{\E}$)}
+    & \multicolumn{1}{c}{$b_{\mathbb{V}}$ ($r_{\mathbb{V}}$)} \\
     \midrule
-    $b_m$ ($r_m$)                    &  $4.312$ & $1.220$ &  $3.53$ & $0.0535$ &  $0.231$ \\
-    $b_{\E}$ ($r_{\E}$)              &  $4.807$ & $1.381$ &  $3.48$ & $0.0525$ &  $0.252$ \\
-    $b_{\mathbb{V}}$ ($r_{\mathbb{V}}$) & $-3.332$ & $1.343$ & $-2.48$ & $0.0408$ & $-0.136$ \\
+    $\hat{b}$                 &  $4.312$ &  $4.807$ & $-3.332$ \\
+                              & $(3.53)$ & $(3.48)$ & $(-2.48)$ \\ \addlinespace
+    $\hat{b} \cdot \sigma$    &  $0.231$ &  $0.252$ & $-0.136$ \\ \addlinespace
+    $\sigma$                  & $0.0535$ & $0.0525$ & $0.0408$ \\
     \bottomrule
   \end{tabular}
   \par\smallskip
   \begin{minipage}{0.9\linewidth}\footnotesize
-    Monthly data, Jan 1928--Dec 2024 ($T = 1164$); returns in decimal units. $\sigma$ is the
-    sample standard deviation of the factor (with $1/T$). Newey--West standard errors and
-    t-statistics from the joint GMM system in $(a, b)$ (Bartlett kernel; Newey--West (1994)
-    automatic bandwidth of 10 lags). $\hat{a} = 1.031$.
+    Monthly data, Jan 1928--Dec 2024 ($T = 1164$); returns in decimal units. Newey--West
+    t-statistics in parentheses, from the joint GMM system in $(a, b)$ (Bartlett kernel;
+    Newey--West (1994) automatic bandwidth of 10 lags). $\sigma$ is the sample standard deviation
+    of the factor (with $1/T$). $\hat{a} = 1.031$.
   \end{minipage}
 \end{table}
 

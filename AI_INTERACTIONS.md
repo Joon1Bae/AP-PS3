@@ -2841,3 +2841,32 @@ Please take a look at q2e.md file and write a code regarding how to calculate th
   description drafted from the spec)
 - **Grouped follow-up requests:** none
 - **Git commit after:** 84f99e5dcaf0434159d6da2910e8526378102a8f
+
+## Interaction 82 — Q2(e)(1)-(2) — 2026-11-28 21:11
+
+- **Problem set item:** Q2(e) Task 1-2
+- **Substantive prompt (verbatim):** "Isn't it standard to add t-statistics or standard errors in the paranthesis below the coefficients?
+
+Could you follow the norm in my solution file as well?
+I want to report t-statistics rather than standard errors"
+- **Purpose:** Reformat the Q2(e) results table so that Newey-West t-statistics appear in
+  parentheses below the coefficients, without standard errors.
+- **Git commit before:** b60cb6a1227a61af4c8005ffa4810edf5d588688
+- **Assistance provided:**
+  1. The student did not invoke /TP; the AI reminded the student and ran the /TP procedure.
+  2. Restructured Table 2 (Q2(e)) in tex/ps3_solution.tex:
+     - columns are now b_m (r_m), b_E (r_E), b_V (r_V);
+     - rows are b-hat with the Newey-West t-statistic in parentheses below it, then b-hat times
+       sigma, then sigma;
+     - the standard-error column was removed, at the student's request;
+     - the table note now says "Newey-West t-statistics in parentheses".
+     All numbers are unchanged (from output/q2e_results.csv). This matches the layout of the
+     Q1(e) table.
+  3. Compiled with tectonic (no errors or warnings) and checked the rendered table.
+- **Files inspected:** tex/ps3_solution.tex, compiled PDF (scratchpad), AI_INTERACTIONS.md
+- **Files directly modified by AI:** tex/ps3_solution.tex, AI_INTERACTIONS.md
+- **Errors, omissions, or ambiguities identified:** none
+- **Substantive mathematical / economic / empirical suggestions made:** none
+- **Type of assistance:** formatting/translation (LaTeX table layout)
+- **Grouped follow-up requests:** none
+- **Git commit after:** PENDING
