@@ -49,3 +49,8 @@ so that the implied log SDF is
     m_{t+1} = a_t - \gamma * r_{w, t+1} - (\gamma - 1) * N_{E, t+1} + 0.5 * (\gamma - 1)^2 * N_{V, t+1}
 
 Hence, the ICAPM prices assets with three risk factors: (1) the market (r_w), (2) news about future expected returns (N_E), and (3) news about future volatility (N_V). This motivates the SDF M_t = a - b_m * r_m - b_E * r_E - b_V * r_V, where r_m proxies for r_w, and r_E and r_V are tradable factors that mimic N_E and N_V, respectively.
+
+
+# 3. Relate the signs of the estimated b elements to the value of \gamma in (2c) to (2d)
+
+The ICAPM SDF implies b_m = \gamma > 0, sign(b_E) = sign(\gamma - 1), and b_V < 0. The estimates b_m > 0, b_E > 0, and b_V < 0 (all significant) satisfy these restrictions jointly for any \gamma > 1, which is a reasonable level of risk aversion. Hence, the signs of the estimated b elements are consistent with the underlying ICAPM. (Note: only the signs are comparable, since the magnitudes depend on the normalization assumption (E[M] = 1 here) and on how well r_E and r_V mimic N_E and N_V)
