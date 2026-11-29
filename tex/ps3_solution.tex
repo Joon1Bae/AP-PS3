@@ -1246,14 +1246,69 @@ Thus, the expected return of asset $j$ is determined by its covariance with thre
 \solution
 % Data item: requires a student-written spec in spec/ before any code is written (course AI policy).
 
+% Setup, Method, and the description of the result: drafted by AI from the student's spec/q2e.md
+% and the output of src/q2e.py (other: methodological description drafted from the spec;
+% AI_INTERACTIONS.md, Interaction 81). The text reports the estimates; it does not interpret them.
+% All design choices are the student's (spec/q2e.md; decisions recorded in Interaction 79).
+% Numbers are copied from output/q2e_results.csv (re-run src/q2e.py and update if they change).
 \paragraph{Setup.}
-\ph{[To be written; data and sample from the student's spec.]}
+Monthly returns of the three factors $r_m$, $r_{\E}$, and $r_{\mathbb{V}}$ (columns \texttt{rM},
+\texttt{rE}, and \texttt{rV} of \texttt{ICAPMfactors\_2024.csv}), in decimal units. Sample: all
+months from January 1928 to December 2024 ($T = 1164$). All three factors are treated as excess
+returns, stacked as $r_t = (r_{m,t}, r_{\E,t}, r_{\mathbb{V},t})'$, and the SDF is
+$M_t = a - b' r_t$ with $b = (b_m, b_{\E}, b_{\mathbb{V}})'$.
 
 \paragraph{Method.}
-\ph{[To be written; estimation steps from the student's spec.]}
+\begin{enumerate}
+  \item Moment conditions: $\E[M \cdot r] = 0$ for the three factors, with the normalization
+        $\E[M] = 1$. Since $M$ is linear in $r$, $\E[M \cdot r] = a \cdot \E[r] - \E[rr'] \, b = 0$
+        and $a - b'\E[r] = 1$, so the just-identified GMM estimates have the closed form
+        \[
+          \hat{a} = \frac{1}{1 - \E_T[r]' \, \E_T[rr']^{-1} \, \E_T[r]}, \qquad
+          \hat{b} = \hat{a} \cdot \E_T[rr']^{-1} \, \E_T[r],
+        \]
+        where $\E_T[\cdot]$ is the time average over the full sample.
+  \item Volatility scaling: each element of $\hat{b}$ is multiplied by the sample standard
+        deviation of its factor (computed with $1/T$), e.g.\ $\hat{b}_m \cdot \sigma_m$.
+  \item Standard errors: GMM in $\theta = (a, b')'$ with the four moments
+        \[
+          g_t(\theta) = \begin{bmatrix} (a - b' r_t) \, r_t \\ (a - b' r_t) - 1 \end{bmatrix},
+          \qquad
+          \widehat{\Var}(\hat{\theta}) = \frac{1}{T} \, D^{-1} S \, (D^{-1})',
+          \qquad
+          D = \begin{bmatrix} \E_T[r] & -\E_T[rr'] \\ 1 & -\E_T[r]' \end{bmatrix},
+        \]
+        where $S$ is the Newey--West long-run covariance of $g_t$ (Bartlett kernel) with the
+        Newey--West (1994) automatic bandwidth, computed on the equally weighted sum of the four
+        moment series. The t-statistics test $b_k = 0$.
+\end{enumerate}
 
 \paragraph{Result (1)--(2).}
-\ph{[Table to be produced by src/ from the student's spec.]}
+Table~\ref{tab:q2e} reports the estimates. The estimated constant is $\hat{a} = 1.031$; the
+automatic bandwidth is 10 lags.
+\begin{table}[H]
+  \centering\small
+  \caption{Q2(e)(1)--(2): GMM estimates of $b$ in $M_t = a - b_m \cdot r_{m,t}
+    - b_{\E} \cdot r_{\E,t} - b_{\mathbb{V}} \cdot r_{\mathbb{V},t}$.}
+  \label{tab:q2e}
+  \begin{tabular}{l rrr rr}
+    \toprule
+    & \multicolumn{1}{c}{$\hat{b}$} & \multicolumn{1}{c}{NW s.e.} & \multicolumn{1}{c}{NW $t$}
+    & \multicolumn{1}{c}{$\sigma$} & \multicolumn{1}{c}{$\hat{b} \cdot \sigma$} \\
+    \midrule
+    $b_m$ ($r_m$)                    &  $4.312$ & $1.220$ &  $3.53$ & $0.0535$ &  $0.231$ \\
+    $b_{\E}$ ($r_{\E}$)              &  $4.807$ & $1.381$ &  $3.48$ & $0.0525$ &  $0.252$ \\
+    $b_{\mathbb{V}}$ ($r_{\mathbb{V}}$) & $-3.332$ & $1.343$ & $-2.48$ & $0.0408$ & $-0.136$ \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \begin{minipage}{0.9\linewidth}\footnotesize
+    Monthly data, Jan 1928--Dec 2024 ($T = 1164$); returns in decimal units. $\sigma$ is the
+    sample standard deviation of the factor (with $1/T$). Newey--West standard errors and
+    t-statistics from the joint GMM system in $(a, b)$ (Bartlett kernel; Newey--West (1994)
+    automatic bandwidth of 10 lags). $\hat{a} = 1.031$.
+  \end{minipage}
+\end{table}
 
 \paragraph{Interpretation (3).}
 \ph{[Answer to be written by the student.]}
