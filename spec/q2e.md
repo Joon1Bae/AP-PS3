@@ -36,3 +36,16 @@ Sample period: available full sample
     - Moments g_t = [(a - b'r_t) r_t (3 rows); (a - b'r_t) - 1]. Just-identified GMM in (a, b) with the sandwich formula Var = D^-1 S D^-1' / T, where S is the Newey-West long-run covariance. This accounts for the sampling error in a-hat.
 
     - Newey-West (1994) automatic bandwidth, as in Q1(e). For a vector of moments, this needs a weighting vector; the standard choice is equal weights on all moment series.
+
+
+# 2. Explain how one can justify this SDF based on (2c) to (2d)
+
+Since E_t[vw_{t+1}] is known at time t, Cov_t[vw, xr_j] = Cov_t[vw~_{t+1}, xr_j]. Plugging Equation 2.11 (shifted one period forward) into Equation 2.8:
+
+    E_t[xr_j] + 0.5 * (Var_t[r_j] - Var_t[r_o]) = \gamma * Cov_t[r_w, xr_j] + (\gamma - 1) * Cov_t[N_{E, t+1}, xr_j] - ((\gamma - 1)^2 / 2) * Cov_t[N_{V, t+1}, xr_j]
+
+so that the implied log SDF is
+
+    m_{t+1} = a_t - \gamma * r_{w, t+1} - (\gamma - 1) * N_{E, t+1} + 0.5 * (\gamma - 1)^2 * N_{V, t+1}
+
+Hence, the ICAPM prices assets with three risk factors: (1) the market (r_w), (2) news about future expected returns (N_E), and (3) news about future volatility (N_V). This motivates the SDF M_t = a - b_m * r_m - b_E * r_E - b_V * r_V, where r_m proxies for r_w, and r_E and r_V are tradable factors that mimic N_E and N_V, respectively.
