@@ -65,9 +65,8 @@ where
 - Progress log: every 500 iterations, print the iteration count, the max relative change, and the min and max of PD over the grid.
 
 
-# Plot (Task 2)
-- Plot PD(s) against S = exp(s), with PD in monthly units (price over monthly dividend; not annualized).
-
-
-# Output
-- With the solved PD, you should plot the PD(s) function against S = e^s values. For now, you don't have to list the figure 3 by CC side by side.
+# Plot and Output (Task 2)
+- Solve and store PD(s) in monthly units (price over monthly dividend), since Q4(b) and Q4(c) use it as is.
+- For the plot and any reported table only, annualize PD by dividing it by 12 (price over annual dividend), following the convention in Campbell and Cochrane (1999).
+- Plot PD(s)/12 against S = exp(s). Label the y-axis as "PD(s), price over annual dividend".
+- For now, you don't have to put Figure 3 of CC side by side.
