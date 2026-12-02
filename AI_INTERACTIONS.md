@@ -2962,3 +2962,45 @@ You don't have to copy and paste it. You can adjust my writing based on what I o
   transcription; grammar: punctuation)
 - **Grouped follow-up requests:** none
 - **Git commit after:** 3a5566a37e69cbf323e8d816e73b2379c2b36173
+
+## Interaction 85 — Q4(a) — 2026-12-01 23:04
+
+- **Problem set item:** Q4(a) Task 1-2 (with downstream reruns of Q4(b) and Q4(c))
+- **Substantive prompt (verbatim):** "I just revised my .md file for problem 4a because I compare my figure with the one in the lecture slides.
+Tthe plot looks similar, but the exact value of function differs a lot.
+
+Could you revise the current codes based on the revision I made in the .md file?"
+- **Purpose:** Implement the revised spec/q4a.md (initial guess PD(s) = 1 instead of 0) and rerun.
+- **Git commit before:** f051b80ac6dd31b6e093a4e1d4a8f2e9b03df2de
+- **Assistance provided:**
+  1. The student did not invoke /TP; the AI reminded the student and ran the /TP procedure.
+  2. The spec diff has one change: "Initial Guess" from PD(s) = 0 to PD(s) = 1.
+  3. src/q4a.py: initial guess np.zeros(K) -> np.ones(K), with the header comment updated. The
+     comment on the zero-PD guard in the relative-change rule now calls it a safeguard; the rule
+     itself is unchanged.
+  4. Reran src/q4a.py: converged after 1,183 iterations (previously 1,184). Compared with the
+     previous run (guess 0), the maximum relative difference in PD over the grid is 6.9e-08
+     (PD(S_1) = 99.115 and PD(S_max) = 461.818 in both runs). Reran src/q4b.py and src/q4c.py,
+     which read output/q4a_pd.csv. Their reported values are unchanged at the reported precision
+     (E[r_e] annual 14.10% at S_1, peak 15.86%, 1.04% at S_max; E[r - r_f] = 3.62%,
+     sigma = 15.20%, ratio 0.238).
+  5. Explained to the student that the converged PD(s) is the fixed point of the functional
+     equation and does not depend on the starting value (beyond the tolerance), so this revision
+     cannot account for the level difference from the lecture slides.
+  6. Asked, without changing anything, whether the slide figure plots the price-dividend ratio
+     with annual dividends, while this code reports price over monthly dividend (spec: "monthly
+     units ... not annualized"). That would put the levels about a factor of 12 apart; the choice
+     is left to the student.
+- **Files inspected:** spec/q4a.md (and its diff), src/q4a.py, output/q4a_pd.csv (before/after),
+  AI_INTERACTIONS.md
+- **Files directly modified by AI:** src/q4a.py, output/q4a_pd.csv, output/q4a_pd.pdf,
+  output/q4b_returns.csv, output/q4b_returns.pdf, output/q4c_moments.csv, AI_INTERACTIONS.md
+- **Errors, omissions, or ambiguities identified:**
+  1. The spec revision does not change the converged solution, so the reported level discrepancy
+     with the lecture slides remains unexplained.
+- **Substantive mathematical / economic / empirical suggestions made:** item 5 (independence of the
+  fixed point from the initial guess) and item 6 (a question about the units of the slide figure);
+  no change was made on either
+- **Type of assistance:** empirical implementation; other (numerical comparison of runs)
+- **Grouped follow-up requests:** none
+- **Git commit after:** PENDING

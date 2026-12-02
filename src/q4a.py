@@ -112,7 +112,7 @@ def style_axes(ax) -> None:
 
 
 # ------------------------------------------------------------------------------------------------
-# Function iteration (spec: initial guess PD = 0; stop when max_k |PD_new - PD_old| / |PD_old| < 0.00001)
+# Function iteration (spec: initial guess PD = 1; stop when max_k |PD_new - PD_old| / |PD_old| < 0.00001)
 # ------------------------------------------------------------------------------------------------
 TOL = 0.00001
 MAX_ITER = 20_000   # spec: stop after 20,000 iterations with a warning if not converged
@@ -122,14 +122,14 @@ PROGRESS_EVERY = 500   # print a progress line every 500 iterations
 def solve_pd() -> tuple[np.ndarray, int, float, bool]:
     """Return PD on the grid, the number of iterations, the last relative change, and whether the
     convergence criterion was met (False if MAX_ITER was reached first)."""
-    PD = np.zeros(K)
+    PD = np.ones(K)
     for it in range(1, MAX_ITER + 1):
         with np.errstate(over="ignore", invalid="ignore"):
             PD_new = expect(f * (1 + interp_pd(s_next, PD)))
         if not np.isfinite(PD_new).all():
             raise RuntimeError(f"PD(s) is no longer finite at iteration {it}: the iteration diverged")
         with np.errstate(divide="ignore", invalid="ignore"):
-            # With PD_old = 0 (the initial guess) the relative change is undefined; it is treated as
+            # Safeguard: where PD_old = 0 the relative change is undefined; it is treated as
             # infinite, i.e. not converged.
             rel = np.where(PD != 0, np.abs(PD_new - PD) / np.abs(PD), np.inf).max()
         PD = PD_new
