@@ -2296,6 +2296,25 @@ year at $S_{max}$. It lies above $r_f$ at every grid point except $S_{max}$.
   \end{tabular}
 \end{table}
 
+% Student's own comparison from spec/q4b.md, section "Comparision with CC figure in the Lecture
+% notes", transcribed by AI (formatting only: math set in LaTeX, run-in label added; wording
+% unchanged; see Interaction 93).
+% Review points for the student (left unchanged; revisions are for the student):
+%  - "E_re(s) decreases in S": in the output it is not monotone at the very low end; it rises from
+%    14.10% at S_1 = 1e-30 to its maximum of 15.86% at S = 3.3e-16 and decreases only after that
+%    (Result paragraph and Table above). On the linear S axis of the figure this region is
+%    compressed at S close to 0, so it is not visible in the plot.
+%  - "falls to about the level of r_f near S_max": at S_max, E r_e = 1.04% is below r_f = 1.59%
+%    (the only grid point where it is below r_f); "about" covers this, but the crossing is not
+%    mentioned.
+%  - "lower at low S": no magnitudes are given (unlike the Q4(a) comparison), and the CC values are
+%    read off the lecture-notes figure, which is not in this repository (not checked by AI).
+%  - The difference is reported but not discussed (whether it is expected; its relation to the
+%    higher PD level found in Q4(a)).
+\paragraph{Comparison with CC (1999), Figure 4.}
+As in Campbell and Cochrane (1999, Figure 4), $\E r_e(s)$ decreases in $S$ and falls to about the
+level of $r_f$ near $S_{max}$, although expected returns in my figure are lower at low $S$.
+
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q4c}
 \task{(1) Given the $PD(s)$ function, simulate the CC model economy. Specifically, simulate $\widetilde{\Delta c}_t$ and $\widetilde{\Delta d}_t$ (500,000 months) from their joint distribution in Equation 4.5 and then calculate for each $t$ [Footnote 11: Note that you can initiate your $s_t$ at $s_0 = \overline{s}$, which allows you to calculate all quantities below starting in $t = 1$.]
