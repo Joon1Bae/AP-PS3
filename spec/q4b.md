@@ -27,4 +27,4 @@ and the (constant) risk-free rate
 
 # Comparision with CC figure in the Lecture notes
 
-As in Campbell and Cochrane (1999, Figure 4), E_re(s) decreases in S and falls to about the level of r_f near S_max, although our expected returns are lower at low S.
+As in Campbell and Cochrane (1999, Figure 4), E_re(s) decreases in S and falls to about the level of r_f near S_max, although expected returns in my figure are lower at low S.
