@@ -1627,10 +1627,38 @@ implausible values of both risk aversion and time preference.
 %    do not vary.
 %  - Module 1 attributes pd_t variation to expected returns; the answer moves to expected excess
 %    returns without mentioning the risk-free rate component.
+% Revision (Interaction 91): second paragraph ("A larger gamma does not help ...") added by the
+% student; transcribed by AI (formatting only: math set in LaTeX and displayed; wording unchanged).
+% The first paragraph and the critique points above are unchanged.
+% Review points for the student on the added paragraph (left unchanged; revisions are for the student):
+%  - The algebra is correct: with gamma a positive constant, the mean and the standard deviation of
+%    gamma * Cov_t[Delta c, xr_e] both scale by gamma, so their ratio does not depend on gamma.
+%  - The last sentence ("cannot match both at the same time") needs a comparison that is not
+%    stated: between the model's ratio sigma(Cov_t)/E[Cov_t] and the ratio sigma(E_t[xr_e]) /
+%    E[E_t[xr_e]] in the data. The link to the first paragraph (Cov_t nearly constant) is left
+%    implicit.
+%  - The argument holds Cov_t[Delta c, xr_e] fixed as gamma changes; in the canonical CCAPM the
+%    equity return is determined in equilibrium, so its conditional covariance with Delta c could
+%    itself depend on gamma. This is not addressed.
+%  - As in the first paragraph, the 0.5 Var_t[xr_e] term of Eq. 3.7 is dropped.
 From Module 1, $pd_t$ variation mostly comes from time variation in $\E_t[xr_e]$. By Equation 3.7,
 $\E_t[xr_e] \approx \gamma \cdot \Cov_t[\Delta c, xr_e]$. Since $\gamma$ is constant and consumption
 growth is smooth and close to iid, $\Cov_t[\Delta c, xr_e]$ is nearly constant. Hence, the equity
 premium is nearly constant and cannot generate the observed $pd_t$ volatility.
+
+A larger $\gamma$ does not help. Taking the unconditional mean and standard deviation of
+Equation 3.7 over time,
+\begin{equation*}
+  \E\big[\E_t[xr_e]\big] \approx \gamma \cdot \E\big[\Cov_t[\Delta c, xr_e]\big], \qquad
+  \sigma\big(\E_t[xr_e]\big) \approx \gamma \cdot \sigma\big(\Cov_t[\Delta c, xr_e]\big),
+\end{equation*}
+so that
+\begin{equation*}
+  \frac{\sigma\big(\E_t[xr_e]\big)}{\E\big[\E_t[xr_e]\big]}
+  \approx \frac{\sigma\big(\Cov_t[\Delta c, xr_e]\big)}{\E\big[\Cov_t[\Delta c, xr_e]\big]}
+\end{equation*}
+does not depend on $\gamma$. Since $\gamma$ scales the level and the volatility of the equity
+premium proportionally, it cannot match both at the same time.
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q3c}
