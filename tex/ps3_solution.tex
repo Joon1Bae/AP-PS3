@@ -1884,6 +1884,25 @@ With $\gamma > 1/\psi$ and $\gamma > 1$, both terms raise the equity premium. Si
 reflects persistent growth shocks, its covariance with equity is large. Hence, a moderate $\gamma$
 suffices.
 
+% Student's own note from spec/q3d.md, section 2 (last paragraph), transcribed by AI (formatting
+% only: math set in LaTeX, run-in label "Case gamma = 1/psi." added, the final SDF displayed; wording
+% unchanged; see Interaction 89). Placed under Task (2) at the student's request; the statement it
+% shows is the "collapses to Eq. 3.5 iff gamma = 1/psi" claim at the end of Task (1).
+% Review points for the student (left unchanged; corrections are for the student):
+%  - The algebra is correct: with gamma = 1/psi, a^{(vc)}_t = log(delta) and the coefficient on
+%    vc_{t+1} is zero, so m_{t+1} = log(delta) - gamma * Delta c_{t+1} (Eq. 3.5).
+%  - Only the "if" direction is shown; the problem states an "iff", and the "only if" direction
+%    (gamma != 1/psi => the SDF differs from Eq. 3.5) is not argued.
+%  - The note works with a^{(vc)}_t and vc_{t+1} (Eq. 3.15), not with the LRR SDF and the
+%    equity-premium expression of this Task; what the case implies for the two extra covariance
+%    terms above is not stated.
+\step{Case $\gamma = 1/\psi$.} If $\gamma = 1/\psi$, then $(1/\psi - \gamma) = 0$, so
+$a^{(vc)}_t = \mathit{log}(\delta)$ and the $vc$ term drops out. Hence,
+\begin{equation*}
+  m_{t+1} = \mathit{log}(\delta) - \gamma \cdot \Delta c_{t+1},
+\end{equation*}
+which is Equation 3.5.
+
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q3e}
 \task[(1)]{Now, replace the representative investor from (3a) with an infinitely-lived investor under a time separable utility that incorporates an external habit ($H_t$) as in Campbell and Cochrane (1999). This investor chooses consumption and portfolio allocation to solve
