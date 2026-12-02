@@ -28,3 +28,8 @@
     - 1. E(r - r_f) = 6.52
     - 2. \sigma(r - r_f) = 20.0
     - 3. E(r - r_f) / \sigma(r - r_f) = 0.33
+
+
+# Comparision with CC
+
+The simulated equity premium, volatility, and Sharpe ratio are lower than those in Campbell and Cochrane (1999, Table 2), but the model still generates a sizable and volatile equity premium with iid consumption growth.
