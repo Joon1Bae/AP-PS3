@@ -1807,6 +1807,22 @@ where
 \end{equation*}
 is known at time $t$.
 
+% Student's own note from spec/q3d.md (last paragraph of the file), transcribed by AI (formatting
+% only: math set in LaTeX, run-in label "Case gamma = 1/psi." added, the final SDF displayed; wording
+% unchanged). First typeset under Task (2) (Interaction 89); moved here to the end of Task (1) at the
+% student's request (Interaction 90). This addresses the "Not shown" item flagged above.
+% Review points for the student (left unchanged; corrections are for the student):
+%  - The algebra is correct: with gamma = 1/psi, a^{(vc)}_t = log(delta) and the coefficient on
+%    vc_{t+1} is zero, so m_{t+1} = log(delta) - gamma * Delta c_{t+1} (Eq. 3.5).
+%  - Only the "if" direction is shown; the problem states an "iff", and the "only if" direction
+%    (gamma != 1/psi => the SDF differs from Eq. 3.5) is not argued.
+\step{Case $\gamma = 1/\psi$.} If $\gamma = 1/\psi$, then $(1/\psi - \gamma) = 0$, so
+$a^{(vc)}_t = \mathit{log}(\delta)$ and the $vc$ term drops out. Hence,
+\begin{equation*}
+  m_{t+1} = \mathit{log}(\delta) - \gamma \cdot \Delta c_{t+1},
+\end{equation*}
+which is Equation 3.5.
+
 \task[(2)]{The Long-Run Risks (LRR) model of Bansal and Yaron (2004) effectively combines Equation 3.15 with
 \begin{equation*}
   \widetilde{vc}_t =
@@ -1883,25 +1899,6 @@ on higher volatility news, so $\Cov_t[N_{\Delta c}, r_e] > 0$ and $\Cov_t[N_{\ma
 With $\gamma > 1/\psi$ and $\gamma > 1$, both terms raise the equity premium. Since $N_{\Delta c}$
 reflects persistent growth shocks, its covariance with equity is large. Hence, a moderate $\gamma$
 suffices.
-
-% Student's own note from spec/q3d.md, section 2 (last paragraph), transcribed by AI (formatting
-% only: math set in LaTeX, run-in label "Case gamma = 1/psi." added, the final SDF displayed; wording
-% unchanged; see Interaction 89). Placed under Task (2) at the student's request; the statement it
-% shows is the "collapses to Eq. 3.5 iff gamma = 1/psi" claim at the end of Task (1).
-% Review points for the student (left unchanged; corrections are for the student):
-%  - The algebra is correct: with gamma = 1/psi, a^{(vc)}_t = log(delta) and the coefficient on
-%    vc_{t+1} is zero, so m_{t+1} = log(delta) - gamma * Delta c_{t+1} (Eq. 3.5).
-%  - Only the "if" direction is shown; the problem states an "iff", and the "only if" direction
-%    (gamma != 1/psi => the SDF differs from Eq. 3.5) is not argued.
-%  - The note works with a^{(vc)}_t and vc_{t+1} (Eq. 3.15), not with the LRR SDF and the
-%    equity-premium expression of this Task; what the case implies for the two extra covariance
-%    terms above is not stated.
-\step{Case $\gamma = 1/\psi$.} If $\gamma = 1/\psi$, then $(1/\psi - \gamma) = 0$, so
-$a^{(vc)}_t = \mathit{log}(\delta)$ and the $vc$ term drops out. Hence,
-\begin{equation*}
-  m_{t+1} = \mathit{log}(\delta) - \gamma \cdot \Delta c_{t+1},
-\end{equation*}
-which is Equation 3.5.
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q3e}

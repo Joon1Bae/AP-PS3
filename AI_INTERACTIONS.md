@@ -3152,3 +3152,20 @@ Please take a look at problem 4."
 - **Type of assistance:** math review; formatting/translation (LaTeX typesetting)
 - **Grouped follow-up requests:** none
 - **Git commit after:** 63a590e7c78f2624f67061f5b3bed67da4411a05
+
+## Interaction 90 — Q3(d)(1) — 2026-12-02 17:03
+
+- **Problem set item:** Q3(d)(1)
+- **Substantive prompt (verbatim):** "No. It should be placed on the end of Task 1 of problem 3d."
+- **Purpose:** Correct the placement of the student's gamma = 1/psi note, which Interaction 89 typeset under Q3(d) Task (2): move it to the end of the Task (1) solution. The student did not invoke /TP; the procedure was run anyway, as CLAUDE.md requires.
+- **Git commit before:** d566f3c5bcbeacda208470aaa20b071306b92eb3
+- **Assistance provided:** Moved the typeset note (run-in label "Case gamma = 1/psi.", wording unchanged) and its LaTeX comment block from the end of the Q3(d) Task (2) solution to the end of the Task (1) solution (after the definition of a^{(vc)}_t, before the Task (2) statement). Updated that comment block: it records the move, notes that the note addresses the "Not shown" item flagged in the Task (1) comment (Interactions 57-59), and drops the review point that referred to Task (2) (link to the LRR SDF and equity-premium expression), which no longer applies at the new location. The Task (2) solution again ends with the student's "Intuition." paragraph. Compiled the PDF (no errors or warnings) and checked the rendered page (p. 28).
+- **Files inspected:** tex/ps3_solution.tex (Q3(d)), AI_INTERACTIONS.md
+- **Files directly modified by AI:** tex/ps3_solution.tex, AI_INTERACTIONS.md
+- **Errors, omissions, or ambiguities identified:**
+  1. Remaining review point (unchanged from Interaction 89): only the "if" direction of the "iff gamma = 1/psi" statement is shown; the "only if" direction is not argued.
+  2. In spec/q3d.md the note still sits under section 2 (Task 2); the solution file now places it under Task (1). The spec was not edited by AI.
+- **Substantive mathematical / economic / empirical suggestions made:** none
+- **Type of assistance:** formatting/translation (LaTeX placement)
+- **Grouped follow-up requests:** none
+- **Git commit after:** PENDING
