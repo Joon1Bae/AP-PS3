@@ -3004,3 +3004,36 @@ Could you revise the current codes based on the revision I made in the .md file?
 - **Type of assistance:** empirical implementation; other (numerical comparison of runs)
 - **Grouped follow-up requests:** none
 - **Git commit after:** d69922f835ea9bd245576c10accd2d8c4517cd0d
+
+## Interaction 86 — Q4(a) — 2026-12-01 23:08
+
+- **Problem set item:** Q4(a) Task 2 (with downstream reruns of Q4(b) and Q4(c))
+- **Substantive prompt (verbatim):** "I updated spec/q4a.md to use annual dividend units, please rerun"
+- **Purpose:** Implement the revised "Plot and Output (Task 2)" section of spec/q4a.md: PD solved and
+  stored in monthly units, but plotted and reported as PD(s)/12 (price over annual dividend).
+- **Git commit before:** 2060be4ddec8cab013cc70da6d95c104ca86be41
+- **Assistance provided:**
+  1. The student did not invoke /TP; the AI reminded the student and ran the /TP procedure.
+  2. src/q4a.py:
+     - the plot now shows PD/12 against S, with the y-axis label from the spec ("PD(s), price over
+       annual dividend");
+     - output/q4a_pd.csv gains a column PD_annual = PD/12 for reported tables (programming
+       choice), while the PD column stays in monthly units, as the spec requires;
+     - the docstring and comments were updated.
+     The solver is unchanged.
+  3. Reran src/q4a.py (converged after 1,183 iterations; PD/12 ranges from 8.26 at S = 1e-30 to
+     38.48 at S_max; e.g. 23.17 at S = 0.0246 and 28.34 at S = 0.0481). Reran src/q4b.py and
+     src/q4c.py, which read the monthly PD column; their numbers are unchanged (only file metadata
+     of the PDF changed).
+  4. Checked the rendered plot.
+  5. The typeset Q4(a) and Q4(b) answers in tex/ps3_solution.tex were not changed (not requested)
+     and still describe the earlier specification.
+- **Files inspected:** spec/q4a.md (and its diff), src/q4a.py, output/q4a_pd.csv, output/q4a_pd.png,
+  AI_INTERACTIONS.md
+- **Files directly modified by AI:** src/q4a.py, output/q4a_pd.csv, output/q4a_pd.pdf,
+  output/q4a_pd.png, output/q4b_returns.pdf, AI_INTERACTIONS.md
+- **Errors, omissions, or ambiguities identified:** none
+- **Substantive mathematical / economic / empirical suggestions made:** none
+- **Type of assistance:** empirical implementation
+- **Grouped follow-up requests:** none
+- **Git commit after:** PENDING
