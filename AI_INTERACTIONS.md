@@ -3133,4 +3133,4 @@ Please take a look at problem 4."
 - **Type of assistance:** formatting/translation (LaTeX typesetting); other (methodological
   description drafted from the spec)
 - **Grouped follow-up requests:** none
-- **Git commit after:** PENDING
+- **Git commit after:** 4220e382f159004e1dfd0381517c3a7220b4f455
