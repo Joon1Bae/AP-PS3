@@ -3037,3 +3037,52 @@ Could you revise the current codes based on the revision I made in the .md file?
 - **Type of assistance:** empirical implementation
 - **Grouped follow-up requests:** none
 - **Git commit after:** 8aa1f00d23ccebe6594e6cdf60e2bb1ccaf473ad
+
+## Interaction 87 — Q4 — 2026-12-01 23:16
+
+- **Problem set item:** Q4(a)-(c)
+- **Substantive prompt (verbatim):** "Is everything renewed based on the revision I made before?
+Please take a look at problem 4."
+- **Purpose:** Check whether the code, outputs, and typeset answers for Problem 4 reflect the
+  student's latest specifications.
+- **Git commit before:** bb60be7bc118cd9c993b38dcb6d261d8f014f012
+- **Assistance provided:**
+  1. The student did not invoke /TP; the AI reminded the student and ran the /TP procedure.
+  2. Compared the commit history of spec/q4a.md, spec/q4b.md, spec/q4c.md with that of src/q4a.py,
+     src/q4b.py, src/q4c.py and their outputs. Every spec revision has a later code change and
+     rerun (last: Interactions 85 and 86).
+  3. Reproducibility check: ran src/q4a.py, src/q4b.py, src/q4c.py from a clean copy of the
+     committed src/ and data/ (scratchpad). output/q4a_pd.csv, output/q4b_returns.csv and
+     output/q4c_moments.csv are byte-identical to the committed files.
+  4. Checked the typeset answers in tex/ps3_solution.tex against the current specs and outputs.
+     - Q4(a) is out of date. Its text still describes:
+       - the 100-point grid in S;
+       - Monte Carlo draws (N = 20,000, seed 0, moment matching);
+       - an initial guess of 0;
+       - linear interpolation in S;
+       - convergence after 2,931 iterations;
+       - PD in monthly units, with table values 551.4-746.5;
+       - a figure caption that says "price over monthly dividend ... 100 grid points".
+       The current specification and results instead have a 500-point grid in s from log(1e-30),
+       Gauss-Hermite quadrature with 20 x 20 nodes, an initial guess of 1, interpolation in s,
+       the 20,000-iteration cap, convergence after 1,183 iterations, and a plot of PD/12 (price
+       over annual dividend, 8.26-38.48). Because the figure is included from output/, the
+       compiled PDF shows the new figure under the old caption.
+     - Q4(b) is out of date. Its Setup and Method still describe the 100-point S grid, Monte Carlo
+       draws and the sample average, and its Result and Table 3 still give the old values (4.39%
+       at S_1, peak 5.49% at S = 0.0225, the S >= 0.090 crossing). The current values are 14.10% at
+       S_1, a peak of 15.86% at S = 3.3e-16, 1.04% at S_max, and a crossing between S = 0.082 and
+       S_max. The included figure is the new one.
+     - Q4(c) is current. Its numbers (3.62, 15.20, 0.238) match output/q4c_moments.csv, and its
+       text refers to the Q4(a) grid and to interpolation in s.
+  5. No files other than AI_INTERACTIONS.md were changed. Updating the Q4(a)-(b) write-ups was
+     offered for a separate /TP request.
+- **Files inspected:** spec/q4a.md, spec/q4b.md, spec/q4c.md, src/q4a.py, src/q4b.py, src/q4c.py,
+  output/q4a_pd.csv, output/q4b_returns.csv, output/q4c_moments.csv, tex/ps3_solution.tex (Q4),
+  git history, AI_INTERACTIONS.md
+- **Files directly modified by AI:** AI_INTERACTIONS.md
+- **Errors, omissions, or ambiguities identified:** item 4 (Q4(a) and Q4(b) write-ups out of date)
+- **Substantive mathematical / economic / empirical suggestions made:** none
+- **Type of assistance:** other (consistency and reproducibility check)
+- **Grouped follow-up requests:** none
+- **Git commit after:** PENDING
