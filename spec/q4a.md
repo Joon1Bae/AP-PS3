@@ -70,3 +70,8 @@ where
 - For the plot and any reported table only, annualize PD by dividing it by 12 (price over annual dividend), following the convention in Campbell and Cochrane (1999).
 - Plot PD(s)/12 against S = exp(s). Label the y-axis as "PD(s), price over annual dividend".
 - For now, you don't have to put Figure 3 of CC side by side.
+
+
+# Comparision with CC figure in the Lecture notes
+
+As in Campbell and Cochrane (1999, Figure 3), PD(s) increases in S, but level in my output is higher (about 38 vs. 25 at S_max in annual units).
