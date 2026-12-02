@@ -1,4 +1,4 @@
 statistic,value
-E[r - r_f] (% per year),3.619613555620907
-sigma[r - r_f] (% per year),15.198038597984919
-E[r - r_f] / sigma[r - r_f],0.2381632032505053
+E[r - r_f] (% per year),3.619613419348358
+sigma[r - r_f] (% per year),15.198039225924683
+E[r - r_f] / sigma[r - r_f],0.23816318444382306

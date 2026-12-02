@@ -39,7 +39,7 @@ where
 - Extrapolation outside the grid: flat, i.e., PD(s') = PD(s_1) if s' < s_1 and PD(s') = PD(s_max) if s' > s_max
 
 # Initial Guess
-- PD(s) = 0 for all grid points.
+- PD(s) = 1 for all grid points.
 
 # Expectation (Quadrature)
 - Use quadrature with n = 20 nodes per dimension (n x n = 400 scenarios in total).
@@ -65,9 +65,13 @@ where
 - Progress log: every 500 iterations, print the iteration count, the max relative change, and the min and max of PD over the grid.
 
 
-# Plot (Task 2)
-- Plot PD(s) against S = exp(s), with PD in monthly units (price over monthly dividend; not annualized).
+# Plot and Output (Task 2)
+- Solve and store PD(s) in monthly units (price over monthly dividend), since Q4(b) and Q4(c) use it as is.
+- For the plot and any reported table only, annualize PD by dividing it by 12 (price over annual dividend), following the convention in Campbell and Cochrane (1999).
+- Plot PD(s)/12 against S = exp(s). Label the y-axis as "PD(s), price over annual dividend".
+- For now, you don't have to put Figure 3 of CC side by side.
 
 
-# Output
-- With the solved PD, you should plot the PD(s) function against S = e^s values. For now, you don't have to list the figure 3 by CC side by side.
+# Comparision with CC figure in the Lecture notes
+
+As in Campbell and Cochrane (1999, Figure 3), PD(s) increases in S, but level in my output is higher (about 38 vs. 25 at S_max in annual units).

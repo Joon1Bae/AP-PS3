@@ -23,3 +23,8 @@ and the (constant) risk-free rate
 - Space for interpolation / extrapolation: s
 - Interpolation between grid points: linear
 - Extrapolation outside the grid: flat, i.e., PD(s') = PD(s_1) if s' < s_1 and PD(s') = PD(s_max) if s' > s_max
+
+
+# Comparision with CC figure in the Lecture notes
+
+As in Campbell and Cochrane (1999, Figure 4), E_re(s) decreases in S and falls to about the level of r_f near S_max, although expected returns in my figure are lower at low S.

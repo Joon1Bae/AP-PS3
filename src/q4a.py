@@ -7,8 +7,9 @@ the Task (2) plot). Run from the repository root:
     uv run python src/q4a.py
 
 Outputs:
-    output/q4a_pd.csv   grid points k, S, s, lambda(s) and the converged PD(s) (UTF-8)
-    output/q4a_pd.pdf   Task (2): PD(s) against S = exp(s), PD in monthly units
+    output/q4a_pd.csv   grid points k, S, s, lambda(s), the converged PD(s) in monthly units (price over
+                        monthly dividend; used by src/q4b.py and src/q4c.py) and PD_annual = PD / 12 (UTF-8)
+    output/q4a_pd.pdf   Task (2): PD(s) / 12 (price over annual dividend) against S = exp(s)
 """
 
 from pathlib import Path
@@ -112,7 +113,7 @@ def style_axes(ax) -> None:
 
 
 # ------------------------------------------------------------------------------------------------
-# Function iteration (spec: initial guess PD = 0; stop when max_k |PD_new - PD_old| / |PD_old| < 0.00001)
+# Function iteration (spec: initial guess PD = 1; stop when max_k |PD_new - PD_old| / |PD_old| < 0.00001)
 # ------------------------------------------------------------------------------------------------
 TOL = 0.00001
 MAX_ITER = 20_000   # spec: stop after 20,000 iterations with a warning if not converged
@@ -122,14 +123,14 @@ PROGRESS_EVERY = 500   # print a progress line every 500 iterations
 def solve_pd() -> tuple[np.ndarray, int, float, bool]:
     """Return PD on the grid, the number of iterations, the last relative change, and whether the
     convergence criterion was met (False if MAX_ITER was reached first)."""
-    PD = np.zeros(K)
+    PD = np.ones(K)
     for it in range(1, MAX_ITER + 1):
         with np.errstate(over="ignore", invalid="ignore"):
             PD_new = expect(f * (1 + interp_pd(s_next, PD)))
         if not np.isfinite(PD_new).all():
             raise RuntimeError(f"PD(s) is no longer finite at iteration {it}: the iteration diverged")
         with np.errstate(divide="ignore", invalid="ignore"):
-            # With PD_old = 0 (the initial guess) the relative change is undefined; it is treated as
+            # Safeguard: where PD_old = 0 the relative change is undefined; it is treated as
             # infinite, i.e. not converged.
             rel = np.where(PD != 0, np.abs(PD_new - PD) / np.abs(PD), np.inf).max()
         PD = PD_new
@@ -151,14 +152,15 @@ if __name__ == "__main__":
 
     OUT.mkdir(exist_ok=True)
     res = pd.DataFrame({"k": np.arange(1, K + 1), "S": S_grid, "s": s_grid, "lambda": lam_grid, "PD": PD,
-                        "converged": converged})
+                        "PD_annual": PD / 12, "converged": converged})
     res.to_csv(OUT / "q4a_pd.csv", index=False, encoding="utf-8")
 
-    # Task (2) plot (spec: "Plot"): PD(s) against S = exp(s), monthly units (not annualized)
+    # Task (2) plot (spec: "Plot and Output"): PD is solved and stored in monthly units; for the plot and
+    # reported tables it is annualized as PD(s) / 12 (price over annual dividend), against S = exp(s)
     fig, ax = plt.subplots(figsize=(6.0, 3.6))
-    ax.plot(S_grid, PD, color="#2a78d6", linewidth=1.5)
+    ax.plot(S_grid, PD / 12, color="#2a78d6", linewidth=1.5)
     ax.set_xlabel(r"Surplus consumption ratio $S = e^{s}$")
-    ax.set_ylabel(r"$PD(s)$ (price / monthly dividend)")
+    ax.set_ylabel(r"$PD(s)$, price over annual dividend")
     style_axes(ax)
     if not converged:
         ax.set_title(f"NOT CONVERGED after {it} iterations", color="#b42318", fontsize=10)

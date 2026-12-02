@@ -43,3 +43,13 @@ In the data, the equity premium (left-hand side of Equation 3.7) is large, while
 # 4. Finally, also use Equation 3.7 to explain why the canonical CCAPM cannot produce the level of equity premium volatility that is needed to explain the “Excess Volatility Puzzle” we learned about in Module 1
 
 From Module 1, pd_t variation mostly comes from time variation in E_t[xr_e]. By Equation 3.7, E_t[xr_e] ≈ \gamma * Cov_t[\Delta c, xr_e]. Since \gamma is constant and consumption growth is smooth and close to iid, Cov_t[\Delta c, xr_e] is nearly constant. Hence, the equity premium is nearly constant and cannot generate the observed pd_t volatility.
+
+A larger \gamma does not help. Taking the unconditional mean and standard deviation of Equation 3.7 over time,
+
+    E[E_t[xr_e]] ≈ \gamma * E[Cov_t[\Delta c, xr_e]],    \sigma(E_t[xr_e]) ≈ \gamma * \sigma(Cov_t[\Delta c, xr_e])
+
+so that
+
+    \sigma(E_t[xr_e]) / E[E_t[xr_e]] ≈ \sigma(Cov_t[\Delta c, xr_e]) / E[Cov_t[\Delta c, xr_e]]
+
+does not depend on \gamma. Since \gamma scales the level and the volatility of the equity premium proportionally, it cannot match both at the same time.

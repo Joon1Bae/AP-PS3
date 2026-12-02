@@ -1291,30 +1291,92 @@ automatic bandwidth is 10 lags.
   \caption{Q2(e)(1)--(2): GMM estimates of $b$ in $M_t = a - b_m \cdot r_{m,t}
     - b_{\E} \cdot r_{\E,t} - b_{\mathbb{V}} \cdot r_{\mathbb{V},t}$.}
   \label{tab:q2e}
-  \begin{tabular}{l rrr rr}
+  \begin{tabular}{l rrr}
     \toprule
-    & \multicolumn{1}{c}{$\hat{b}$} & \multicolumn{1}{c}{NW s.e.} & \multicolumn{1}{c}{NW $t$}
-    & \multicolumn{1}{c}{$\sigma$} & \multicolumn{1}{c}{$\hat{b} \cdot \sigma$} \\
+    & \multicolumn{1}{c}{$b_m$ ($r_m$)} & \multicolumn{1}{c}{$b_{\E}$ ($r_{\E}$)}
+    & \multicolumn{1}{c}{$b_{\mathbb{V}}$ ($r_{\mathbb{V}}$)} \\
     \midrule
-    $b_m$ ($r_m$)                    &  $4.312$ & $1.220$ &  $3.53$ & $0.0535$ &  $0.231$ \\
-    $b_{\E}$ ($r_{\E}$)              &  $4.807$ & $1.381$ &  $3.48$ & $0.0525$ &  $0.252$ \\
-    $b_{\mathbb{V}}$ ($r_{\mathbb{V}}$) & $-3.332$ & $1.343$ & $-2.48$ & $0.0408$ & $-0.136$ \\
+    $\hat{b}$                 &  $4.312$ &  $4.807$ & $-3.332$ \\
+                              & $(3.53)$ & $(3.48)$ & $(-2.48)$ \\ \addlinespace
+    $\hat{b} \cdot \sigma$    &  $0.231$ &  $0.252$ & $-0.136$ \\ \addlinespace
+    $\sigma$                  & $0.0535$ & $0.0525$ & $0.0408$ \\
     \bottomrule
   \end{tabular}
   \par\smallskip
   \begin{minipage}{0.9\linewidth}\footnotesize
-    Monthly data, Jan 1928--Dec 2024 ($T = 1164$); returns in decimal units. $\sigma$ is the
-    sample standard deviation of the factor (with $1/T$). Newey--West standard errors and
-    t-statistics from the joint GMM system in $(a, b)$ (Bartlett kernel; Newey--West (1994)
-    automatic bandwidth of 10 lags). $\hat{a} = 1.031$.
+    Monthly data, Jan 1928--Dec 2024 ($T = 1164$); returns in decimal units. Newey--West
+    t-statistics in parentheses, from the joint GMM system in $(a, b)$ (Bartlett kernel;
+    Newey--West (1994) automatic bandwidth of 10 lags). $\sigma$ is the sample standard deviation
+    of the factor (with $1/T$). $\hat{a} = 1.031$.
   \end{minipage}
 \end{table}
 
 \paragraph{Interpretation (3).}
-\ph{[Answer to be written by the student.]}
+% Student's own answer from spec/q2e.md, section "2.", transcribed by AI into LaTeX without changing
+% the wording (formatting/translation only: math set in LaTeX with the notation of Q2(c)-(d);
+% AI_INTERACTIONS.md, Interaction 83).
+% Review points for the student (left unchanged; revisions are for the student; see Interaction 83):
+%  - (Math) The covariance equation is correct and matches Q2(d)(3).
+%  - (Math) The log SDF step: Eq. 2.11 gives only the innovation of vw_{t+1}, not vw_{t+1} itself,
+%    while the SDF implied by Eq. 2.8 contains vw_{t+1}. The step replaces vw_{t+1} with its
+%    innovation without saying where the part known at time t goes, and the constant keeps the
+%    name a_t, which has a specific meaning in Eqs. 2.4 and 2.9. The text also says "so that"
+%    without showing how the SDF follows from the covariance equation.
+%  - The ICAPM delivers a log SDF that is linear in the factors, whereas the estimated SDF
+%    M_t = a - b'r_t is linear in levels; the answer does not say how one gets from the first to the
+%    second.
+%  - The ICAPM SDF has a time-varying a_t and conditional moments; the estimated SDF has constant
+%    a and b and uses unconditional moments. This gap is not discussed.
+%  - "r_E and r_V are tradable factors that mimic N_E and N_V" is asserted; the answer does not say
+%    in which direction each one mimics its news term (positively or negatively), which matters for
+%    relating the signs of b to gamma in (4).
+Since $\E_t[vw_{t+1}]$ is known at time $t$,
+$\Cov_t[vw, xr_j] = \Cov_t[\widetilde{vw}_{t+1}, xr_j]$. Plugging Equation 2.11 (shifted one period
+forward) into Equation 2.8:
+\begin{align*}
+  \E_t[xr_j] + 0.5 \cdot (\Var_t[r_j] - \Var_t[r_o]) ={} & \gamma \cdot \Cov_t[r_w, xr_j]
+    + (\gamma - 1) \cdot \Cov_t[N_{\E,t+1}, xr_j] \\
+  & - \frac{(\gamma - 1)^2}{2} \cdot \Cov_t[N_{\mathbb{V},t+1}, xr_j],
+\end{align*}
+so that the implied log SDF is
+\[
+  m_{t+1} = a_t - \gamma \cdot r_{w,t+1} - (\gamma - 1) \cdot N_{\E,t+1}
+    + 0.5 \cdot (\gamma - 1)^2 \cdot N_{\mathbb{V},t+1}.
+\]
+Hence, the ICAPM prices assets with three risk factors: (1) the market ($r_w$), (2) news about
+future expected returns ($N_{\E}$), and (3) news about future volatility ($N_{\mathbb{V}}$). This
+motivates the SDF $M_t = a - b_m \cdot r_m - b_{\E} \cdot r_{\E} - b_{\mathbb{V}} \cdot r_{\mathbb{V}}$,
+where $r_m$ proxies for $r_w$, and $r_{\E}$ and $r_{\mathbb{V}}$ are tradable factors that mimic
+$N_{\E}$ and $N_{\mathbb{V}}$, respectively.
 
 \paragraph{Interpretation (4).}
-\ph{[Answer to be written by the student.]}
+% Student's own answer from spec/q2e.md, section "3.", transcribed by AI into LaTeX
+% (formatting/grammar only, AI_INTERACTIONS.md, Interaction 84): math set in LaTeX; the
+% parenthetical note set as its own sentence with the missing final period added; wording otherwise
+% unchanged. The student asked the AI to "adjust my writing"; per the course AI policy, only
+% grammar and formatting were changed, not the reasoning.
+% Review points for the student (left unchanged; revisions are for the student; see Interaction 84):
+%  - (Math) "b_m = gamma" is stated as an equality, but gamma is the loading of the log SDF on r_w,
+%    while b_m is the loading of the level SDF M = a - b'r under E[M] = 1. The step from one to the
+%    other is not shown, and the answer's own note says that magnitudes depend on the normalization,
+%    which conflicts with an exact equality.
+%  - (Math) From the log SDF in (3), the N_V loading vanishes at gamma = 1, so "b_V < 0" holds only
+%    for gamma != 1; it is stated unconditionally. The joint conclusion "any gamma > 1" is unaffected.
+%  - sign(b_E) = sign(gamma - 1) and b_V < 0 rely on r_E and r_V moving in the same direction as
+%    N_E and N_V; this assumption is not stated (see the review point on "mimic" in (3)).
+%  - The note gives two reasons why magnitudes are not comparable. The normalization rescales all
+%    b elements by the same factor, so on its own it does not prevent comparing ratios of b
+%    elements; the second reason (how well, and at what scale, r_E and r_V mimic N_E and N_V) is
+%    the one that does.
+%  - "All significant": the significance level is not stated (t = 3.53, 3.48, -2.48).
+The ICAPM SDF implies $b_m = \gamma > 0$, $\operatorname{sign}(b_{\E}) = \operatorname{sign}(\gamma - 1)$,
+and $b_{\mathbb{V}} < 0$. The estimates $\hat{b}_m > 0$, $\hat{b}_{\E} > 0$, and
+$\hat{b}_{\mathbb{V}} < 0$ (all significant) satisfy these restrictions jointly for any
+$\gamma > 1$, which is a reasonable level of risk aversion. Hence, the signs of the estimated
+$b$ elements are consistent with the underlying ICAPM.
+
+Note: only the signs are comparable, since the magnitudes depend on the normalization assumption
+($\E[M] = 1$ here) and on how well $r_{\E}$ and $r_{\mathbb{V}}$ mimic $N_{\E}$ and $N_{\mathbb{V}}$.
 
 % =============================================================================================
 \clearpage
@@ -1565,10 +1627,38 @@ implausible values of both risk aversion and time preference.
 %    do not vary.
 %  - Module 1 attributes pd_t variation to expected returns; the answer moves to expected excess
 %    returns without mentioning the risk-free rate component.
+% Revision (Interaction 91): second paragraph ("A larger gamma does not help ...") added by the
+% student; transcribed by AI (formatting only: math set in LaTeX and displayed; wording unchanged).
+% The first paragraph and the critique points above are unchanged.
+% Review points for the student on the added paragraph (left unchanged; revisions are for the student):
+%  - The algebra is correct: with gamma a positive constant, the mean and the standard deviation of
+%    gamma * Cov_t[Delta c, xr_e] both scale by gamma, so their ratio does not depend on gamma.
+%  - The last sentence ("cannot match both at the same time") needs a comparison that is not
+%    stated: between the model's ratio sigma(Cov_t)/E[Cov_t] and the ratio sigma(E_t[xr_e]) /
+%    E[E_t[xr_e]] in the data. The link to the first paragraph (Cov_t nearly constant) is left
+%    implicit.
+%  - The argument holds Cov_t[Delta c, xr_e] fixed as gamma changes; in the canonical CCAPM the
+%    equity return is determined in equilibrium, so its conditional covariance with Delta c could
+%    itself depend on gamma. This is not addressed.
+%  - As in the first paragraph, the 0.5 Var_t[xr_e] term of Eq. 3.7 is dropped.
 From Module 1, $pd_t$ variation mostly comes from time variation in $\E_t[xr_e]$. By Equation 3.7,
 $\E_t[xr_e] \approx \gamma \cdot \Cov_t[\Delta c, xr_e]$. Since $\gamma$ is constant and consumption
 growth is smooth and close to iid, $\Cov_t[\Delta c, xr_e]$ is nearly constant. Hence, the equity
 premium is nearly constant and cannot generate the observed $pd_t$ volatility.
+
+A larger $\gamma$ does not help. Taking the unconditional mean and standard deviation of
+Equation 3.7 over time,
+\begin{equation*}
+  \E\big[\E_t[xr_e]\big] \approx \gamma \cdot \E\big[\Cov_t[\Delta c, xr_e]\big], \qquad
+  \sigma\big(\E_t[xr_e]\big) \approx \gamma \cdot \sigma\big(\Cov_t[\Delta c, xr_e]\big),
+\end{equation*}
+so that
+\begin{equation*}
+  \frac{\sigma\big(\E_t[xr_e]\big)}{\E\big[\E_t[xr_e]\big]}
+  \approx \frac{\sigma\big(\Cov_t[\Delta c, xr_e]\big)}{\E\big[\Cov_t[\Delta c, xr_e]\big]}
+\end{equation*}
+does not depend on $\gamma$. Since $\gamma$ scales the level and the volatility of the equity
+premium proportionally, it cannot match both at the same time.
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q3c}
@@ -1744,6 +1834,22 @@ where
     \left( c_t - \frac{\mathit{log}(\E_t[V_{t+1}^{1-\gamma}])}{1-\gamma} \right)
 \end{equation*}
 is known at time $t$.
+
+% Student's own note from spec/q3d.md (last paragraph of the file), transcribed by AI (formatting
+% only: math set in LaTeX, run-in label "Case gamma = 1/psi." added, the final SDF displayed; wording
+% unchanged). First typeset under Task (2) (Interaction 89); moved here to the end of Task (1) at the
+% student's request (Interaction 90). This addresses the "Not shown" item flagged above.
+% Review points for the student (left unchanged; corrections are for the student):
+%  - The algebra is correct: with gamma = 1/psi, a^{(vc)}_t = log(delta) and the coefficient on
+%    vc_{t+1} is zero, so m_{t+1} = log(delta) - gamma * Delta c_{t+1} (Eq. 3.5).
+%  - Only the "if" direction is shown; the problem states an "iff", and the "only if" direction
+%    (gamma != 1/psi => the SDF differs from Eq. 3.5) is not argued.
+\step{Case $\gamma = 1/\psi$.} If $\gamma = 1/\psi$, then $(1/\psi - \gamma) = 0$, so
+$a^{(vc)}_t = \mathit{log}(\delta)$ and the $vc$ term drops out. Hence,
+\begin{equation*}
+  m_{t+1} = \mathit{log}(\delta) - \gamma \cdot \Delta c_{t+1},
+\end{equation*}
+which is Equation 3.5.
 
 \task[(2)]{The Long-Run Risks (LRR) model of Bansal and Yaron (2004) effectively combines Equation 3.15 with
 \begin{equation*}
@@ -2012,73 +2118,98 @@ where
 
 \solution
 
-% Setup and Method: methodological description drafted by AI from the student's spec/q4a.md
-% (other: methodological description drafted from the spec; AI_INTERACTIONS.md, Interaction 69).
-% All numerical design choices are the student's (spec/q4a.md). Results generated by src/q4a.py
-% (output/q4a_pd.csv, output/q4a_pd.pdf); the table values below are copied from
-% output/q4a_pd.csv (re-run the script and update them if the results change).
-% Notes for the student (from the diagnostics in Interactions 66-68; not stated in the text):
-%  - With the same specification, seed 1 gives PD values 20-27% lower than seed 0 (seed 2: within
-%    about 2%); the level of PD depends on the draws.
-%  - A tighter tolerance (1e-8) gives PD about 0.5% higher than the tolerance 1e-5 used here.
+% Setup, Method, and the description of the result: drafted by AI from the student's spec/q4a.md
+% and the output of src/q4a.py (other: methodological description drafted from the spec;
+% AI_INTERACTIONS.md, Interaction 88; replaces the version of Interaction 69, which described an
+% earlier specification). All numerical design choices are the student's (spec/q4a.md). Numbers
+% are copied from output/q4a_pd.csv (re-run src/q4a.py and update them if the results change).
+% Notes for the student (not stated in the text):
+%  - The grid is equally spaced in s, so it is dense near S = 0 and sparse near S_max: 17 of the
+%    500 points have S > 0.01.
+%  - A previous run that started from PD = 0 converged to the same PD(s) (maximum relative
+%    difference 6.9e-08; Interaction 85).
 \paragraph{Setup.}
-Monthly calibration of Campbell and Cochrane (1999) as given above. $PD$ is measured in
-monthly units (price over monthly dividend; not annualized). Grid: 100 points equally spaced
-in $S$, excluding $S = 0$,
+Monthly calibration of Campbell and Cochrane (1999) as given above. Grid: 500 points equally
+spaced in $s = \mathit{log}(S)$,
 \[
-  S_k = k \cdot S_{max}/100, \quad k = 1, \dots, 100, \qquad s_k = \mathit{log}(S_k),
+  s_k = s_{low} + (k-1) \cdot \frac{s_{max} - s_{low}}{499}, \quad k = 1, \dots, 500,
+  \qquad s_{low} = \mathit{log}(10^{-30}),
 \]
-with $S_{max} = e^{s_{max}} = 0.0938$ from Equation 4.4.
+with $s_{max}$ from Equation 4.4 ($S_{max} = e^{s_{max}} = 0.0938$) and $S_k = e^{s_k}$. $PD(s)$ is
+solved in monthly units (price over monthly dividend), as Q4(b) and Q4(c) use it; for the figure
+and the table it is annualized as $PD(s)/12$ (price over annual dividend), following Campbell and
+Cochrane (1999).
 
 \paragraph{Method.}
 \begin{enumerate}
-  \item Draws: $N = 20{,}000$ draws $(\widetilde{\Delta c}_n, \widetilde{\Delta d}_n)$ from
-        $\mathcal{N}(\mathbf{0}, \Omega)$ (Equation 4.5; random seed 0), transformed by moment
-        matching so that their sample mean is exactly $\mathbf{0}$ and their sample covariance is
-        exactly $\Omega$. The same transformed draws are used in every iteration.
-  \item Initial guess: $PD^{(0)}(s_k) = 0$ for all $k$.
-  \item Update: for each grid point, the expectation in Equation 4.1 is the sample average over
-        the draws,
+  \item Expectation by Gauss--Hermite quadrature: $n = 20$ nodes per dimension, $(z_i, w_i)$ from
+        \texttt{numpy.polynomial.hermite\_e.hermegauss(20)}, with the weights divided by
+        $\sqrt{2\pi}$ so that they sum to one. The $n \times n = 400$ shock pairs are
+        $(\widetilde{\Delta c}_{ij}, \widetilde{\Delta d}_{ij})' = L \, (z_i, z_j)'$, where
+        $\Omega = LL'$ (Cholesky factor of the covariance matrix in Equation 4.5), and
+        $\E[h(\widetilde{\Delta c}, \widetilde{\Delta d})] = \sum_{i}\sum_{j} w_i w_j \cdot
+        h(\widetilde{\Delta c}_{ij}, \widetilde{\Delta d}_{ij})$.
+  \item Initial guess: $PD^{(0)}(s_k) = 1$ for all $k$.
+  \item Update: for each grid point,
         \[
-          PD^{(j+1)}(s_k) = \frac{1}{N} \sum_{n=1}^{N}
-            f(s_k, \widetilde{\Delta c}_n, \widetilde{\Delta d}_n) \cdot
+          PD^{(j+1)}(s_k) = \sum_{i=1}^{20} \sum_{l=1}^{20} w_i w_l \cdot
+            f(s_k, \widetilde{\Delta c}_{il}, \widetilde{\Delta d}_{il}) \cdot
             \Big( 1 + PD^{(j)}\big( (1-\phi) \cdot \overline{s} + \phi \cdot s_k
-            + \lambda(s_k) \cdot \widetilde{\Delta c}_n \big) \Big),
+            + \lambda(s_k) \cdot \widetilde{\Delta c}_{il} \big) \Big),
         \]
         with $f$ and $\lambda$ from Equations 4.2--4.3.
-  \item Off-grid values: $PD^{(j)}$ is interpolated linearly in $S$ between grid points, and
-        held flat outside the grid ($PD(S') = PD(S_1)$ for $S' < S_1$ and
-        $PD(S') = PD(S_{max})$ for $S' > S_{max}$).
+  \item Off-grid values: $PD^{(j)}$ is interpolated linearly in $s$ between grid points and held
+        flat outside the grid ($PD(s') = PD(s_1)$ for $s' < s_1$ and $PD(s') = PD(s_{max})$ for
+        $s' > s_{max}$).
   \item Convergence: iterate until
-        $\max_k |PD^{(j+1)}(s_k) - PD^{(j)}(s_k)| / |PD^{(j)}(s_k)| < 10^{-5}$.
+        $\max_k |PD^{(j+1)}(s_k) - PD^{(j)}(s_k)| / |PD^{(j)}(s_k)| < 10^{-5}$, with at most
+        20,000 iterations.
 \end{enumerate}
 
 \paragraph{Result (1)--(2).}
-The iteration converges after 2,931 iterations. Figure~\ref{fig:q4a} plots $PD(s)$ against
-$S = e^s$, and Table~\ref{tab:q4a} reports selected grid values.
+The iteration converges after 1,183 iterations. Figure~\ref{fig:q4a} plots the annualized
+$PD(s)/12$ against $S = e^s$, and Table~\ref{tab:q4a} reports selected grid values. $PD(s)/12$
+increases in $S$, from 8.26 at the lowest grid point ($S_1 = 10^{-30}$) to 38.48 at $S_{max}$.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.8\linewidth]{../output/q4a_pd.pdf}
-  \caption{Q4(a)(2): price-dividend ratio $PD(s)$ (price over monthly dividend) against the
-    surplus consumption ratio $S = e^s$, solved by function iteration on 100 grid points.}
+  \caption{Q4(a)(2): price-dividend ratio $PD(s)/12$ (price over annual dividend) against the
+    surplus consumption ratio $S = e^s$.}
   \label{fig:q4a}
 \end{figure}
 \begin{table}[H]
   \centering\small
-  \caption{Q4(a)(1): $PD(s)$ at selected grid points (monthly units).}
+  \caption{Q4(a)(1): $PD(s)$ at selected grid points, in monthly units and annualized.}
   \label{tab:q4a}
-  \begin{tabular}{r rrr}
+  \begin{tabular}{r rrrr}
     \toprule
-    $k$ & \multicolumn{1}{c}{$S_k$} & \multicolumn{1}{c}{$\lambda(s_k)$} & \multicolumn{1}{c}{$PD(s_k)$} \\
+    $k$ & \multicolumn{1}{c}{$S_k$} & \multicolumn{1}{c}{$\lambda(s_k)$}
+        & \multicolumn{1}{c}{$PD(s_k)$} & \multicolumn{1}{c}{$PD(s_k)/12$} \\
     \midrule
-      1 & $0.0009$ & $52.25$ & $551.4$ \\
-     25 & $0.0235$ & $28.23$ & $591.0$ \\
-     50 & $0.0469$ & $19.68$ & $636.4$ \\
-     75 & $0.0704$ & $12.35$ & $687.4$ \\
-    100 & $0.0938$ &  $0.00$ & $746.5$ \\
+      1 & $1.0 \times 10^{-30}$ & $201.65$ &  $99.1$ &  $8.26$ \\
+    251 & $3.3 \times 10^{-16}$ & $142.15$ & $107.9$ &  $8.99$ \\
+    451 & $1.3 \times 10^{-4}$  &  $62.51$ & $168.6$ & $14.05$ \\
+    490 & $0.0246$              &  $27.70$ & $278.0$ & $23.17$ \\
+    495 & $0.0481$              &  $19.31$ & $340.1$ & $28.34$ \\
+    500 & $0.0938$              &   $0.00$ & $461.8$ & $38.48$ \\
     \bottomrule
   \end{tabular}
 \end{table}
+
+% Student's own comparison from spec/q4a.md, section "Comparision with CC figure in the Lecture
+% notes", transcribed by AI (formatting only: math set in LaTeX, run-in label added, "but level"
+% -> "but the level" (grammar); otherwise wording unchanged; see Interaction 92).
+% Review points for the student (left unchanged; revisions are for the student):
+%  - "about 38 ... at S_max" matches the output (PD/12 = 38.48 at S_max, Table above). The CC value
+%    (about 25) is read off the figure in the lecture notes; it was not checked by AI (the lecture
+%    notes are not in this repository).
+%  - Only the value at S_max is compared; how the two curves compare at lower S (e.g., at the low
+%    end, 8.26 here) and in shape is not stated.
+%  - The gap (about 50% higher at S_max) is reported but not discussed: whether it is expected, and
+%    what it implies for Q4(b)-(c), is not said.
+\paragraph{Comparison with CC (1999), Figure 3.}
+As in Campbell and Cochrane (1999, Figure 3), $PD(s)$ increases in $S$, but the level in my output
+is higher (about 38 vs.\ 25 at $S_{max}$ in annual units).
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q4b}
@@ -2105,30 +2236,29 @@ against $S = e^s$ values. You can compare your graph to Figure 4 in Campbell and
 
 % Setup, Method, and the description of the result: drafted by AI from the student's spec/q4b.md
 % and the output of src/q4b.py (other: methodological description drafted from the spec;
-% AI_INTERACTIONS.md, Interaction 70). The description states what the figure shows; it does not
-% interpret it. All numerical design choices are the student's (spec/q4b.md). Numbers below are
-% copied from output/q4b_returns.csv (re-run src/q4a.py and src/q4b.py and update if they change).
+% AI_INTERACTIONS.md, Interaction 88; replaces the version of Interaction 70, which described an
+% earlier specification). The description states what the figure shows; it does not interpret it.
+% All numerical design choices are the student's (spec/q4b.md). Numbers are copied from
+% output/q4b_returns.csv (re-run src/q4a.py and src/q4b.py and update if they change).
 % Notes for the student (not stated in the text):
-%  - E[r_e](s) rises for S below about 0.023 and falls above it; whether the rise near S = 0
-%    reflects the model or the numerical choices near the lower end of the grid (S_1 = 0.0009,
-%    flat extrapolation below S_1) has not been checked.
-%  - E[r_e](s) < r_f for S >= 0.090 (grid points k >= 96).
-%  - The PD(s) input carries the seed sensitivity noted in Q4(a).
+%  - E[r_e](s) rises from S_1 = 1e-30 up to S = 3.3e-16 (k = 251) and falls from there to S_max;
+%    on the plotted scale the rising part is squeezed against S = 0.
+%  - E[r_e](s) < r_f only at the highest grid point (k = 500); the curves cross between
+%    S = 0.082 (k = 499) and S_max.
 \paragraph{Setup.}
-Inputs from Q4(a): the converged $PD(s)$ on the grid $S_k = k \cdot S_{max}/100$,
-$k = 1, \dots, 100$; the same moment-matched draws
-$(\widetilde{\Delta c}_n, \widetilde{\Delta d}_n)$, $n = 1, \dots, N$ (seed 0, $N = 20{,}000$);
-and the same rules for off-grid values (linear interpolation in $S$, flat extrapolation outside
-the grid).
+Inputs from Q4(a): the converged $PD(s)$ (monthly units) on the 500-point grid in $s$; the same
+Gauss--Hermite nodes, weights, and shock pairs
+$(\widetilde{\Delta c}_{ij}, \widetilde{\Delta d}_{ij})$; and the same rules for off-grid values
+(linear interpolation in $s$, flat extrapolation outside the grid).
 
 \paragraph{Method.}
 \begin{enumerate}
   \item Expected log equity return (Equation 4.6): for each grid point, the expectation is the
-        sample average over the draws,
+        quadrature sum
         \[
-          \E r_e(s_k) = \frac{1}{N} \sum_{n=1}^{N} \Big[ (g + \widetilde{\Delta d}_n)
+          \E r_e(s_k) = \sum_{i=1}^{20} \sum_{l=1}^{20} w_i w_l \Big[ (g + \widetilde{\Delta d}_{il})
             + \mathit{log}\Big( 1 + PD\big( (1-\phi) \cdot \overline{s} + \phi \cdot s_k
-            + \lambda(s_k) \cdot \widetilde{\Delta c}_n \big) \Big) - \mathit{log}(PD(s_k)) \Big].
+            + \lambda(s_k) \cdot \widetilde{\Delta c}_{il} \big) \Big) - \mathit{log}(PD(s_k)) \Big].
         \]
   \item Risk-free rate (Equation 4.8), constant across states:
         $r_f = -\mathit{log}(\delta) + \gamma \cdot g - \frac{\gamma}{2} \cdot (1-\phi)$.
@@ -2138,9 +2268,9 @@ the grid).
 \paragraph{Result (1)--(2).}
 Figure~\ref{fig:q4b} plots the annualized $\E r_e(s)$ and $r_f$ against $S = e^s$, and
 Table~\ref{tab:q4b} reports selected grid values. The risk-free rate is constant at 1.59\% per
-year. $\E r_e(s)$ ranges from 1.04\% per year at $S_{max}$ to a maximum of 5.49\% per year at
-$S = 0.0225$; it is 4.39\% per year at the lowest grid point, $S_1 = 0.0009$. It lies above $r_f$
-except at the highest grid points ($S \geq 0.090$).
+year. $\E r_e(s)$ is 14.10\% per year at the lowest grid point ($S_1 = 10^{-30}$), reaches its
+maximum of 15.86\% per year at $S = 3.3 \times 10^{-16}$, and then decreases in $S$ to 1.04\% per
+year at $S_{max}$. It lies above $r_f$ at every grid point except $S_{max}$.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.8\linewidth]{../output/q4b_returns.pdf}
@@ -2156,14 +2286,34 @@ except at the highest grid points ($S \geq 0.090$).
     \toprule
     $k$ & \multicolumn{1}{c}{$S_k$} & \multicolumn{1}{c}{$\E r_e(s_k)$} & \multicolumn{1}{c}{$r_f$} \\
     \midrule
-      1 & $0.0009$ & $4.39$ & $1.59$ \\
-     25 & $0.0235$ & $5.49$ & $1.59$ \\
-     50 & $0.0469$ & $4.90$ & $1.59$ \\
-     75 & $0.0704$ & $3.42$ & $1.59$ \\
-    100 & $0.0938$ & $1.04$ & $1.59$ \\
+      1 & $1.0 \times 10^{-30}$ & $14.10$ & $1.59$ \\
+    251 & $3.3 \times 10^{-16}$ & $15.86$ & $1.59$ \\
+    451 & $1.3 \times 10^{-4}$  & $13.21$ & $1.59$ \\
+    490 & $0.0246$              & $10.71$ & $1.59$ \\
+    495 & $0.0481$              &  $8.08$ & $1.59$ \\
+    500 & $0.0938$              &  $1.04$ & $1.59$ \\
     \bottomrule
   \end{tabular}
 \end{table}
+
+% Student's own comparison from spec/q4b.md, section "Comparision with CC figure in the Lecture
+% notes", transcribed by AI (formatting only: math set in LaTeX, run-in label added; wording
+% unchanged; see Interaction 93).
+% Review points for the student (left unchanged; revisions are for the student):
+%  - "E_re(s) decreases in S": in the output it is not monotone at the very low end; it rises from
+%    14.10% at S_1 = 1e-30 to its maximum of 15.86% at S = 3.3e-16 and decreases only after that
+%    (Result paragraph and Table above). On the linear S axis of the figure this region is
+%    compressed at S close to 0, so it is not visible in the plot.
+%  - "falls to about the level of r_f near S_max": at S_max, E r_e = 1.04% is below r_f = 1.59%
+%    (the only grid point where it is below r_f); "about" covers this, but the crossing is not
+%    mentioned.
+%  - "lower at low S": no magnitudes are given (unlike the Q4(a) comparison), and the CC values are
+%    read off the lecture-notes figure, which is not in this repository (not checked by AI).
+%  - The difference is reported but not discussed (whether it is expected; its relation to the
+%    higher PD level found in Q4(a)).
+\paragraph{Comparison with CC (1999), Figure 4.}
+As in Campbell and Cochrane (1999, Figure 4), $\E r_e(s)$ decreases in $S$ and falls to about the
+level of $r_f$ near $S_{max}$, although expected returns in my figure are lower at low $S$.
 
 % ---------------------------------------------------------------------------------------------
 \subsection{}\label{q4c}
@@ -2192,9 +2342,8 @@ except at the highest grid points ($S \geq 0.090$).
 % Notes for the student (not stated in the text):
 %  - The simulated S_t stays within [0.00105, 0.0955]; it never falls below the lowest grid point,
 %    and 0.09% of months have s_t slightly above s_max (lambda = 0 there; PD is extrapolated flat).
-%  - The Q4(a) and Q4(b) write-ups above still describe the earlier 100-point grid with Monte
-%    Carlo draws; this answer uses the current Q4(a) specification (500-point grid in s,
-%    Gauss-Hermite quadrature).
+%  - This answer uses the current Q4(a) specification (500-point grid in s, Gauss-Hermite
+%    quadrature); the Q4(a) and Q4(b) write-ups were updated to it in Interaction 88.
 \paragraph{Setup.}
 Input from Q4(a): the converged $PD(s)$ on the Q4(a) grid, with the same rules for off-grid values
 (linear interpolation in $s$, flat extrapolation outside the grid). The shocks
@@ -2236,5 +2385,20 @@ in the simulation is $12 \cdot r_f = 1.59\%$.
     \bottomrule
   \end{tabular}
 \end{table}
+
+% Student's own comparison from spec/q4c.md, section "Comparision with CC", transcribed by AI
+% (formatting only: run-in label added; wording unchanged; see Interaction 94).
+% Review points for the student (left unchanged; revisions are for the student):
+%  - "lower than those in CC (1999, Table 2)" matches the table: 3.62 vs 6.52, 15.20 vs 20.0, and
+%    0.238 vs 0.33.
+%  - "sizable and volatile ... with iid consumption growth": iid consumption growth is correct for
+%    the simulation (Delta c is drawn iid from Eq. 4.5), but "sizable" has no stated benchmark; the
+%    comparison with the canonical CCAPM (Q3(b)) under the same calibration is left implicit.
+%  - The gap with CC is reported but not discussed (whether it is expected; its relation to the
+%    differences found in Q4(a) (higher PD level) and Q4(b) (lower expected returns at low S)).
+\paragraph{Comparison with CC (1999), Table 2.}
+The simulated equity premium, volatility, and Sharpe ratio are lower than those in Campbell and
+Cochrane (1999, Table 2), but the model still generates a sizable and volatile equity premium with
+iid consumption growth.
 
 \end{document}
