@@ -39,7 +39,7 @@ where
 - Extrapolation outside the grid: flat, i.e., PD(s') = PD(s_1) if s' < s_1 and PD(s') = PD(s_max) if s' > s_max
 
 # Initial Guess
-- PD(s) = 0 for all grid points.
+- PD(s) = 1 for all grid points.
 
 # Expectation (Quadrature)
 - Use quadrature with n = 20 nodes per dimension (n x n = 400 scenarios in total).
